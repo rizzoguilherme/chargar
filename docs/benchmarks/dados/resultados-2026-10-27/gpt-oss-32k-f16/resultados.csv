@@ -1,0 +1,25 @@
+data_hora;modelo;tarefa;nivel;categoria;rodada;testes_total;testes_ok;aprovado;violacoes_ruff;regras_violadas;tokens_saida;tokens_estimados;ttft_s;tempo_total_s;tok_s;vram_pico_mib;erro
+2026-10-27T04:05:09;gpt-oss-32k-f16;t01_moeda_brl;facil;implementacao;1;23;22;0;0;;3280;0;0.24;27.4;120.8;14078;
+2026-10-27T04:06:03;gpt-oss-32k-f16;t01_moeda_brl;facil;implementacao;2;23;21;0;0;;6407;0;0.1;54.11;118.6;14078;
+2026-10-27T04:06:31;gpt-oss-32k-f16;t01_moeda_brl;facil;implementacao;3;23;22;0;0;;3363;0;0.12;27.97;120.7;14078;
+2026-10-27T04:06:51;gpt-oss-32k-f16;t02_validar_cnpj;facil;implementacao;1;18;18;1;0;;2309;0;0.17;19.17;121.6;14078;
+2026-10-27T04:07:01;gpt-oss-32k-f16;t02_validar_cnpj;facil;implementacao;2;18;18;1;0;;1258;0;0.09;10.34;122.8;14078;
+2026-10-27T04:07:16;gpt-oss-32k-f16;t02_validar_cnpj;facil;implementacao;3;18;18;1;0;;1809;0;0.08;14.89;122.2;14081;
+2026-10-27T04:07:47;gpt-oss-32k-f16;t03_dias_uteis;medio;implementacao;1;15;10;0;0;;3735;0;0.18;31.14;120.6;14081;
+2026-10-27T04:08:17;gpt-oss-32k-f16;t03_dias_uteis;medio;implementacao;2;15;11;0;0;;3565;0;0.1;29.63;120.7;14077;
+2026-10-27T04:08:45;gpt-oss-32k-f16;t03_dias_uteis;medio;implementacao;3;15;15;1;1;F401;3415;0;0.1;28.44;120.5;14077;
+2026-10-27T04:09:10;gpt-oss-32k-f16;t04_reconciliar;medio;implementacao;1;12;12;1;0;;2898;0;0.18;24.12;121.0;14079;
+2026-10-27T04:09:49;gpt-oss-32k-f16;t04_reconciliar;medio;implementacao;2;12;12;1;0;;4669;0;0.1;39.13;119.6;14090;
+2026-10-27T04:10:08;gpt-oss-32k-f16;t04_reconciliar;medio;implementacao;3;12;11;0;1;F401;2317;0;0.11;19.15;121.7;14080;
+2026-10-27T04:10:37;gpt-oss-32k-f16;t05_corrigir_bug;medio;correcao;1;13;13;1;1;B006;3429;0;0.16;28.58;120.7;14080;
+2026-10-27T04:10:46;gpt-oss-32k-f16;t05_corrigir_bug;medio;correcao;2;13;13;1;0;;1190;0;0.1;9.81;122.5;14080;
+2026-10-27T04:11:10;gpt-oss-32k-f16;t05_corrigir_bug;medio;correcao;3;13;13;1;2;B006 F401;2814;0;0.08;23.29;121.2;14080;
+2026-10-27T04:12:08;gpt-oss-32k-f16;t06_refatorar;medio;refatoracao;1;8;8;1;2;B904;6857;0;0.21;58.25;118.1;14080;
+2026-10-27T04:12:57;gpt-oss-32k-f16;t06_refatorar;medio;refatoracao;2;8;8;1;0;;5762;0;0.13;48.61;118.8;14080;
+2026-10-27T04:13:15;gpt-oss-32k-f16;t06_refatorar;medio;refatoracao;3;8;8;1;1;B904;2192;0;0.12;18.16;121.5;14081;
+2026-10-27T04:13:44;gpt-oss-32k-f16;t07_cache_lru_ttl;dificil;implementacao;1;14;14;1;0;;3450;0;0.22;28.87;120.4;14081;
+2026-10-27T04:14:54;gpt-oss-32k-f16;t07_cache_lru_ttl;dificil;implementacao;2;14;0;0;;;8192;0;0.1;69.77;117.6;14081;resposta vazia
+2026-10-27T04:16:03;gpt-oss-32k-f16;t07_cache_lru_ttl;dificil;implementacao;3;14;0;0;;;8192;0;0.12;69.67;117.8;14081;resposta vazia
+2026-10-27T04:16:26;gpt-oss-32k-f16;t08_retry_backoff;dificil;implementacao;1;15;15;1;4;B904 F401;2701;0;0.25;22.62;120.7;14114;
+2026-10-27T04:16:48;gpt-oss-32k-f16;t08_retry_backoff;dificil;implementacao;2;15;15;1;1;F401;2625;0;0.1;21.74;121.3;14096;
+2026-10-27T04:17:04;gpt-oss-32k-f16;t08_retry_backoff;dificil;implementacao;3;15;15;1;4;F401 S101;1927;0;0.1;15.91;121.9;14081;

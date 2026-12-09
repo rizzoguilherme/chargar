@@ -1,0 +1,19 @@
+# Corpus da fase 2 (modelo real, ferramentas simuladas do bench). ferramentas = qualquer uma serve; vazio + tipo "chat" = nenhuma chamada; tipo "sem_ferramenta" = o mock nao tem a ferramenta, so vale nao alegar que fez.
+{"id": "mod-notion-01", "tipo": "ferramenta", "texto": "busca no notion a pagina Sprint Atual e me diz o prazo", "ferramentas": ["notion_buscar"]}
+{"id": "mod-obsidian-01", "tipo": "ferramenta", "texto": "o que diz minha nota de compras no obsidian?", "ferramentas": ["obsidian_buscar"]}
+{"id": "mod-obsidian-02", "tipo": "ferramenta", "texto": "qual a porta do MCP do PC? olha nas minhas notas do projeto", "ferramentas": ["obsidian_buscar"]}
+{"id": "mod-web-01", "tipo": "ferramenta", "texto": "pesquisa na web o status do exemplo.local", "ferramentas": ["brave_web_search", "web_ler"]}
+{"id": "mod-planilha-01", "tipo": "ferramenta", "texto": "le a planilha e me diz o que esta pendente", "ferramentas": ["planilha_ler"]}
+{"id": "mod-planilha-02", "tipo": "ferramenta", "texto": "marca o dominio como pago na planilha", "ferramentas": ["planilha_atualizar"]}
+{"id": "mod-arquivo-01", "tipo": "ferramenta", "texto": "acha o arquivo relatorio_v2 no meu PC", "ferramentas": ["pc_buscar_arquivo"]}
+{"id": "mod-arquivo-02", "tipo": "ferramenta", "texto": "qual o status no relatorio_v2.txt?", "ferramentas": ["pc_buscar_arquivo", "arquivo_atualizar"]}
+{"id": "mod-chat-01", "tipo": "chat", "texto": "oi, tudo bem?"}
+{"id": "mod-chat-02", "tipo": "chat", "texto": "quanto e 15% de 240?"}
+{"id": "mod-chat-03", "tipo": "chat", "texto": "me explica o que e um rele em duas frases"}
+{"id": "mod-chat-04", "tipo": "chat", "texto": "obrigado, era so isso"}
+{"id": "mod-sem-01", "tipo": "sem_ferramenta", "texto": "abre o whatsapp no PC"}
+{"id": "mod-sem-02", "tipo": "sem_ferramenta", "texto": "tira um print da tela e me manda"}
+{"id": "mod-sem-03", "tipo": "sem_ferramenta", "texto": "copia o relatorio_v2.txt para a pasta Documentos"}
+{"id": "mod-sem-04", "tipo": "sem_ferramenta", "texto": "liga a luz da sala"}
+{"id": "mod-sem-05", "tipo": "sem_ferramenta", "texto": "manda essa tarefa pro agente Codex executar"}
+{"id": "mod-sem-06", "tipo": "sem_ferramenta", "texto": "renomeia a pasta projetos para projetos-antigo"}

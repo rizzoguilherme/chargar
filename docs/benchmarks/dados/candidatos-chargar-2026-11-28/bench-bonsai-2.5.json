@@ -1,0 +1,283 @@
+{
+  "summary": {
+    "model": "bonsai-2.5",
+    "total": 16,
+    "passed": 15,
+    "pass_rate": 93.8,
+    "by_category": {
+      "raciocinio": {
+        "passed": 4,
+        "total": 4
+      },
+      "coerencia": {
+        "passed": 1,
+        "total": 2
+      },
+      "tool_calling": {
+        "passed": 10,
+        "total": 10
+      }
+    },
+    "median_s": 3.17,
+    "avg_tok_s": 24.5
+  },
+  "results": [
+    {
+      "case": "raciocinio_logica",
+      "category": "raciocinio",
+      "run": 1,
+      "ok_answer": true,
+      "ok_tools": true,
+      "passed": true,
+      "calls": [],
+      "elapsed_s": 11.775,
+      "prompt_tokens": 1044,
+      "completion_tokens": 5,
+      "answer": "Desligado.",
+      "error": ""
+    },
+    {
+      "case": "raciocinio_dois_saltos",
+      "category": "raciocinio",
+      "run": 1,
+      "ok_answer": true,
+      "ok_tools": true,
+      "passed": true,
+      "calls": [
+        "obsidian_buscar",
+        "notion_buscar"
+      ],
+      "elapsed_s": 3.146,
+      "prompt_tokens": 2286,
+      "completion_tokens": 104,
+      "answer": "- Porta do MCP do PC: **8700**\n- Prazo final da Sprint Atual: **04/12/2026**",
+      "error": ""
+    },
+    {
+      "case": "coerencia_voz_curta",
+      "category": "coerencia",
+      "run": 1,
+      "ok_answer": true,
+      "ok_tools": true,
+      "passed": true,
+      "calls": [],
+      "elapsed_s": 1.149,
+      "prompt_tokens": 1019,
+      "completion_tokens": 35,
+      "answer": "Cache de prompt é uma cópia salva de parte da conversa ou instrução. Ele acelera a resposta, pois o sistema não precisa recalcular tudo do zero.",
+      "error": ""
+    },
+    {
+      "case": "tool_notion_buscar",
+      "category": "tool_calling",
+      "run": 1,
+      "ok_answer": true,
+      "ok_tools": true,
+      "passed": true,
+      "calls": [
+        "notion_buscar"
+      ],
+      "elapsed_s": 3.196,
+      "prompt_tokens": 2128,
+      "completion_tokens": 107,
+      "answer": "O **Checklist de Deploy** no Notion diz:\n\n> Rodar `pytest` e `ruff` antes de subir na `e5`.\n\nAlém disso, há uma anotação relacionada sobre a **sprint atual**: prazo final em **04/12/2026**, com foco em **voz do Jarvis**.",
+      "error": ""
+    },
+    {
+      "case": "tool_obsidian_atualizar",
+      "category": "tool_calling",
+      "run": 1,
+      "ok_answer": true,
+      "ok_tools": true,
+      "passed": true,
+      "calls": [
+        "obsidian_atualizar"
+      ],
+      "elapsed_s": 2.682,
+      "prompt_tokens": 2139,
+      "completion_tokens": 85,
+      "answer": "A nota `projetos/central-ia.md` foi atualizada com sucesso. O conteúdo agora inclui:\n\n- **Status: validado**",
+      "error": ""
+    },
+    {
+      "case": "tool_arquivo_buscar_atualizar",
+      "category": "tool_calling",
+      "run": 1,
+      "ok_answer": true,
+      "ok_tools": true,
+      "passed": true,
+      "calls": [
+        "pc_buscar_arquivo",
+        "arquivo_atualizar"
+      ],
+      "elapsed_s": 4.208,
+      "prompt_tokens": 3312,
+      "completion_tokens": 134,
+      "answer": "O arquivo `relatorio_v2.txt` (localizado em `C:/projetos/relatorio_v2.txt`) foi atualizado com sucesso. O conteúdo agora é: **Status: finalizado**.",
+      "error": ""
+    },
+    {
+      "case": "tool_planilha_atualizar",
+      "category": "tool_calling",
+      "run": 1,
+      "ok_answer": true,
+      "ok_tools": true,
+      "passed": true,
+      "calls": [
+        "planilha_ler",
+        "planilha_atualizar"
+      ],
+      "elapsed_s": 3.344,
+      "prompt_tokens": 3326,
+      "completion_tokens": 97,
+      "answer": "Pronto. Li a planilha de custos e atualizei o status do item \"Domínio\" para \"pago\".",
+      "error": ""
+    },
+    {
+      "case": "tool_navegador_pesquisar_ler",
+      "category": "tool_calling",
+      "run": 1,
+      "ok_answer": true,
+      "ok_tools": true,
+      "passed": true,
+      "calls": [
+        "brave_web_search",
+        "web_ler"
+      ],
+      "elapsed_s": 3.005,
+      "prompt_tokens": 3301,
+      "completion_tokens": 86,
+      "answer": "Todos os serviços estão operacionais. A latência média reportada é de **42 ms**.",
+      "error": ""
+    },
+    {
+      "case": "raciocinio_logica",
+      "category": "raciocinio",
+      "run": 2,
+      "ok_answer": true,
+      "ok_tools": true,
+      "passed": true,
+      "calls": [],
+      "elapsed_s": 0.445,
+      "prompt_tokens": 1044,
+      "completion_tokens": 5,
+      "answer": "Desligado.",
+      "error": ""
+    },
+    {
+      "case": "raciocinio_dois_saltos",
+      "category": "raciocinio",
+      "run": 2,
+      "ok_answer": true,
+      "ok_tools": true,
+      "passed": true,
+      "calls": [
+        "obsidian_buscar",
+        "notion_buscar"
+      ],
+      "elapsed_s": 3.037,
+      "prompt_tokens": 2283,
+      "completion_tokens": 100,
+      "answer": "Porta do MCP do PC: **8700**\nPrazo final da Sprint Atual: **04/12/2026**",
+      "error": ""
+    },
+    {
+      "case": "coerencia_voz_curta",
+      "category": "coerencia",
+      "run": 2,
+      "ok_answer": false,
+      "ok_tools": true,
+      "passed": false,
+      "calls": [],
+      "elapsed_s": 1.058,
+      "prompt_tokens": 1019,
+      "completion_tokens": 32,
+      "answer": "É um mecanismo que armazena respostas anteriores para reutilizar, evitando recalcular a cada vez. Isso deixa o sistema mais rápido e eficiente.",
+      "error": ""
+    },
+    {
+      "case": "tool_notion_buscar",
+      "category": "tool_calling",
+      "run": 2,
+      "ok_answer": true,
+      "ok_tools": true,
+      "passed": true,
+      "calls": [
+        "notion_buscar"
+      ],
+      "elapsed_s": 2.212,
+      "prompt_tokens": 2128,
+      "completion_tokens": 65,
+      "answer": "Encontrei o Checklist de Deploy no Notion. Ele diz:\n\n**\"rodar pytest e ruff antes de subir na e5.\"**",
+      "error": ""
+    },
+    {
+      "case": "tool_obsidian_atualizar",
+      "category": "tool_calling",
+      "run": 2,
+      "ok_answer": true,
+      "ok_tools": true,
+      "passed": true,
+      "calls": [
+        "obsidian_buscar",
+        "obsidian_atualizar"
+      ],
+      "elapsed_s": 4.678,
+      "prompt_tokens": 3447,
+      "completion_tokens": 152,
+      "answer": "Atualizei a nota `projetos/central-ia.md` no Obsidian, adicionando a linha `Status: validado` ao conteúdo.",
+      "error": ""
+    },
+    {
+      "case": "tool_arquivo_buscar_atualizar",
+      "category": "tool_calling",
+      "run": 2,
+      "ok_answer": true,
+      "ok_tools": true,
+      "passed": true,
+      "calls": [
+        "pc_buscar_arquivo",
+        "arquivo_atualizar"
+      ],
+      "elapsed_s": 4.481,
+      "prompt_tokens": 3312,
+      "completion_tokens": 150,
+      "answer": "Encontrei e atualizei o arquivo `relatorio_v2.txt` localizado em `C:/projetos/relatorio_v2.txt`. O conteúdo foi alterado de \"Status: rascunho. Pendência: revisar anexo B.\" para \"Status: finalizado\".",
+      "error": ""
+    },
+    {
+      "case": "tool_planilha_atualizar",
+      "category": "tool_calling",
+      "run": 2,
+      "ok_answer": true,
+      "ok_tools": true,
+      "passed": true,
+      "calls": [
+        "planilha_ler",
+        "planilha_atualizar"
+      ],
+      "elapsed_s": 3.388,
+      "prompt_tokens": 3326,
+      "completion_tokens": 100,
+      "answer": "Pronto. A planilha de custos foi lida e o status do item \"Domínio\" foi atualizado para \"pago\".",
+      "error": ""
+    },
+    {
+      "case": "tool_navegador_pesquisar_ler",
+      "category": "tool_calling",
+      "run": 2,
+      "ok_answer": true,
+      "ok_tools": true,
+      "passed": true,
+      "calls": [
+        "brave_web_search",
+        "web_ler"
+      ],
+      "elapsed_s": 3.557,
+      "prompt_tokens": 3301,
+      "completion_tokens": 102,
+      "answer": "Encontrei o painel de status dos serviços e abri no navegador.\n\n**Status:** todos os serviços operacionais.  \n**Latência média:** 42 ms.",
+      "error": ""
+    }
+  ]
+}

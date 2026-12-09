@@ -1,0 +1,3 @@
+# Pacote básico; sem [all], ML, proxy de modelo ou PyTorch. SDK necessário ao stdio.
+headroom-ai==0.43.1
+mcp==2.3.0

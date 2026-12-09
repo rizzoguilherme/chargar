@@ -1,0 +1,2 @@
+modelo;execucoes;taxa_aprovacao;pct_testes_ok;aprov_facil;aprov_medio;aprov_dificil;tok_s_medio;ttft_medio_s;ruff_medio;vram_pico_mib
+qwen3-coder-30b-moe19;8;0.375;0.8164272774327122;0.5;0.5;0.0;60.612500000000004;2.02875;5.375;15333

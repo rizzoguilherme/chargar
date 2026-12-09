@@ -1,0 +1,9 @@
+data_hora;modelo;tarefa;nivel;categoria;rodada;testes_total;testes_ok;aprovado;violacoes_ruff;regras_violadas;tokens_saida;tokens_estimados;ttft_s;tempo_total_s;tok_s;vram_pico_mib;erro
+2026-10-27T01:43:31;qwen3-coder-30b-moe19;t01_moeda_brl;facil;implementacao;1;23;18;0;2;B904 D100;873;0;6.56;20.75;61.5;15209;
+2026-10-27T01:43:49;qwen3-coder-30b-moe19;t02_validar_cnpj;facil;implementacao;1;18;18;1;1;D100;1031;0;1.12;17.66;62.4;15085;
+2026-10-27T01:44:02;qwen3-coder-30b-moe19;t03_dias_uteis;medio;implementacao;1;15;15;1;1;D100;736;0;1.01;12.72;62.8;15097;
+2026-10-27T01:44:15;qwen3-coder-30b-moe19;t04_reconciliar;medio;implementacao;1;12;9;0;5;D100 D101 D103 F401;708;0;1.11;12.9;60.1;15259;
+2026-10-27T01:44:22;qwen3-coder-30b-moe19;t05_corrigir_bug;medio;correcao;1;13;13;1;14;ANN001 ANN201;365;0;1.1;7.02;61.7;15162;
+2026-10-27T01:44:36;qwen3-coder-30b-moe19;t06_refatorar;medio;refatoracao;1;8;7;0;1;D100;726;0;1.89;13.92;60.3;15162;
+2026-10-27T01:45:04;qwen3-coder-30b-moe19;t07_cache_lru_ttl;dificil;implementacao;1;14;12;0;10;ANN001 ANN201 B007 D100 F401;1395;0;1.76;27.95;53.3;15333;
+2026-10-27T01:45:19;qwen3-coder-30b-moe19;t08_retry_backoff;dificil;implementacao;1;15;4;0;9;ANN202 B904 D100 F401 F821;796;0;1.68;14.35;62.8;15111;

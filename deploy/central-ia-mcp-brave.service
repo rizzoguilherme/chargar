@@ -1,0 +1,29 @@
+[Unit]
+Description=Brave MCP com HTTP Bearer e teto mensal persistente
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/central-ia
+Environment=MCP_TOKEN_FILE=/home/ubuntu/central-ia/.env/mcp_brave.key
+Environment=BRAVE_API_KEY_FILE=/home/ubuntu/central-ia/.env/brave.key
+EnvironmentFile=/home/ubuntu/central-ia/.env/brave-budget.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/ubuntu/central-ia/.venv-gateways/bin/python -m scripts.mcp_gateway_e5 brave
+Restart=on-failure
+RestartSec=10
+KillMode=control-group
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/ubuntu/central-ia/var
+MemoryHigh=256M
+MemoryMax=512M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

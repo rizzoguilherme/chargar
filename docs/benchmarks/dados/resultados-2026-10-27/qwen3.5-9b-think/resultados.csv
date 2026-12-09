@@ -1,0 +1,25 @@
+data_hora;modelo;tarefa;nivel;categoria;rodada;testes_total;testes_ok;aprovado;violacoes_ruff;regras_violadas;tokens_saida;tokens_estimados;ttft_s;tempo_total_s;tok_s;vram_pico_mib;erro
+2026-10-26T21:15:59;qwen3.5-9b-think;t01_moeda_brl;facil;implementacao;1;23;11;0;1;B904;2856;0;0.3;43.39;66.3;8116;
+2026-10-26T21:17:02;qwen3.5-9b-think;t01_moeda_brl;facil;implementacao;2;23;13;0;3;B007 F821;4193;0;0.11;63.62;66.0;8327;
+2026-10-26T21:17:33;qwen3.5-9b-think;t01_moeda_brl;facil;implementacao;3;23;11;0;1;F401;2085;0;0.09;30.83;67.8;8096;
+2026-10-26T21:17:58;qwen3.5-9b-think;t02_validar_cnpj;facil;implementacao;1;18;16;0;1;F401;1660;0;0.23;24.69;67.9;8054;
+2026-10-26T21:18:35;qwen3.5-9b-think;t02_validar_cnpj;facil;implementacao;2;18;9;0;0;;2460;0;0.11;36.56;67.5;8298;
+2026-10-26T21:19:13;qwen3.5-9b-think;t02_validar_cnpj;facil;implementacao;3;18;18;1;0;;2526;0;0.11;38.43;65.9;8439;
+2026-10-26T21:23:26;qwen3.5-9b-think;t03_dias_uteis;medio;implementacao;1;15;0;0;;;16384;0;0.24;253.13;64.8;8504;resposta vazia
+2026-10-26T21:27:21;qwen3.5-9b-think;t03_dias_uteis;medio;implementacao;2;15;9;0;1;F401;15497;0;0.18;234.16;66.2;8489;
+2026-10-26T21:31:36;qwen3.5-9b-think;t03_dias_uteis;medio;implementacao;3;15;0;0;;;16384;0;0.16;255.1;64.3;8343;resposta vazia
+2026-10-26T21:32:55;qwen3.5-9b-think;t04_reconciliar;medio;implementacao;1;12;5;0;4;ANN001 ANN202 B007 F401;5005;0;0.37;79.64;63.1;8416;
+2026-10-26T21:34:46;qwen3.5-9b-think;t04_reconciliar;medio;implementacao;2;12;12;1;2;B007 D100;7394;0;0.11;110.48;67.0;8152;
+2026-10-26T21:35:53;qwen3.5-9b-think;t04_reconciliar;medio;implementacao;3;12;4;0;3;B007 D100 F401;4484;0;0.1;66.7;67.3;8114;
+2026-10-26T21:36:12;qwen3.5-9b-think;t05_corrigir_bug;medio;correcao;1;13;13;1;0;;1286;0;0.28;19.17;68.1;8098;
+2026-10-26T21:36:31;qwen3.5-9b-think;t05_corrigir_bug;medio;correcao;2;13;13;1;0;;1314;0;0.08;19.32;68.3;8098;
+2026-10-26T21:36:45;qwen3.5-9b-think;t05_corrigir_bug;medio;correcao;3;13;13;1;1;ANN001;944;0;0.09;14.11;67.3;8148;
+2026-10-26T21:40:57;qwen3.5-9b-think;t06_refatorar;medio;refatoracao;1;8;0;0;;;16384;0;0.32;251.23;65.3;8194;resposta vazia
+2026-10-26T21:44:07;qwen3.5-9b-think;t06_refatorar;medio;refatoracao;2;8;8;1;0;;12850;0;0.17;190.31;67.6;8197;
+2026-10-26T21:46:27;qwen3.5-9b-think;t06_refatorar;medio;refatoracao;3;8;8;1;1;F401;9307;0;0.18;139.5;66.8;8335;
+2026-10-26T21:50:35;qwen3.5-9b-think;t07_cache_lru_ttl;dificil;implementacao;1;14;0;0;;;16384;0;0.37;248.32;66.1;8091;resposta vazia
+2026-10-26T21:54:44;qwen3.5-9b-think;t07_cache_lru_ttl;dificil;implementacao;2;14;0;0;;;16384;0;0.2;248.9;65.9;8070;resposta vazia
+2026-10-26T21:55:20;qwen3.5-9b-think;t07_cache_lru_ttl;dificil;implementacao;3;14;9;0;2;D100 D101;2394;0;0.15;35.81;67.1;8020;
+2026-10-26T21:59:06;qwen3.5-9b-think;t08_retry_backoff;dificil;implementacao;1;15;0;0;2;B904;14761;0;0.31;226.34;65.3;8758;importacao: SyntaxError: 'await' outside async function
+2026-10-26T21:59:38;qwen3.5-9b-think;t08_retry_backoff;dificil;implementacao;2;15;13;0;3;ANN201 D100 F401;2033;0;0.17;31.51;64.9;8680;
+2026-10-26T22:00:29;qwen3.5-9b-think;t08_retry_backoff;dificil;implementacao;3;15;15;1;5;ANN201 D100 F401;3326;0;0.11;50.63;65.8;8679;

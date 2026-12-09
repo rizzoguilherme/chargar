@@ -1,0 +1,42 @@
+version = 1
+
+; SUGESTAO do laboratorio (05/11/2026). NAO substitui C:\dev\llama-cpp\models.ini; copie so os blocos que quiser.
+; Base: presets existentes + variantes de KV medidas na VM (CPU, n=10, sintetico). Velocidade de GPU NAO foi medida:
+; rode scripts/lab_pc/varredura.py no PC antes de adotar qualquer valor de n-cpu-moe.
+; Achado: KV q4_0 nao perdeu acerto nos saltos a 32K no qwen36 (10/10 em f16, q8_0 e q4_0); ver dados/kv_saltos_32000.jsonl.
+[*]
+flash-attn = on
+jinja = true
+n-gpu-layers = 99
+
+; Candidato a conversa/ferramentas: qwen36 com KV q4_0 libera VRAM para contexto maior (estimativa; validar no PC).
+[qwen36-64k-kvq4]
+model = C:\dev\llama-cpp\models\Qwen3.6-35B-A3B-UD-Q4_K_M.gguf
+ctx-size = 65536
+cache-type-k = q4_0
+cache-type-v = q4_0
+n-cpu-moe = 24
+mmproj = C:\dev\llama-cpp\models\Qwen3.6-35B-A3B-mmproj-F16.gguf
+no-mmproj-offload = true
+chat-template-kwargs = {"enable_thinking":false}
+
+[qwen36-128k-kvq4]
+model = C:\dev\llama-cpp\models\Qwen3.6-35B-A3B-UD-Q4_K_M.gguf
+ctx-size = 131072
+cache-type-k = q4_0
+cache-type-v = q4_0
+n-cpu-moe = 24
+mmproj = C:\dev\llama-cpp\models\Qwen3.6-35B-A3B-mmproj-F16.gguf
+no-mmproj-offload = true
+chat-template-kwargs = {"enable_thinking":false}
+
+; Gemma segue como padrao de codigo (14/16 na VM); KV q8_0 a 64K como alternativa de memoria.
+[gemma-64k-kvq8]
+model = C:\dev\llama-cpp\models\gemma-4-26B-A4B-it-UD-Q4_K_M.gguf
+ctx-size = 65536
+cache-type-k = q8_0
+cache-type-v = q8_0
+n-cpu-moe = 10
+mmproj = C:\dev\llama-cpp\models\gemma-4-26B-A4B-mmproj-F16.gguf
+no-mmproj-offload = true
+chat-template-kwargs = {"enable_thinking":false}

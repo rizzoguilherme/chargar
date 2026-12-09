@@ -1,0 +1,26 @@
+[Unit]
+Description=Servidor MCP do Notion para o Chargar (busca, leitura e escrita restrita a Notas do Chargar)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/central-ia
+# Escuta so em 127.0.0.1: so o Chargar, na mesma VM, fala com ele. Biblioteca padrao, sem venv.
+# A porta 8704 e do embedding (bge-m3) e a 8705 do reranker; por isso o Notion usa a 8706.
+# .env/notion.env (chmod 600, fora do git) traz uma unica linha: NOTION_DEFAULT_PARENT_ID=<id da
+# pagina "Notas do Chargar">. Sem ela o servidor recusa criar e arquivar (o pai nao e escolhido pelo modelo).
+# O token da integracao fica em .env/notion.key (so o token, sem aspas) e o do MCP em .env/mcp_notion.key.
+EnvironmentFile=/home/ubuntu/central-ia/.env/notion.env
+Environment=MCP_HOST=127.0.0.1
+Environment=MCP_PORT=8706
+Environment=MCP_DEMO=0
+Environment=MCP_TOKEN_FILE=/home/ubuntu/central-ia/.env/mcp_notion.key
+Environment=NOTION_TOKEN_FILE=/home/ubuntu/central-ia/.env/notion.key
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -m central_ia.mcp_http_server
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

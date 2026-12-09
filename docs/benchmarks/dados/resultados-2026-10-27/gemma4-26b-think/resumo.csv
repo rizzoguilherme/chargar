@@ -1,0 +1,2 @@
+modelo;execucoes;taxa_aprovacao;pct_testes_ok;aprov_facil;aprov_medio;aprov_dificil;tok_s_medio;ttft_medio_s;ruff_medio;vram_pico_mib
+gemma4-26b-think;24;0.9583333333333334;0.9944444444444445;1.0;0.9166666666666666;1.0;57.24166666666667;0.5599999999999999;0.75;15861

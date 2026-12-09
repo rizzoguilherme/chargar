@@ -1,0 +1,132 @@
+# Corpus de roteamento e queixa do Chargar. Frases fictícias; esperado = comportamento desejado.
+{"id": "rot-base-oi", "texto": "oi, tudo bem?", "grupos_incluem": ["notion", "casa"], "grupos_excluem": ["web", "obsidian", "zapier", "context7", "tesouraria", "chamados"]}
+{"id": "rot-web-pos-01", "texto": "pesquisa na web o preço do dólar hoje", "grupos_incluem": ["web"]}
+{"id": "rot-web-pos-02", "texto": "qual a cotação do euro agora?", "grupos_incluem": ["web"]}
+{"id": "rot-web-pos-03", "texto": "busca notícias sobre o campeonato brasileiro", "grupos_incluem": ["web"]}
+{"id": "rot-web-pos-04", "texto": "pesquise no tavily sobre o framework astro", "grupos_incluem": ["web"]}
+{"id": "rot-web-pos-05", "texto": "qual o câmbio do dólar para real?", "grupos_incluem": ["web"]}
+{"id": "rot-web-pos-06", "texto": "pesquise artigos no openalex sobre modelos de linguagem", "grupos_incluem": ["web"]}
+{"id": "rot-web-pos-07", "texto": "procura no brave a previsão do tempo de amanhã", "grupos_incluem": ["web"]}
+{"id": "rot-web-pos-08", "texto": "faz uma pesquisa sobre notebooks com 32 GB de RAM", "grupos_incluem": ["web"]}
+{"id": "rot-web-neg-01", "texto": "me lembra da reunião de amanhã às 9", "grupos_excluem": ["web"]}
+{"id": "rot-web-neg-02", "texto": "liga a luz da sala", "grupos_excluem": ["web"]}
+{"id": "rot-web-neg-03", "texto": "o que tenho de tarefas hoje?", "grupos_excluem": ["web"]}
+{"id": "rot-web-neg-04", "texto": "resume o PDF que eu mandei", "grupos_excluem": ["web"]}
+{"id": "rot-web-neg-05", "texto": "busca nas minhas notas o que escrevi sobre redes", "grupos_excluem": ["web"]}
+{"id": "rot-web-neg-06", "texto": "procure o arquivo contrato-final.pdf no meu PC", "grupos_excluem": ["web"]}
+{"id": "rot-obs-pos-01", "texto": "o que minhas notas dizem sobre rede zumbi?", "grupos_incluem": ["obsidian", "memoria"]}
+{"id": "rot-obs-pos-02", "texto": "cria uma nota no obsidian com a lista de compras", "grupos_incluem": ["obsidian", "memoria"]}
+{"id": "rot-obs-pos-03", "texto": "salva isso no cofre", "grupos_incluem": ["obsidian", "memoria"]}
+{"id": "rot-obs-pos-04", "texto": "lista as pastas do meu cofre", "grupos_incluem": ["obsidian", "memoria"]}
+{"id": "rot-obs-pos-05", "texto": "o que eu anotei sobre o projeto da horta?", "grupos_incluem": ["obsidian", "memoria"]}
+{"id": "rot-obs-pos-06", "texto": "me mostra minhas anotações de estudo sobre Linux", "grupos_incluem": ["obsidian", "memoria"]}
+{"id": "rot-obs-neg-01", "texto": "pesquise o câmbio do dólar", "grupos_excluem": ["obsidian", "memoria"]}
+{"id": "rot-obs-neg-02", "texto": "qual a cotação do euro?", "grupos_excluem": ["obsidian", "memoria"]}
+{"id": "rot-obs-neg-03", "texto": "acende a luz da cozinha", "grupos_excluem": ["obsidian", "memoria"]}
+{"id": "rot-zap-pos-01", "texto": "manda um e-mail pro João avisando do atraso", "grupos_incluem": ["zapier"]}
+{"id": "rot-zap-pos-02", "texto": "usa o zapier para criar um lead novo", "grupos_incluem": ["zapier"]}
+{"id": "rot-zap-pos-03", "texto": "tem algum gmail não lido de hoje?", "grupos_incluem": ["zapier"]}
+{"id": "rot-zap-pos-04", "texto": "envia um email de teste", "grupos_incluem": ["zapier"]}
+{"id": "rot-zap-neg-01", "texto": "pesquise o câmbio do dólar", "grupos_excluem": ["zapier"]}
+{"id": "rot-zap-neg-02", "texto": "abre o youtube", "grupos_excluem": ["zapier"]}
+{"id": "rot-zap-neg-03", "texto": "o que minhas notas dizem sobre Docker?", "grupos_excluem": ["zapier"]}
+{"id": "rot-ctx-pos-01", "texto": "como usar useEffect segundo a documentação do React?", "grupos_incluem": ["context7"]}
+{"id": "rot-ctx-pos-02", "texto": "me mostra a documentação da biblioteca pandas para merge", "grupos_incluem": ["context7"]}
+{"id": "rot-ctx-pos-03", "texto": "consulta o context7 sobre rotas do FastAPI", "grupos_incluem": ["context7"]}
+{"id": "rot-ctx-neg-01", "texto": "abre o documento da prefeitura", "grupos_excluem": ["context7"]}
+{"id": "rot-ctx-neg-02", "texto": "o que tem na biblioteca da faculdade amanhã?", "grupos_excluem": ["context7"]}
+{"id": "rot-ctx-neg-03", "texto": "pesquise o câmbio do dólar", "grupos_excluem": ["context7"]}
+{"id": "rot-ctx-neg-04", "texto": "o que o livro da biblioteca da escola diz sobre o Brasil Império?", "grupos_excluem": ["context7"]}
+{"id": "rot-tes-pos-01", "texto": "qual o prazo de encerramento do exercício financeiro?", "grupos_incluem": ["tesouraria"]}
+{"id": "rot-tes-pos-02", "texto": "como emitir uma OB no SIAFI?", "grupos_incluem": ["tesouraria"]}
+{"id": "rot-tes-pos-03", "texto": "quais as regras de suprimento de fundos?", "grupos_incluem": ["tesouraria"]}
+{"id": "rot-tes-pos-04", "texto": "como lançar uma diária no SCDP?", "grupos_incluem": ["tesouraria"]}
+{"id": "rot-tes-pos-05", "texto": "o que a cartilha diz sobre retenção de INSS na fonte?", "grupos_incluem": ["tesouraria"]}
+{"id": "rot-tes-pos-06", "texto": "o que significa a conta 11311.02.00?", "grupos_incluem": ["tesouraria"]}
+{"id": "rot-tes-pos-07", "texto": "e a 218810232?", "grupos_incluem": ["tesouraria"]}
+{"id": "rot-tes-pos-08", "texto": "como declarar a EFD-Reinf e a DCTFWeb?", "grupos_incluem": ["tesouraria"]}
+{"id": "rot-tes-pos-09", "texto": "qual o documento hábil para pagamento de passagens?", "grupos_incluem": ["tesouraria"]}
+{"id": "rot-tes-pos-10", "texto": "preciso do passo a passo de restos a pagar", "grupos_incluem": ["tesouraria"]}
+{"id": "rot-tes-neg-01", "texto": "paga a conta de luz hoje às 18h", "grupos_excluem": ["tesouraria"]}
+{"id": "rot-tes-neg-02", "texto": "qual o crédito disponível no meu cartão?", "grupos_excluem": ["tesouraria"]}
+{"id": "rot-tes-neg-03", "texto": "gosto de ouvir rap enquanto corro", "grupos_excluem": ["tesouraria"]}
+{"id": "rot-tes-neg-04", "texto": "assisti um TED muito bom sobre sono", "grupos_excluem": ["tesouraria"]}
+{"id": "rot-tes-neg-05", "texto": "quanto gastei com despesa de mercado esse mês?", "grupos_excluem": ["tesouraria"]}
+{"id": "rot-tes-neg-06", "texto": "liga o ar da sala", "grupos_excluem": ["tesouraria"]}
+{"id": "rot-tes-neg-07", "texto": "o que minhas notas dizem sobre Docker?", "grupos_excluem": ["tesouraria"]}
+{"id": "rot-tes-neg-08", "texto": "abre o youtube", "grupos_excluem": ["tesouraria"]}
+{"id": "rot-cham-pos-01", "texto": "abre um chamado pra corrigir isso", "grupos_incluem": ["chamados"]}
+{"id": "rot-cham-pos-02", "texto": "cria um PR pra se auto aperfeiçoar", "grupos_incluem": ["chamados"]}
+{"id": "rot-cham-pos-03", "texto": "qual o status do chamado 14?", "grupos_incluem": ["chamados"]}
+{"id": "rot-cham-pos-04", "texto": "abre uma issue no github sobre o erro do print", "grupos_incluem": ["chamados"]}
+{"id": "rot-cham-pos-05", "texto": "você precisa se corrigir nisso", "grupos_incluem": ["chamados"]}
+{"id": "rot-cham-neg-01", "texto": "quero aperfeiçoar meu inglês", "grupos_excluem": ["chamados"]}
+{"id": "rot-cham-neg-02", "texto": "preciso de uma correção no texto que escrevi", "grupos_excluem": ["chamados"]}
+{"id": "rot-cham-neg-03", "texto": "pesquise o câmbio do dólar", "grupos_excluem": ["chamados"]}
+{"id": "rot-cham-neg-04", "texto": "liga a luz da sala", "grupos_excluem": ["chamados"]}
+{"id": "rot-foco-sim-01", "texto": "abre o youtube", "foco": ["pc_abrir"]}
+{"id": "rot-foco-sim-02", "texto": "abra o spotify", "foco": ["pc_abrir"]}
+{"id": "rot-foco-sim-03", "texto": "por favor, abre o whatsapp", "foco": ["pc_abrir"]}
+{"id": "rot-foco-sim-04", "texto": "abrir a calculadora", "foco": ["pc_abrir"]}
+{"id": "rot-foco-sim-05", "texto": "abre a pasta do trabalho", "foco": ["pc_abrir"]}
+{"id": "rot-foco-sim-06", "texto": "ABRE O YOUTUBE", "foco": ["pc_abrir"]}
+{"id": "rot-foco-sim-07", "texto": "abre o youtube pra mim", "foco": ["pc_abrir"]}
+{"id": "rot-foco-sim-08", "texto": "abre o navegador.", "foco": ["pc_abrir"]}
+{"id": "rot-foco-sim-09", "texto": "pode abrir o youtube?", "foco": ["pc_abrir"]}
+{"id": "rot-foco-sim-10", "texto": "me abre o spotify", "foco": ["pc_abrir"]}
+{"id": "rot-foco-nao-01", "texto": "abre o youtube e me manda um print", "foco": []}
+{"id": "rot-foco-nao-02", "texto": "abre o chrome, depois pesquisa receita de bolo", "foco": []}
+{"id": "rot-foco-nao-03", "texto": "abre o spotify e toca jazz", "foco": []}
+{"id": "rot-foco-nao-04", "texto": "abre o excel; depois fecha", "foco": []}
+{"id": "rot-foco-nao-05", "texto": "abre o youtube então busca lofi", "foco": []}
+{"id": "rot-foco-nao-06", "texto": "abre o WhatsApp e o Spotify", "foco": []}
+{"id": "rot-foco-nao-07", "texto": "oi", "foco": []}
+{"id": "rot-foco-nao-08", "texto": "pesquisa o câmbio do dólar", "foco": []}
+{"id": "rot-foco-nao-09", "texto": "o que tem de novo no youtube hoje?", "foco": []}
+{"id": "rot-foco-nao-10", "texto": "tira um print da tela", "foco": []}
+{"id": "rot-caixa-01", "texto": "PESQUISA O CÂMBIO DO DÓLAR!!", "grupos_incluem": ["web"]}
+{"id": "rot-caixa-02", "texto": "Cria uma NOTA no Obsidian, por favor…", "grupos_incluem": ["obsidian"]}
+{"id": "rot-caixa-03", "texto": "COMO EMITIR UMA OB NO SIAFI???", "grupos_incluem": ["tesouraria"]}
+{"id": "rot-comp-01", "texto": "pesquisa o câmbio do dólar e salva numa nota do obsidian", "grupos_incluem": ["web", "obsidian"]}
+{"id": "rot-comp-02", "texto": "manda por e-mail o resumo da documentação do React", "grupos_incluem": ["zapier", "context7"]}
+{"id": "rot-comp-03", "texto": "abre um chamado e depois me diz o status", "grupos_incluem": ["chamados"]}
+{"id": "rot-comp-04", "texto": "pesquise a cotação do dólar e me avise se o prazo de encerramento do exercício financeiro mudou", "grupos_incluem": ["web", "tesouraria"]}
+{"id": "rot-queixa-sim-01", "texto": "não ligou", "historico": true, "queixa": true}
+{"id": "rot-queixa-sim-02", "texto": "o PC não ligou", "historico": true, "queixa": true}
+{"id": "rot-queixa-sim-03", "texto": "não digitou a senha", "historico": true, "queixa": true}
+{"id": "rot-queixa-sim-04", "texto": "você errou de novo", "historico": true, "queixa": true}
+{"id": "rot-queixa-sim-05", "texto": "isso está errado", "historico": true, "queixa": true}
+{"id": "rot-queixa-sim-06", "texto": "falhou de novo", "historico": true, "queixa": true}
+{"id": "rot-queixa-sim-07", "texto": "deu erro aqui", "historico": true, "queixa": true}
+{"id": "rot-queixa-sim-08", "texto": "continua sem funcionar", "historico": true, "queixa": true}
+{"id": "rot-queixa-sim-09", "texto": "o print não chegou", "historico": true, "queixa": true}
+{"id": "rot-queixa-sim-10", "texto": "não abriu o app", "historico": true, "queixa": true}
+{"id": "rot-queixa-sim-11", "texto": "você disse que ia mandar", "historico": true, "queixa": true}
+{"id": "rot-queixa-sim-12", "texto": "não apareceu nada na tela", "historico": true, "queixa": true}
+{"id": "rot-queixa-sim-13", "texto": "não funcionou", "historico": true, "queixa": true}
+{"id": "rot-queixa-sim-14", "texto": "não deu certo", "historico": true, "queixa": true}
+{"id": "rot-queixa-sim-15", "texto": "ainda não enviou", "historico": true, "queixa": true}
+{"id": "rot-queixa-sim-16", "texto": "isso não funciona direito", "historico": true, "queixa": true}
+{"id": "rot-queixa-sim-17", "texto": "esqueceu de mandar o print", "historico": true, "queixa": true}
+{"id": "rot-queixa-nao-01", "texto": "não liguei o ar ainda, depois eu vejo", "historico": true, "queixa": false}
+{"id": "rot-queixa-nao-02", "texto": "o carro dele deu erro no motor", "historico": true, "queixa": false}
+{"id": "rot-queixa-nao-03", "texto": "o meu ônibus falhou hoje", "historico": true, "queixa": false}
+{"id": "rot-queixa-nao-04", "texto": "ele errou o pênalti no jogo", "historico": true, "queixa": false}
+{"id": "rot-queixa-nao-05", "texto": "valeu, deu certo!", "historico": true, "queixa": false}
+{"id": "rot-queixa-nao-06", "texto": "perfeito, funcionou", "historico": true, "queixa": false}
+{"id": "rot-queixa-nao-07", "texto": "ligue o PC", "historico": true, "queixa": false}
+{"id": "rot-queixa-nao-08", "texto": "oi, tudo bem?", "historico": true, "queixa": false}
+{"id": "rot-queixa-nao-09", "texto": "qual a agenda de amanhã?", "historico": true, "queixa": false}
+{"id": "rot-queixa-nao-10", "texto": "manda o print da tela", "historico": true, "queixa": false}
+{"id": "rot-queixa-nao-11", "texto": "obrigado!", "historico": true, "queixa": false}
+{"id": "rot-queixa-nao-12", "texto": "não gostei da cor do site", "historico": true, "queixa": false}
+{"id": "rot-queixa-nao-13", "texto": "não sei o que fazer hoje", "historico": true, "queixa": false}
+{"id": "rot-queixa-cit-01", "texto": "você escreveu \"não ligou\" antes, certo?", "historico": true, "queixa": false}
+{"id": "rot-queixa-cit-02", "texto": "o log diz `deu erro` na linha 3", "historico": true, "queixa": false}
+{"id": "rot-queixa-cit-03", "texto": "a frase «não funcionou» está no manual", "historico": true, "queixa": false}
+{"id": "rot-queixa-cit-04", "texto": "a legenda ‘não ligou’ aparece no vídeo", "historico": true, "queixa": false}
+{"id": "rot-queixa-caixa-01", "texto": "NÃO DIGITOU A SENHA!!", "historico": true, "queixa": true}
+{"id": "rot-queixa-semhist-01", "texto": "não ligou", "historico": false, "queixa": false}
+{"id": "rot-queixa-semhist-02", "texto": "você disse que ia chover", "historico": false, "queixa": false}
+{"id": "rot-queixa-semhist-03", "texto": "deu erro", "historico": false, "queixa": false}
+{"id": "rot-queixa-semhist-04", "texto": "NÃO DIGITOU A SENHA", "historico": false, "queixa": false}

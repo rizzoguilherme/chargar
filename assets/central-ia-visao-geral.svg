@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="1200" height="860" font-family="Segoe UI, Arial, sans-serif">
+<title>Central de IA: o que é e onde estamos</title>
+<rect width="1200" height="860" fill="#ffffff"/>
+<defs><marker id="h" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e1e1e"/></marker></defs>
+<text text-anchor="start" font-size="28" fill="#1e1e1e"><tspan x="330" y="57.8">Central de IA: o que é e onde estamos</tspan></text>
+<text text-anchor="start" font-size="20" fill="#757575"><tspan x="60" y="107.0">1. Os três papéis (quem faz o quê)</tspan></text>
+<text text-anchor="start" font-size="20" fill="#757575"><tspan x="60" y="377.0">2. O que existe no código (pasta central_ia/)</tspan></text>
+<text text-anchor="start" font-size="20" fill="#757575"><tspan x="60" y="572.0">3. Onde estamos</tspan></text>
+<rect x="60" y="120" width="260" height="120" rx="14" fill="#d0bfff" stroke="#8b5cf6" stroke-width="2"/>
+<text text-anchor="middle" font-size="18" fill="#1e1e1e"><tspan x="190.0" y="163.8">Coordenador</tspan><tspan x="190.0" y="186.3">Claude / Codex</tspan><tspan x="190.0" y="208.8">escreve spec e testes</tspan></text>
+<rect x="470" y="120" width="260" height="120" rx="14" fill="#b2f2bb" stroke="#22c55e" stroke-width="2"/>
+<text text-anchor="middle" font-size="18" fill="#1e1e1e"><tspan x="600.0" y="163.8">Executor</tspan><tspan x="600.0" y="186.3">OpenCode + modelo local</tspan><tspan x="600.0" y="208.8">cópia isolada do projeto</tspan></text>
+<rect x="880" y="120" width="260" height="120" rx="14" fill="#ffd8a8" stroke="#f59e0b" stroke-width="2"/>
+<text text-anchor="middle" font-size="18" fill="#1e1e1e"><tspan x="1010.0" y="163.8">Testador</tspan><tspan x="1010.0" y="186.3">Codex revisa o diff</tspan><tspan x="1010.0" y="208.8">e roda o pre-commit</tspan></text>
+<rect x="60" y="265" width="1080" height="50" rx="14" fill="#fff3bf" stroke="#f59e0b" stroke-width="2"/>
+<text text-anchor="middle" font-size="18" fill="#1e1e1e"><tspan x="600.0" y="296.3">Você (operador) aprova tudo que sai da máquina: boleto, envio, pagamento</tspan></text>
+<rect x="60" y="390" width="250" height="110" rx="14" fill="#a5d8ff" stroke="#4a9eed" stroke-width="2"/>
+<text text-anchor="middle" font-size="18" fill="#1e1e1e"><tspan x="185.0" y="428.8">Núcleo</tspan><tspan x="185.0" y="451.3">fluxo, estado e</tspan><tspan x="185.0" y="473.8">testes isolados</tspan></text>
+<rect x="337" y="390" width="250" height="110" rx="14" fill="#d0bfff" stroke="#8b5cf6" stroke-width="2"/>
+<text text-anchor="middle" font-size="18" fill="#1e1e1e"><tspan x="462.0" y="428.8">Agentes</tspan><tspan x="462.0" y="451.3">Claude, Codex, Gemini</tspan><tspan x="462.0" y="473.8">e modelo local</tspan></text>
+<rect x="614" y="390" width="250" height="110" rx="14" fill="#eebefa" stroke="#ec4899" stroke-width="2"/>
+<text text-anchor="middle" font-size="18" fill="#1e1e1e"><tspan x="739.0" y="428.8">Medição</tspan><tspan x="739.0" y="451.3">uso, contexto e</tspan><tspan x="739.0" y="473.8">benchmarks</tspan></text>
+<rect x="891" y="390" width="250" height="110" rx="14" fill="#c3fae8" stroke="#06b6d4" stroke-width="2"/>
+<text text-anchor="middle" font-size="18" fill="#1e1e1e"><tspan x="1016.0" y="428.8">Piloto GRU</tspan><tspan x="1016.0" y="451.3">mensagem → formulário</tspan><tspan x="1016.0" y="473.8">→ boleto em PDF</tspan></text>
+<rect x="60" y="585" width="340" height="250" rx="14" fill="#b2f2bb" stroke="#22c55e" stroke-width="2"/>
+<text text-anchor="middle" font-size="18" fill="#1e1e1e"><tspan x="230.0" y="637.5">Feito hoje</tspan><tspan x="230.0" y="660.0"></tspan><tspan x="230.0" y="682.5">- Modelo local com 64K</tspan><tspan x="230.0" y="705.0">- Compactação reserved 8192</tspan><tspan x="230.0" y="727.5">- Prompt de 11,9K para 4,1K</tspan><tspan x="230.0" y="750.0">- Pesquisa de 19 modelos</tspan><tspan x="230.0" y="772.5">- Projeto organizado + READMEs</tspan><tspan x="230.0" y="795.0">- Cópias antigas arquivadas</tspan></text>
+<rect x="430" y="585" width="340" height="250" rx="14" fill="#fff3bf" stroke="#f59e0b" stroke-width="2"/>
+<text text-anchor="middle" font-size="18" fill="#1e1e1e"><tspan x="600.0" y="648.8">Seu trabalho em andamento</tspan><tspan x="600.0" y="671.3"></tspan><tspan x="600.0" y="693.8">- módulos whatsapp*</tspan><tspan x="600.0" y="716.3">- ajustes em gru_*</tspan><tspan x="600.0" y="738.8">- codex_usage</tspan><tspan x="600.0" y="761.3"></tspan><tspan x="600.0" y="783.8">(ainda não commitado)</tspan></text>
+<rect x="800" y="585" width="340" height="250" rx="14" fill="#ffc9c9" stroke="#ef4444" stroke-width="2"/>
+<text text-anchor="middle" font-size="18" fill="#1e1e1e"><tspan x="970.0" y="660.0">Pendente</tspan><tspan x="970.0" y="682.5"></tspan><tspan x="970.0" y="705.0">- Hook Gitleaks (falta Go)</tspan><tspan x="970.0" y="727.5">- Erro 502 sem streaming</tspan><tspan x="970.0" y="750.0">- Mesclar codex-coordinator-usage?</tspan><tspan x="970.0" y="772.5">- Commitar pesquisa de modelos</tspan></text>
+<line x1="320" y1="180" x2="468" y2="180" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<text text-anchor="middle" font-size="16" fill="#1e1e1e"><tspan x="395.0" y="164.6">spec</tspan></text>
+<line x1="730" y1="180" x2="878" y2="180" stroke="#1e1e1e" stroke-width="2" marker-end="url(#h)"/>
+<text text-anchor="middle" font-size="16" fill="#1e1e1e"><tspan x="805.0" y="164.6">código</tspan></text>
+</svg>

@@ -1,0 +1,107 @@
+"""Compara busca literal (FTS), vetorial e hibrida do central_ia.rag; acerto = trecho com a resposta."""
+
+import sys
+import time
+import unicodedata
+from array import array
+from pathlib import Path
+
+sys.path.insert(0, r"C:\dev\central-ia")
+from central_ia.rag import DEFAULT_EXCLUDE, RRF_K, RagIndex, _fts_query, _normalize, http_embedder  # noqa: E402
+
+# (pergunta parafraseada, regex-literal que o trecho deve conter, sem acento e minusculo)
+Q = [
+    ("Qual a velocidade de geração do gpt-oss em tokens por segundo?", "118 tok/s"),
+    ("Qual vulnerabilidade permitia forjar a confirmação no webhook?", "x-hub-signature-256"),
+    ("Quantas páginas HTML tem o site da pizzaria feito pelo Gemma?", "5 html"),
+    ("Onde está guardada a senha do painel do OmniRoute local?", "omniroute_local_admin"),
+    ("Como paro o processo do bot do Telegram?", "taskkill /pid 30272"),
+    ("Quanto demora para o roteador trocar de modelo?", "5-11 s"),
+    ("Por que a fila de GPU não pode rodar dentro da sessão do agente?", "pouca memoria"),
+    ("Qual a licença do Ministral 3?", "apache-2.0"),
+    ("Quanto custa o Flash-Lite pago por milhão de tokens?", "0,30 / saida 2,50"),
+    ("Qual tag do Ollama devo evitar nos embeddings do Qwen?", "evitar `latest`"),
+    ("Qual versão mínima do PaddlePaddle o PaddleOCR-VL pede?", "3.2.1"),
+    ("Qual gerador de imagem diz caber em 16 GB com 8 passos?", "z-image-turbo"),
+    ("Quantos segundos tem a janela acústica do Whisper?", "30 s"),
+    ("Quantas vezes o Gemma acertou referência entre documentos?", "0/9"),
+    ("Por que os combos novos davam erro 503 no OmniRoute local?", "model_not_in_catalog"),
+    ("Que erro aparece quando a imagem é recusada pelo OmniRoute?", "capability_mismatch"),
+    ("Em que codificação o log do PowerShell sai e como filtrar?", "utf-16"),
+    ("Quantas branches locais tarefa já estão na main?", "40 branches"),
+    ("O que o usuário disse sobre liberar mais skills no OpenCode?", "nao liberar mais"),
+    ("Quais as taxas de acerto do Qwen3.6 com raciocínio ligado no código?", "15/24"),
+    ("Qual comando sobe o llama-server já com um preset carregado?", "start-llama.ps1"),
+    ("Que modelo de embeddings já foi baixado e onde?", "qwen3-embedding-0.6b-q8_0.gguf"),
+    ("Qual o contexto máximo de saída do Gemini Flash?", "65.536"),
+    ("Que aviso há sobre usar assinatura de login no OmniRoute?", "login de assinatura"),
+]
+
+
+import os
+if os.environ.get("QF"): exec(open(os.environ["QF"], encoding="utf8").read())
+
+
+def norm(s: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if not unicodedata.combining(c))
+
+
+import json, urllib.request
+from central_ia import rag
+_orig = rag.chunk_markdown
+if os.environ.get("NOPREFIX"):
+    rag.QUERY_PREFIX = ""
+if os.environ.get("CH"):
+    rag.chunk_markdown = lambda text, heading=rag.MD_HEADING: _orig(text, int(os.environ["CH"]), heading)
+
+
+def rerank(url, q, ids, text_by_id):
+    body = json.dumps({"query": q, "documents": [text_by_id[i] for i in ids]}).encode()
+    req = urllib.request.Request(url, body, {"Content-Type": "application/json"})
+    out = json.load(urllib.request.urlopen(req, timeout=300))["results"]
+    order = sorted(out, key=lambda r: -r["relevance_score"])
+    return [ids[r["index"]] for r in order]
+
+
+def main() -> None:
+    base = sys.argv[1]
+    idx = RagIndex(Path(sys.argv[2]), http_embedder(base))
+    root = Path(r"C:\dev\central-ia")
+    if "--reindex" in sys.argv:
+        t = time.time()
+        n = idx.index(root, DEFAULT_EXCLUDE + ("dados", "tests", "bench-local", "var", "skills"))
+        print(f"{n} pedacos em {time.time() - t:.0f}s")
+    rows = list(idx.db.execute("SELECT id, text FROM chunks"))
+    raw = dict(rows)
+    text = {r: norm(t) for r, t in rows}
+    vecs = {}
+    for rowid, blob in idx.db.execute("SELECT id, vec FROM chunks"):
+        v = array("f")
+        v.frombytes(blob)
+        vecs[rowid] = v
+    res = {"fts": [], "vetor": [], "hibrido": [], "hib+rerank": []}
+    for q, gold in Q:
+        qv = _normalize(idx.embed([q], True)[0])
+        vr = sorted(vecs, key=lambda r: -sum(a * b for a, b in zip(qv, vecs[r], strict=True)))[:20]
+        m = _fts_query(q)
+        fr = [r for (r,) in idx.db.execute("SELECT rowid FROM fts WHERE fts MATCH ? ORDER BY bm25(fts) LIMIT 20", (m,))]
+        f: dict[int, float] = {}
+        for rk in (vr, fr):
+            for p, r in enumerate(rk):
+                f[r] = f.get(r, 0) + 1 / (RRF_K + p)
+        hr = sorted(f, key=f.__getitem__, reverse=True)[:20]
+        rr = rerank(os.environ["RR"], q, hr, raw) if os.environ.get("RR") else []
+        for name, rk in (("fts", fr), ("vetor", vr), ("hibrido", hr), ("hib+rerank", rr)):
+            pos = next((i + 1 for i, r in enumerate(rk) if gold in text[r]), None)
+            res[name].append(pos)
+    print(f"{len(rows)} pedacos, {len(Q)} perguntas")
+    for name, ps in res.items():
+        h = lambda k: sum(1 for p in ps if p and p <= k)  # noqa: E731
+        mrr = sum(1 / p for p in ps if p) / len(ps)
+        print(f"{name:10} @1={h(1)} @3={h(3)} @5={h(5)} @10={h(10)} MRR={mrr:.3f}")
+    if "-v" in sys.argv:
+        for (q, g), a, b, c, d in zip(Q, *res.values(), strict=True):
+            print(f"fts={a} vet={b} hib={c} rr={d} | {g}")
+
+
+main()

@@ -1,0 +1,26 @@
+[Unit]
+Description=Servidor MCP do Google para o Chargar (Gmail, Drive, Planilhas, Tarefas e Agenda; escrita so pelo cartao)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/central-ia
+# Escuta so em 127.0.0.1 (8712; 8704/8705 sao embedding e reranker, 8706 Notion, 8710/8711 gateways).
+# Biblioteca padrao, sem venv. Leitura exige o token comum; as escritas so aparecem e rodam com o
+# token de escrita (o que o Chargar apresenta e que passa pelo cartao do write_gate).
+# agenda_google.json (client_id, client_secret e refresh_token do OAuth do dono) fica so aqui, chmod 600.
+Environment=MCP_HOST=127.0.0.1
+Environment=MCP_PORT=8712
+Environment=MCP_DEMO=0
+Environment=MCP_TOKEN_FILE=/home/ubuntu/central-ia/.env/mcp_google.key
+Environment=MCP_WRITE_TOKEN_FILE=/home/ubuntu/central-ia/.env/mcp_google_escrita.key
+Environment=GOOGLE_CALENDAR_TOKEN_FILE=/home/ubuntu/central-ia/.env/agenda_google.json
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -m central_ia.mcp_http_server
+Restart=on-failure
+RestartSec=10
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

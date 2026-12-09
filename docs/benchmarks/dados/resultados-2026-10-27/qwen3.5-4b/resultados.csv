@@ -1,0 +1,25 @@
+data_hora;modelo;tarefa;nivel;categoria;rodada;testes_total;testes_ok;aprovado;violacoes_ruff;regras_violadas;tokens_saida;tokens_estimados;ttft_s;tempo_total_s;tok_s;vram_pico_mib;erro
+2026-10-26T20:25:36;qwen3.5-4b;t01_moeda_brl;facil;implementacao;1;23;12;0;3;B904 D100 F401;2223;0;0.2;20.46;109.7;5518;
+2026-10-26T20:25:55;qwen3.5-4b;t01_moeda_brl;facil;implementacao;2;23;9;0;3;B904 D100;2111;0;0.09;19.39;109.4;5548;
+2026-10-26T20:26:11;qwen3.5-4b;t01_moeda_brl;facil;implementacao;3;23;12;0;4;B007 B904 D100 F401;1704;0;0.09;15.68;109.3;5600;
+2026-10-26T20:26:21;qwen3.5-4b;t02_validar_cnpj;facil;implementacao;1;18;13;0;2;B904 F401;1112;0;0.18;10.39;108.9;5528;
+2026-10-26T20:26:31;qwen3.5-4b;t02_validar_cnpj;facil;implementacao;2;18;0;0;5;invalid-syntax;1022;0;0.08;9.56;107.8;5524;importacao: SyntaxError: invalid syntax
+2026-10-26T20:26:42;qwen3.5-4b;t02_validar_cnpj;facil;implementacao;3;18;18;1;0;;1177;0;0.1;11.05;107.5;5524;
+2026-10-26T20:28:00;qwen3.5-4b;t03_dias_uteis;medio;implementacao;1;15;0;0;3;invalid-syntax;8192;0;0.17;77.98;105.3;5579;importacao: SyntaxError: invalid syntax
+2026-10-26T20:28:16;qwen3.5-4b;t03_dias_uteis;medio;implementacao;2;15;14;0;2;D100 F401;1743;0;0.11;16.3;107.7;5579;
+2026-10-26T20:29:35;qwen3.5-4b;t03_dias_uteis;medio;implementacao;3;15;0;0;3;invalid-syntax;8192;0;0.09;78.17;104.9;5579;importacao: SyntaxError: invalid syntax
+2026-10-26T20:29:51;qwen3.5-4b;t04_reconciliar;medio;implementacao;1;12;5;0;3;D100 D101 F401;1705;0;0.2;16.08;107.4;5622;
+2026-10-26T20:30:05;qwen3.5-4b;t04_reconciliar;medio;implementacao;2;12;2;0;3;D100 D101 F841;1548;0;0.09;14.45;107.8;5585;
+2026-10-26T20:30:21;qwen3.5-4b;t04_reconciliar;medio;implementacao;3;12;10;0;3;B007 D100 D101;1606;0;0.1;15.31;105.6;5595;
+2026-10-26T20:30:25;qwen3.5-4b;t05_corrigir_bug;medio;correcao;1;13;13;1;0;;446;0;0.19;4.35;107.0;5618;
+2026-10-26T20:30:29;qwen3.5-4b;t05_corrigir_bug;medio;correcao;2;13;13;1;0;;443;0;0.05;4.18;107.4;5654;
+2026-10-26T20:30:33;qwen3.5-4b;t05_corrigir_bug;medio;correcao;3;13;13;1;0;;435;0;0.04;4.15;105.8;5668;
+2026-10-26T20:30:43;qwen3.5-4b;t06_refatorar;medio;refatoracao;1;8;2;0;1;D100;997;0;0.22;9.5;107.4;5669;
+2026-10-26T20:31:00;qwen3.5-4b;t06_refatorar;medio;refatoracao;2;8;7;0;0;;1862;0;0.09;17.4;107.6;5579;
+2026-10-26T20:31:12;qwen3.5-4b;t06_refatorar;medio;refatoracao;3;8;3;0;1;D100;1256;0;0.1;11.74;107.8;5579;
+2026-10-26T20:31:30;qwen3.5-4b;t07_cache_lru_ttl;dificil;implementacao;1;14;11;0;1;D100;1912;0;0.24;18.01;107.6;5579;
+2026-10-26T20:31:51;qwen3.5-4b;t07_cache_lru_ttl;dificil;implementacao;2;14;7;0;1;D100;2242;0;0.11;21.0;107.4;5579;
+2026-10-26T20:32:10;qwen3.5-4b;t07_cache_lru_ttl;dificil;implementacao;3;14;12;0;10;D100 F821;1906;0;0.11;17.89;107.2;5585;
+2026-10-26T20:32:18;qwen3.5-4b;t08_retry_backoff;dificil;implementacao;1;15;12;0;2;B004 D100;853;0;0.24;8.14;108.0;5585;
+2026-10-26T20:32:25;qwen3.5-4b;t08_retry_backoff;dificil;implementacao;2;15;7;0;1;D100;717;0;0.09;6.74;107.9;5585;
+2026-10-26T20:33:43;qwen3.5-4b;t08_retry_backoff;dificil;implementacao;3;15;0;0;3;invalid-syntax;8192;0;0.06;78.42;104.5;5652;importacao: SyntaxError: invalid syntax

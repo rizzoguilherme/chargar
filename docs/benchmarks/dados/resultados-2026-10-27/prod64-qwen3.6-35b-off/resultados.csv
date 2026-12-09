@@ -1,0 +1,25 @@
+data_hora;modelo;tarefa;nivel;categoria;rodada;testes_total;testes_ok;aprovado;violacoes_ruff;regras_violadas;tokens_saida;tokens_estimados;ttft_s;tempo_total_s;tok_s;vram_pico_mib;erro
+2026-10-27T18:47:47;qwen3.6-35b;t01_moeda_brl;facil;implementacao;1;23;23;1;1;B904;2033;0;13.03;48.7;57.0;14664;
+2026-10-27T18:48:34;qwen3.6-35b;t01_moeda_brl;facil;implementacao;2;23;23;1;3;B904 F401 F811;2760;0;0.19;46.5;59.6;14612;
+2026-10-27T18:49:11;qwen3.6-35b;t01_moeda_brl;facil;implementacao;3;23;17;0;1;B904;2201;0;0.17;36.91;59.9;14611;
+2026-10-27T18:49:38;qwen3.6-35b;t02_validar_cnpj;facil;implementacao;1;18;18;1;0;;1512;0;1.51;26.78;59.8;14608;
+2026-10-27T18:50:01;qwen3.6-35b;t02_validar_cnpj;facil;implementacao;2;18;18;1;0;;1374;0;0.16;22.87;60.5;14589;
+2026-10-27T18:50:23;qwen3.6-35b;t02_validar_cnpj;facil;implementacao;3;18;18;1;0;;1302;0;0.17;22.0;59.6;14688;
+2026-10-27T18:52:01;qwen3.6-35b;t03_dias_uteis;medio;implementacao;1;15;11;0;3;F841;5785;0;1.42;98.01;59.9;14681;
+2026-10-27T18:53:37;qwen3.6-35b;t03_dias_uteis;medio;implementacao;2;15;0;0;0;;2186;0;0.19;36.59;60.1;14608;testes passaram de 60s
+2026-10-27T18:54:49;qwen3.6-35b;t03_dias_uteis;medio;implementacao;3;15;7;0;3;F821 F841;3951;0;0.26;71.28;55.6;15089;
+2026-10-27T18:55:18;qwen3.6-35b;t04_reconciliar;medio;implementacao;1;12;12;1;2;B904;1641;0;1.4;29.39;58.6;14956;
+2026-10-27T18:55:51;qwen3.6-35b;t04_reconciliar;medio;implementacao;2;12;12;1;4;B904 D100;1863;0;0.15;32.85;57.0;15190;
+2026-10-27T18:56:28;qwen3.6-35b;t04_reconciliar;medio;implementacao;3;12;11;0;1;F401;2093;0;0.13;36.9;56.9;15042;
+2026-10-27T18:56:39;qwen3.6-35b;t05_corrigir_bug;medio;correcao;1;13;13;1;0;;529;0;1.51;10.72;57.4;15206;
+2026-10-27T18:56:48;qwen3.6-35b;t05_corrigir_bug;medio;correcao;2;13;13;1;0;;549;0;0.08;9.44;58.6;15206;
+2026-10-27T18:56:58;qwen3.6-35b;t05_corrigir_bug;medio;correcao;3;13;13;1;0;;568;0;0.09;9.8;58.5;15154;
+2026-10-27T18:57:23;qwen3.6-35b;t06_refatorar;medio;refatoracao;1;8;8;1;0;;1323;0;2.3;24.63;59.3;15250;
+2026-10-27T18:57:43;qwen3.6-35b;t06_refatorar;medio;refatoracao;2;8;8;1;0;;1165;0;0.17;20.2;58.2;15409;
+2026-10-27T18:58:06;qwen3.6-35b;t06_refatorar;medio;refatoracao;3;8;8;1;0;;1304;0;0.19;23.02;57.1;15546;
+2026-10-27T18:59:06;qwen3.6-35b;t07_cache_lru_ttl;dificil;implementacao;1;14;14;1;0;;3384;0;2.32;59.94;58.7;15438;
+2026-10-27T18:59:49;qwen3.6-35b;t07_cache_lru_ttl;dificil;implementacao;2;14;14;1;1;F841;2514;0;0.18;42.28;59.7;14975;
+2026-10-27T19:00:30;qwen3.6-35b;t07_cache_lru_ttl;dificil;implementacao;3;14;14;1;0;;2406;0;0.18;40.87;59.1;15196;
+2026-10-27T19:01:09;qwen3.6-35b;t08_retry_backoff;dificil;implementacao;1;15;15;1;1;F401;2143;0;2.15;38.78;58.5;15157;
+2026-10-27T19:01:37;qwen3.6-35b;t08_retry_backoff;dificil;implementacao;2;15;15;1;3;B904 F401;1666;0;0.13;28.59;58.5;14991;
+2026-10-27T19:02:05;qwen3.6-35b;t08_retry_backoff;dificil;implementacao;3;15;14;0;3;B904 F401;1624;0;0.14;27.48;59.4;14999;

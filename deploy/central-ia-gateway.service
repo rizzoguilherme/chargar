@@ -1,0 +1,20 @@
+[Unit]
+Description=Central IA gateway (Telegram, GRU, avatar)
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/central-ia
+# O .env não sobrescreve variáveis já definidas; estas valem para a E2.
+Environment=GRU_HEADLESS=1
+EnvironmentFile=/home/ubuntu/central-ia/.env/hosts.env
+Environment=OMNIROUTE_KEY_FILE=/home/ubuntu/central-ia/.env/omniroute_bot.key
+Environment=LD_LIBRARY_PATH=/home/ubuntu/central-ia/chromium-libs/usr/lib/x86_64-linux-gnu:/home/ubuntu/central-ia/chromium-libs/lib/x86_64-linux-gnu
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -m central_ia.gateway
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

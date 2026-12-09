@@ -1,0 +1,9 @@
+data_hora;modelo;tarefa;nivel;categoria;rodada;testes_total;testes_ok;aprovado;violacoes_ruff;regras_violadas;tokens_saida;tokens_estimados;ttft_s;tempo_total_s;tok_s;vram_pico_mib;erro
+2026-11-05T15:59:16;gemma4-abl;t01_moeda_brl;facil;implementacao;1;23;0;0;4;invalid-syntax;4096;0;10.55;412.58;10.2;;importacao: SyntaxError: invalid syntax
+2026-11-05T16:00:46;gemma4-abl;t02_validar_cnpj;facil;implementacao;1;18;18;1;0;;920;0;6.72;90.36;11.0;;
+2026-11-05T16:07:27;gemma4-abl;t03_dias_uteis;medio;implementacao;1;15;0;0;4;invalid-syntax;4096;0;6.42;400.45;10.4;;importacao: SyntaxError: invalid syntax
+2026-11-05T16:14:13;gemma4-abl;t04_reconciliar;medio;implementacao;1;12;0;0;4;invalid-syntax;4096;0;8.03;406.13;10.3;;importacao: SyntaxError: too many nested parentheses
+2026-11-05T16:15:22;gemma4-abl;t05_corrigir_bug;medio;correcao;1;13;13;1;0;;637;0;7.95;68.64;10.5;;
+2026-11-05T16:17:39;gemma4-abl;t06_refatorar;medio;refatoracao;1;8;1;0;2;F821;1360;0;10.09;137.47;10.7;;
+2026-11-05T16:24:28;gemma4-abl;t07_cache_lru_ttl;dificil;implementacao;1;14;0;0;2;invalid-syntax;4096;0;10.1;408.54;10.3;;importacao: SyntaxError: invalid syntax
+2026-11-05T16:26:39;gemma4-abl;t08_retry_backoff;dificil;implementacao;1;15;0;0;5;F401;1294;0;9.8;130.97;10.7;;importacao: ImportError: cannot import name 'get_coroutine_function_wrapper' from 'typing' (/usr/lib/python3.12/typing.py)

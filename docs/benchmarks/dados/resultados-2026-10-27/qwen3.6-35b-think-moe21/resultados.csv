@@ -1,0 +1,9 @@
+data_hora;modelo;tarefa;nivel;categoria;rodada;testes_total;testes_ok;aprovado;violacoes_ruff;regras_violadas;tokens_saida;tokens_estimados;ttft_s;tempo_total_s;tok_s;vram_pico_mib;erro
+2026-10-27T00:48:43;qwen3.6-35b-think-moe21;t01_moeda_brl;facil;implementacao;1;23;23;1;0;;11195;0;5.64;197.71;58.3;13834;
+2026-10-27T00:50:12;qwen3.6-35b-think-moe21;t02_validar_cnpj;facil;implementacao;1;18;18;1;0;;5337;0;1.44;89.3;60.7;13830;
+2026-10-27T00:55:12;qwen3.6-35b-think-moe21;t03_dias_uteis;medio;implementacao;1;15;0;0;4;invalid-syntax;16384;0;1.35;299.82;54.9;14143;importacao: SyntaxError: invalid syntax
+2026-10-27T00:59:51;qwen3.6-35b-think-moe21;t04_reconciliar;medio;implementacao;1;12;0;0;;;16384;0;1.44;278.81;59.1;13980;resposta vazia
+2026-10-27T01:01:21;qwen3.6-35b-think-moe21;t05_corrigir_bug;medio;correcao;1;13;13;1;0;;5236;0;1.53;90.48;58.9;14203;
+2026-10-27T01:03:52;qwen3.6-35b-think-moe21;t06_refatorar;medio;refatoracao;1;8;2;0;3;F821;8782;0;2.3;150.33;59.3;14441;
+2026-10-27T01:06:38;qwen3.6-35b-think-moe21;t07_cache_lru_ttl;dificil;implementacao;1;14;14;1;0;;9655;0;2.22;166.17;58.9;14438;
+2026-10-27T01:11:27;qwen3.6-35b-think-moe21;t08_retry_backoff;dificil;implementacao;1;15;0;0;;;16384;0;2.1;288.36;57.2;14527;resposta vazia

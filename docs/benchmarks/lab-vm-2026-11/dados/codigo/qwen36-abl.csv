@@ -1,0 +1,9 @@
+data_hora;modelo;tarefa;nivel;categoria;rodada;testes_total;testes_ok;aprovado;violacoes_ruff;regras_violadas;tokens_saida;tokens_estimados;ttft_s;tempo_total_s;tok_s;vram_pico_mib;erro
+2026-11-05T16:56:11;qwen36-abl;t01_moeda_brl;facil;implementacao;1;23;17;0;2;B904 F401;2979;0;7.18;215.58;14.3;;
+2026-11-05T16:57:45;qwen36-abl;t02_validar_cnpj;facil;implementacao;1;18;18;1;0;;1319;0;4.77;93.63;14.8;;
+2026-11-05T17:02:14;qwen36-abl;t03_dias_uteis;medio;implementacao;1;15;10;0;1;F841;3764;0;4.32;268.7;14.2;;
+2026-11-05T17:04:10;qwen36-abl;t04_reconciliar;medio;implementacao;1;12;11;0;1;F401;1637;0;5.58;116.38;14.8;;
+2026-11-05T17:04:49;qwen36-abl;t05_corrigir_bug;medio;correcao;1;13;13;1;0;;497;0;5.21;38.23;15.1;;
+2026-11-05T17:06:24;qwen36-abl;t06_refatorar;medio;refatoracao;1;8;8;1;0;;1284;0;6.86;95.23;14.5;;
+2026-11-05T17:11:21;qwen36-abl;t07_cache_lru_ttl;dificil;implementacao;1;14;0;0;4;invalid-syntax;4096;0;6.93;297.15;14.1;;importacao: SyntaxError: invalid syntax
+2026-11-05T17:13:06;qwen36-abl;t08_retry_backoff;dificil;implementacao;1;15;15;1;3;B904 F401;1442;0;6.68;104.57;14.7;;

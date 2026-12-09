@@ -1,0 +1,13 @@
+[Unit]
+Description=llama-server de reranking (Qwen3-Reranker-0.6B) para o RAG do Chargar
+After=network-online.target
+
+[Service]
+User=ubuntu
+# So em 127.0.0.1. Opcional: se a latencia na e5 passar de 5 s por consulta, remova RAG_RERANK_URL do MCP.
+ExecStart=/home/ubuntu/llama.cpp/llama-server -m /home/ubuntu/models/Qwen3-Reranker-0.6B-Q8_0.gguf --reranking --pooling rank --host 127.0.0.1 --port 8705 -c 4096 -t 3
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

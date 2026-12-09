@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="980" viewBox="0 0 1200 980"><rect width="1200" height="980" fill="white"/><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker></defs>
+<text x="35" y="52" font-family="Segoe UI, sans-serif" font-size="32" fill="#1e1e1e" text-anchor="start"><tspan x="35" dy="0">Central de IA · primeiro marco</tspan></text>
+<text x="35" y="86" font-family="Segoe UI, sans-serif" font-size="21" fill="#1e1e1e" text-anchor="start"><tspan x="35" dy="0">Modelos fortes coordenam e revisam; modelo local executa tarefas pequenas.</tspan></text>
+<rect x="35" y="115" width="235" height="95" rx="12" fill="#a5d8ff" stroke="#4a9eed" stroke-width="2"/>
+<text x="152.5" y="145" font-family="Segoe UI, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle"><tspan x="152.5" dy="0">VOCÊ</tspan><tspan x="152.5" dy="25">Objetivo + arquivos</tspan><tspan x="152.5" dy="25">+ critérios de aceitação</tspan></text>
+<rect x="390" y="115" width="400" height="130" rx="12" fill="#d0bfff" stroke="#8b5cf6" stroke-width="2"/>
+<text x="590" y="148.5" font-family="Segoe UI, sans-serif" font-size="21" fill="#1e1e1e" text-anchor="middle"><tspan x="590" dy="0">CONTROLADOR PYTHON</tspan><tspan x="590" dy="26.25">Valida JSON, caminhos e limites</tspan><tspan x="590" dy="26.25">Único escritor dos arquivos</tspan><tspan x="590" dy="26.25">Decide cada próxima etapa</tspan></text>
+<polyline points="270,160 390,160" fill="none" stroke="#495057" stroke-width="2"  marker-end="url(#arrow)"/>
+<text x="330" y="154.75" font-family="Segoe UI, sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle"><tspan x="330" dy="0">tarefa</tspan></text>
+<rect x="35" y="285" width="270" height="110" rx="12" fill="#a5d8ff" stroke="#4a9eed" stroke-width="2"/>
+<text x="170" y="322.5" font-family="Segoe UI, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle"><tspan x="170" dy="0">1 · COORDENADOR</tspan><tspan x="170" dy="25">Codex CLI / Claude Code</tspan><tspan x="170" dy="25">Planeja e delega via JSON</tspan></text>
+<polyline points="390,210 335,210 335,340 305,340" fill="none" stroke="#495057" stroke-width="2"  marker-end="url(#arrow)"/>
+<text x="347.5" y="269.75" font-family="Segoe UI, sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle"><tspan x="347.5" dy="0">planejar</tspan></text>
+<polyline points="305,375 370,375 370,230 390,230" fill="none" stroke="#495057" stroke-width="2"  marker-end="url(#arrow)"/>
+<text x="347.5" y="297.25" font-family="Segoe UI, sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle"><tspan x="347.5" dy="0">plano</tspan></text>
+<rect x="435" y="285" width="310" height="110" rx="12" fill="#ffd8a8" stroke="#f59e0b" stroke-width="2"/>
+<text x="590" y="322.5" font-family="Segoe UI, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle"><tspan x="590" dy="0">2 · EXECUTOR LOCAL</tspan><tspan x="590" dy="25">OmniRoute → local-coding</tspan><tspan x="590" dy="25">Propõe conteúdo dos arquivos</tspan></text>
+<polyline points="590,245 590,285" fill="none" stroke="#495057" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="845" y="115" width="315" height="130" rx="12" fill="#c3fae8" stroke="#06b6d4" stroke-width="2"/>
+<text x="1002.5" y="150" font-family="Segoe UI, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle"><tspan x="1002.5" dy="0">3 · VERIFICADOR</tspan><tspan x="1002.5" dy="25">Sandbox Docker</tspan><tspan x="1002.5" dy="25">Testes protegidos + hashes</tspan><tspan x="1002.5" dy="25">Demonstração restrita</tspan></text>
+<polyline points="790,170 845,170" fill="none" stroke="#495057" stroke-width="2"  marker-end="url(#arrow)"/>
+<polyline points="745,340 810,340 810,220 740,220" fill="none" stroke="#495057" stroke-width="2"  marker-end="url(#arrow)"/>
+<text x="742.5" y="274.75" font-family="Segoe UI, sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle"><tspan x="742.5" dy="0">proposta</tspan></text>
+<rect x="845" y="285" width="315" height="110" rx="12" fill="#a5d8ff" stroke="#4a9eed" stroke-width="2"/>
+<text x="1002.5" y="322.5" font-family="Segoe UI, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle"><tspan x="1002.5" dy="0">4 · REVISOR INDEPENDENTE</tspan><tspan x="1002.5" dy="25">Claude no fluxo inicial</tspan><tspan x="1002.5" dy="25">Aprova ou pede correções</tspan></text>
+<polyline points="1000,245 1000,285" fill="none" stroke="#495057" stroke-width="2"  marker-end="url(#arrow)"/>
+<text x="1000" y="259.75" font-family="Segoe UI, sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle"><tspan x="1000" dy="0">resultado</tspan></text>
+<rect x="845" y="435" width="315" height="70" rx="12" fill="#b2f2bb" stroke="#22c55e" stroke-width="2"/>
+<text x="1002.5" y="465" font-family="Segoe UI, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle"><tspan x="1002.5" dy="0">CONCLUÍDO</tspan><tspan x="1002.5" dy="25">Testes + revisão aprovados</tspan></text>
+<polyline points="1000,395 1000,435" fill="none" stroke="#495057" stroke-width="2"  marker-end="url(#arrow)"/>
+<polyline points="845,365 805,365 805,435 590,435 590,245" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+<text x="717.5" y="299.75" font-family="Segoe UI, sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle"><tspan x="717.5" dy="0">correção (até 2)</tspan></text>
+<rect x="35" y="435" width="355" height="95" rx="12" fill="#c3fae8" stroke="#06b6d4" stroke-width="2"/>
+<text x="212.5" y="465" font-family="Segoe UI, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle"><tspan x="212.5" dy="0">MEMÓRIA COMUM · SQLite</tspan><tspan x="212.5" dy="25">Mensagens, versões e hashes</tspan><tspan x="212.5" dy="25">Checkpoint + próxima ação</tspan></text>
+<polyline points="420,245 405,245 405,415 390,415 390,435" fill="none" stroke="#06b6d4" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+<text x="405" y="334.75" font-family="Segoe UI, sans-serif" font-size="18" fill="#1e1e1e" text-anchor="middle"><tspan x="405" dy="0">persistir</tspan></text>
+<text x="35" y="590" font-family="Segoe UI, sans-serif" font-size="25" fill="#1e1e1e" text-anchor="start"><tspan x="35" dy="0">Como a retomada se comporta</tspan></text>
+<rect x="35" y="615" width="250" height="85" rx="12" fill="#fff3bf" stroke="#f59e0b" stroke-width="2"/>
+<text x="160" y="652.5" font-family="Segoe UI, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle"><tspan x="160" dy="0">Agente fica indisponível</tspan><tspan x="160" dy="25">Confirma encerramento</tspan></text>
+<rect x="340" y="615" width="245" height="85" rx="12" fill="#c3fae8" stroke="#06b6d4" stroke-width="2"/>
+<text x="462.5" y="652.5" font-family="Segoe UI, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle"><tspan x="462.5" dy="0">Salva checkpoint</tspan><tspan x="462.5" dy="25">Reconcilia arquivos</tspan></text>
+<polyline points="285,655 340,655" fill="none" stroke="#495057" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="640" y="615" width="250" height="85" rx="12" fill="#d0bfff" stroke="#8b5cf6" stroke-width="2"/>
+<text x="765" y="652.5" font-family="Segoe UI, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle"><tspan x="765" dy="0">Próximo coordenador</tspan><tspan x="765" dy="25">retoma a etapa segura</tspan></text>
+<polyline points="585,655 640,655" fill="none" stroke="#495057" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="945" y="615" width="215" height="85" rx="12" fill="#fff3bf" stroke="#f59e0b" stroke-width="2"/>
+<text x="1052.5" y="652.5" font-family="Segoe UI, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle"><tspan x="1052.5" dy="0">Sem substituto:</tspan><tspan x="1052.5" dy="25">aguarda agente</tspan></text>
+<polyline points="890,655 945,655" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+<text x="35" y="745" font-family="Segoe UI, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start"><tspan x="35" dy="0">Sem dois escritores. Permissão bloqueada ou término incerto → atenção humana.</tspan></text>
+<rect x="35" y="775" width="1125" height="180" rx="12" fill="#fff3bf" stroke="#f59e0b" stroke-width="2"/>
+<text x="597.5" y="795" font-family="Segoe UI, sans-serif" font-size="20" fill="#1e1e1e" text-anchor="middle"><tspan x="597.5" dy="0">ESTADO ATUAL · 16/10/2026</tspan><tspan x="597.5" dy="25">Fluxo real completo (completed). Executor local OmniRoute validado; Gemini segue desabilitado.</tspan><tspan x="597.5" dy="25">Medição: UsageLog (.central-ia/usage.sqlite3), --tipo no run/resume e build_context com orçamento. 163 testes verdes.</tspan><tspan x="597.5" dy="25">Prova real #3: gpt-oss:20b, acerto de primeira 100%, 0 correções (amostra de 1; só valida o pipeline).</tspan><tspan x="597.5" dy="25">Atenção: gpt-oss:20b falha às vezes ao carregar (CUDA) e o combo cai para qwen3-coder; causa não investigada.</tspan><tspan x="597.5" dy="25">Próximo: integrar OpenCode, OpenClaw e Aider; importar logs do OmniRoute para medir falhas e fallback.</tspan></text>
+</svg>

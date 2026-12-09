@@ -1,0 +1,23 @@
+[Unit]
+Description=Servidor MCP de navegacao para o Chargar (web_ler, so leitura de pagina publica)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/central-ia
+# Escuta so em 127.0.0.1: so o Chargar, na mesma VM, fala com ele. Playwright fica no venv proprio.
+Environment=MCP_HOST=127.0.0.1
+Environment=MCP_PORT=8702
+Environment=MCP_DEMO=0
+Environment=MCP_TOKEN_FILE=/home/ubuntu/central-ia/.env/mcp_web.key
+Environment=WEB_LER=1
+# Busca academica (OpenAlex): copie a chave para esse arquivo na e5 (chmod 600) e reinicie a unidade.
+Environment=OPENALEX_KEY_FILE=/home/ubuntu/central-ia/.env/openalex.key
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/ubuntu/central-ia/.venv-web/bin/python -m central_ia.mcp_http_server
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

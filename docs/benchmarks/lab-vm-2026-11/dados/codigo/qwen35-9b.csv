@@ -1,0 +1,9 @@
+data_hora;modelo;tarefa;nivel;categoria;rodada;testes_total;testes_ok;aprovado;violacoes_ruff;regras_violadas;tokens_saida;tokens_estimados;ttft_s;tempo_total_s;tok_s;vram_pico_mib;erro
+2026-11-05T12:54:41;qwen35-9b;t01_moeda_brl;facil;implementacao;1;23;0;0;3;invalid-syntax;4096;0;11.42;641.38;6.5;;importacao: SyntaxError: invalid syntax
+2026-11-05T12:57:28;qwen35-9b;t02_validar_cnpj;facil;implementacao;1;18;10;0;1;F401;1074;0;7.59;166.58;6.8;;
+2026-11-05T13:08:08;qwen35-9b;t03_dias_uteis;medio;implementacao;1;15;0;0;3;invalid-syntax;4096;0;6.75;640.67;6.5;;importacao: SyntaxError: invalid syntax
+2026-11-05T13:12:38;qwen35-9b;t04_reconciliar;medio;implementacao;1;12;9;0;0;;1735;0;8.86;269.64;6.7;;
+2026-11-05T13:13:51;qwen35-9b;t05_corrigir_bug;medio;correcao;1;13;13;1;1;F401;437;0;8.37;73.09;6.8;;
+2026-11-05T13:19:42;qwen35-9b;t06_refatorar;medio;refatoracao;1;8;3;0;1;F821;2233;0;10.81;350.63;6.6;;
+2026-11-05T13:24:30;qwen35-9b;t07_cache_lru_ttl;dificil;implementacao;1;14;10;0;1;D100;1849;0;10.92;288.25;6.7;;
+2026-11-05T13:29:19;qwen35-9b;t08_retry_backoff;dificil;implementacao;1;15;0;0;8;F401 F821 F841;1855;0;10.45;288.3;6.7;;importacao: ModuleNotFoundError: No module named 'typing_extensions'

@@ -1,0 +1,53 @@
+name: chamado-guarda
+
+on:
+  push:
+    branches: [main]
+  # pull_request_target: o workflow e o script vêm da BASE, não do PR. Com `pull_request` o agente
+  # poderia editar este arquivo ou o script no próprio PR e passar. O PR entra só como dado.
+  # `edited` roda de novo quando a base do PR muda (PR B1->B0 limpo, depois base trocada para main).
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  # Falha o PR que tocar arquivo proibido, de qualquer branch (ver scripts/checar_proibidos.py).
+  proibidos:
+    if: github.event_name == 'pull_request_target'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4 # base (padrão do pull_request_target): código confiável
+        with:
+          fetch-depth: 0
+          # Mantém o token (só leitura): num repo privado o fetch abaixo precisa dele. Nada do PR roda.
+      # Só busca o commit do PR como ref de dado; nada dele é checado nem executado.
+      - run: git fetch --no-tags origin "refs/pull/${PR_NUMBER}/head:refs/guard/pr-head"
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+      - run: python3 scripts/checar_proibidos.py
+        env:
+          GUARD_BASE: ${{ github.event.pull_request.base.sha }}
+          GUARD_HEAD: refs/guard/pr-head
+  # SÓ DETECÇÃO: o plano do GitHub não oferece proteção de branch, então este job não impede
+  # o push na main; ele fica vermelho depois, avisando que o commit não veio de um PR.
+  push-na-main:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Commit na main veio de PR? (detecção, não bloqueia)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          prs=$(gh api "repos/${REPO}/commits/${SHA}/pulls" --jq '[.[] | select(.merged_at != null and .base.ref == "main")] | length')
+          if [ "$prs" = "0" ]; then
+            echo "::error::AVISO: commit ${SHA} foi direto na main, sem PR. O push já aconteceu (esta checagem só detecta, não bloqueia)."
+            exit 1
+          fi

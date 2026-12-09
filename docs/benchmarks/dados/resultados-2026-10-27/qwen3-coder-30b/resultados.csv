@@ -1,0 +1,25 @@
+data_hora;modelo;tarefa;nivel;categoria;rodada;testes_total;testes_ok;aprovado;violacoes_ruff;regras_violadas;tokens_saida;tokens_estimados;ttft_s;tempo_total_s;tok_s;vram_pico_mib;erro
+2026-10-26T19:38:46;qwen3-coder-30b;t01_moeda_brl;facil;implementacao;1;23;12;0;2;B904 D100;819;0;2.65;17.62;54.7;13146;
+2026-10-26T19:39:07;qwen3-coder-30b;t01_moeda_brl;facil;implementacao;2;23;14;0;2;B904 D100;1091;0;0.07;20.24;54.1;13131;
+2026-10-26T19:39:22;qwen3-coder-30b;t01_moeda_brl;facil;implementacao;3;23;18;0;2;B904 D100;842;0;0.07;15.33;55.2;13131;
+2026-10-26T19:39:43;qwen3-coder-30b;t02_validar_cnpj;facil;implementacao;1;18;18;1;1;D100;1046;0;1.36;21.09;53.0;13137;
+2026-10-26T19:40:02;qwen3-coder-30b;t02_validar_cnpj;facil;implementacao;2;18;18;1;1;D100;1042;0;0.08;19.14;54.7;13132;
+2026-10-26T19:40:22;qwen3-coder-30b;t02_validar_cnpj;facil;implementacao;3;18;18;1;1;D100;1042;0;0.07;19.07;54.8;13137;
+2026-10-26T19:40:36;qwen3-coder-30b;t03_dias_uteis;medio;implementacao;1;15;11;0;1;D100;722;0;1.23;14.63;53.9;13148;
+2026-10-26T19:40:51;qwen3-coder-30b;t03_dias_uteis;medio;implementacao;2;15;14;0;2;D100 F841;772;0;0.07;14.33;54.1;13132;
+2026-10-26T19:41:08;qwen3-coder-30b;t03_dias_uteis;medio;implementacao;3;15;14;0;1;D100;724;0;0.05;17.18;42.3;13391;
+2026-10-26T19:41:29;qwen3-coder-30b;t04_reconciliar;medio;implementacao;1;12;8;0;4;D100 D101 D103 F401;704;0;1.61;21.05;36.2;13258;
+2026-10-26T19:41:41;qwen3-coder-30b;t04_reconciliar;medio;implementacao;2;12;9;0;4;D100 D101 D103 F401;666;0;0.04;12.21;54.7;13258;
+2026-10-26T19:41:56;qwen3-coder-30b;t04_reconciliar;medio;implementacao;3;12;9;0;5;D100 D101 D103 F401;683;0;0.05;14.29;47.9;13258;
+2026-10-26T19:42:04;qwen3-coder-30b;t05_corrigir_bug;medio;correcao;1;13;13;1;14;ANN001 ANN201;365;0;1.32;8.16;53.4;13258;
+2026-10-26T19:42:11;qwen3-coder-30b;t05_corrigir_bug;medio;correcao;2;13;13;1;14;ANN001 ANN201;365;0;0.03;6.54;56.1;12949;
+2026-10-26T19:42:17;qwen3-coder-30b;t05_corrigir_bug;medio;correcao;3;13;13;1;14;ANN001 ANN201;361;0;0.04;6.46;56.2;12949;
+2026-10-26T19:42:32;qwen3-coder-30b;t06_refatorar;medio;refatoracao;1;8;4;0;1;D100;705;0;2.27;15.04;55.2;12949;
+2026-10-26T19:42:45;qwen3-coder-30b;t06_refatorar;medio;refatoracao;2;8;7;0;1;D100;712;0;0.05;12.82;55.8;12949;
+2026-10-26T19:42:58;qwen3-coder-30b;t06_refatorar;medio;refatoracao;3;8;7;0;1;D100;728;0;0.03;13.09;55.8;12949;
+2026-10-26T19:43:26;qwen3-coder-30b;t07_cache_lru_ttl;dificil;implementacao;1;14;12;0;10;ANN001 ANN201 B007 D100 F401;1403;0;2.11;27.57;55.1;12949;
+2026-10-26T19:43:52;qwen3-coder-30b;t07_cache_lru_ttl;dificil;implementacao;2;14;14;1;10;ANN001 ANN201 B007 D100 F401;1421;0;0.08;25.87;55.1;12949;
+2026-10-26T19:44:19;qwen3-coder-30b;t07_cache_lru_ttl;dificil;implementacao;3;14;14;1;9;ANN001 ANN201 D100 F401;1428;0;0.07;27.15;52.7;12953;
+2026-10-26T19:44:37;qwen3-coder-30b;t08_retry_backoff;dificil;implementacao;1;15;14;0;7;ANN202 B904 D100 F401;826;0;1.99;17.36;53.7;12949;
+2026-10-26T19:44:56;qwen3-coder-30b;t08_retry_backoff;dificil;implementacao;2;15;4;0;9;ANN202 B904 D100 F401 F821;796;0;0.06;19.42;41.1;13228;
+2026-10-26T19:45:22;qwen3-coder-30b;t08_retry_backoff;dificil;implementacao;3;15;14;0;7;ANN202 B904 D100 F401;832;0;0.06;25.67;32.5;13258;

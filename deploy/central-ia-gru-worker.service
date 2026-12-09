@@ -1,0 +1,22 @@
+[Unit]
+Description=Central IA trabalhador da GRU (gera os PDFs; sem Telegram nem modelo)
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/central-ia
+# Escuta só no IP da Tailscale da VM: GRU_WORKER_HOST vem de .env/hosts.env (fora do git).
+# O token fica em arquivo 600 fora do git.
+EnvironmentFile=/home/ubuntu/central-ia/.env/hosts.env
+Environment=GRU_HEADLESS=1
+Environment=GRU_WORKER_PORT=8710
+Environment=GRU_WORKER_TOKEN_FILE=/home/ubuntu/central-ia/.env/gru_worker.key
+Environment=LD_LIBRARY_PATH=/home/ubuntu/central-ia/chromium-libs/usr/lib/x86_64-linux-gnu:/home/ubuntu/central-ia/chromium-libs/lib/x86_64-linux-gnu
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -m central_ia.gru_worker
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

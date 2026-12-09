@@ -1,0 +1,17 @@
+data_hora;modelo;tarefa;nivel;categoria;rodada;testes_total;testes_ok;aprovado;violacoes_ruff;regras_violadas;tokens_saida;tokens_estimados;ttft_s;tempo_total_s;tok_s;vram_pico_mib;erro
+2026-10-27T15:53:14;gemma4-26b;t01_moeda_brl;facil;implementacao;1;23;23;1;1;B904;1506;0;2.41;48.39;32.8;15855;
+2026-10-27T15:53:56;gemma4-26b;t01_moeda_brl;facil;implementacao;2;23;23;1;1;B904;1380;0;0.22;42.01;33.0;15855;
+2026-10-27T15:54:25;gemma4-26b;t02_validar_cnpj;facil;implementacao;1;18;18;1;0;;912;0;1.17;28.97;32.8;15884;
+2026-10-27T15:54:54;gemma4-26b;t02_validar_cnpj;facil;implementacao;2;18;18;1;0;;942;0;0.2;28.69;33.1;15861;
+2026-10-27T15:57:49;gemma4-26b;t03_dias_uteis;medio;implementacao;1;15;0;0;2;invalid-syntax;5637;0;1.19;174.5;32.5;15890;importacao: SyntaxError: unmatched ')'
+2026-10-27T15:58:27;gemma4-26b;t03_dias_uteis;medio;implementacao;2;15;15;1;1;F841;1247;0;0.2;37.98;33.0;15873;
+2026-10-27T15:59:05;gemma4-26b;t04_reconciliar;medio;implementacao;1;12;12;1;0;;1231;0;1.23;38.49;33.0;15873;
+2026-10-27T15:59:47;gemma4-26b;t04_reconciliar;medio;implementacao;2;12;12;1;0;;1348;0;0.21;41.64;32.5;15874;
+2026-10-27T16:00:05;gemma4-26b;t05_corrigir_bug;medio;correcao;1;13;13;1;0;;542;0;1.13;17.49;33.1;15873;
+2026-10-27T16:00:24;gemma4-26b;t05_corrigir_bug;medio;correcao;2;13;13;1;0;;626;0;0.19;19.08;33.1;15873;
+2026-10-27T16:01:08;gemma4-26b;t06_refatorar;medio;refatoracao;1;8;8;1;0;;1379;0;1.74;43.89;32.7;15902;
+2026-10-27T16:01:42;gemma4-26b;t06_refatorar;medio;refatoracao;2;8;8;1;1;F401;1120;0;0.21;34.15;33.0;15897;
+2026-10-27T16:02:35;gemma4-26b;t07_cache_lru_ttl;dificil;implementacao;1;14;14;1;1;F841;1685;0;1.69;52.93;32.9;15893;
+2026-10-27T16:03:28;gemma4-26b;t07_cache_lru_ttl;dificil;implementacao;2;14;14;1;0;;1725;0;0.2;52.72;32.8;15896;
+2026-10-27T16:03:59;gemma4-26b;t08_retry_backoff;dificil;implementacao;1;15;15;1;4;F401 F841;977;0;1.62;31.25;33.0;15897;
+2026-10-27T16:04:33;gemma4-26b;t08_retry_backoff;dificil;implementacao;2;15;15;1;4;B904 F401;1112;0;0.2;33.86;33.0;15895;

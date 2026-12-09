@@ -1,0 +1,69 @@
+[
+  {
+    "name": "casa",
+    "url": "http://<IP-PC>:8700/mcp",
+    "description": "Obsidian, agenda, planilhas e hora do PC do operador.",
+    "token_file": "/home/ubuntu/central-ia/.env/mcp_casa.key"
+  },
+  {
+    "name": "notion",
+    "url": "http://127.0.0.1:8706/mcp",
+    "description": "Páginas do Notion em Notas do Chargar (roda na e5, sem depender do PC).",
+    "token_file": "/home/ubuntu/central-ia/.env/mcp_notion.key"
+  },
+  {
+    "name": "e2",
+    "url": "http://127.0.0.1:8701/mcp",
+    "description": "Leitura do trabalhador da GRU na e2: estado, logs e memoria.",
+    "token_file": "/home/ubuntu/central-ia/.env/mcp_e2.key"
+  },
+  {
+    "name": "memoria",
+    "url": "http://127.0.0.1:8703/mcp",
+    "description": "Busca por significado nas notas do Obsidian (indice na e5).",
+    "token_file": "/home/ubuntu/central-ia/.env/mcp_memoria.key"
+  },
+  {
+    "name": "web",
+    "url": "http://127.0.0.1:8702/mcp",
+    "description": "Le uma pagina publica (web_ler) e busca artigos academicos (openalex_buscar, openalex_obra). Roda na e5.",
+    "token_file": "/home/ubuntu/central-ia/.env/mcp_web.key"
+  },
+  {
+    "name": "tavily",
+    "url": "https://mcp.tavily.com/mcp/",
+    "description": "Busca na web (Tavily). Cota grátis de 1500 créditos por mês.",
+    "token_file": "/home/ubuntu/central-ia/.env/tavily.key",
+    "cloud": true
+  },
+  {
+    "name": "exa",
+    "url": "https://mcp.exa.ai/mcp",
+    "description": "Busca na web e pesquisa semântica (Exa). Crédito grátis limitado.",
+    "token_file": "/home/ubuntu/central-ia/.env/exa.key",
+    "header": "x-api-key",
+    "scheme": "",
+    "cloud": true
+  },
+  {
+    "name": "firecrawl",
+    "url": "https://mcp.firecrawl.dev/v2/mcp",
+    "description": "Lê uma página da web como texto (Firecrawl). Cota grátis de 1000 créditos.",
+    "token_file": "/home/ubuntu/central-ia/.env/firecrawl.key",
+    "cloud": true
+  },
+  {
+    "name": "context7",
+    "url": "https://mcp.context7.com/mcp",
+    "description": "Documentação atualizada de bibliotecas (Context7). Cota grátis de 1000 chamadas por mês.",
+    "token_file": "/home/ubuntu/central-ia/.env/context7.key",
+    "cloud": true
+  },
+  {
+    "name": "zapier",
+    "url": "https://mcp.zapier.com/api/v1/connect",
+    "description": "Ações do Zapier, só a pedido explícito. Cota grátis de 100 tasks por mês.",
+    "token_file": "/home/ubuntu/central-ia/.env/zapier.key",
+    "cloud": true
+  }
+]

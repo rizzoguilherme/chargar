@@ -1,0 +1,25 @@
+data_hora;modelo;tarefa;nivel;categoria;rodada;testes_total;testes_ok;aprovado;violacoes_ruff;regras_violadas;tokens_saida;tokens_estimados;ttft_s;tempo_total_s;tok_s;vram_pico_mib;erro
+2026-10-27T17:45:27;gemma4-26b;t01_moeda_brl;facil;implementacao;1;23;23;1;2;B904 F841;9467;0;1.81;177.7;53.8;15869;
+2026-10-27T17:48:17;gemma4-26b;t01_moeda_brl;facil;implementacao;2;23;15;0;1;F841;9557;0;0.41;170.63;56.1;15813;
+2026-10-27T17:51:37;gemma4-26b;t01_moeda_brl;facil;implementacao;3;23;23;1;2;B904 F401;10885;0;0.42;199.27;54.7;15870;
+2026-10-27T17:53:09;gemma4-26b;t02_validar_cnpj;facil;implementacao;1;18;18;1;0;;4982;0;1.05;92.39;54.5;15867;
+2026-10-27T17:55:08;gemma4-26b;t02_validar_cnpj;facil;implementacao;2;18;18;1;0;;6319;0;0.34;118.83;53.3;15871;
+2026-10-27T17:57:02;gemma4-26b;t02_validar_cnpj;facil;implementacao;3;18;18;1;0;;6375;0;0.33;114.35;55.9;15825;
+2026-10-27T18:02:04;gemma4-26b;t03_dias_uteis;medio;implementacao;1;15;0;0;;;16384;0;1.01;301.11;54.6;15865;resposta vazia
+2026-10-27T18:04:23;gemma4-26b;t03_dias_uteis;medio;implementacao;2;15;15;1;0;;7800;0;0.37;139.86;55.9;15677;
+2026-10-27T18:08:08;gemma4-26b;t03_dias_uteis;medio;implementacao;3;15;15;1;1;D100;12482;0;0.35;224.0;55.8;15682;
+2026-10-27T18:10:31;gemma4-26b;t04_reconciliar;medio;implementacao;1;12;12;1;1;F401;7957;0;1.08;143.28;56.0;15705;
+2026-10-27T18:13:01;gemma4-26b;t04_reconciliar;medio;implementacao;2;12;12;1;1;F401;8432;0;0.36;150.33;56.2;15709;
+2026-10-27T18:15:02;gemma4-26b;t04_reconciliar;medio;implementacao;3;12;12;1;1;F401;6682;0;0.4;120.14;55.8;15708;
+2026-10-27T18:16:55;gemma4-26b;t05_corrigir_bug;medio;correcao;1;13;13;1;0;;6315;0;0.96;112.97;56.4;15706;
+2026-10-27T18:18:52;gemma4-26b;t05_corrigir_bug;medio;correcao;2;13;13;1;0;;6571;0;0.33;116.86;56.4;15706;
+2026-10-27T18:21:06;gemma4-26b;t05_corrigir_bug;medio;correcao;3;13;13;1;0;;7532;0;0.35;134.91;56.0;15706;
+2026-10-27T18:23:10;gemma4-26b;t06_refatorar;medio;refatoracao;1;8;8;1;0;;6880;0;1.56;123.83;56.3;15698;
+2026-10-27T18:25:42;gemma4-26b;t06_refatorar;medio;refatoracao;2;8;8;1;0;;8471;0;0.37;151.88;55.9;15699;
+2026-10-27T18:27:55;gemma4-26b;t06_refatorar;medio;refatoracao;3;8;8;1;0;;7399;0;0.42;132.17;56.2;15700;
+2026-10-27T18:30:52;gemma4-26b;t07_cache_lru_ttl;dificil;implementacao;1;14;14;1;1;D100;9838;0;1.45;177.66;55.8;15704;
+2026-10-27T18:35:21;gemma4-26b;t07_cache_lru_ttl;dificil;implementacao;2;14;14;1;1;D100;14577;0;0.37;269.08;54.2;15927;
+2026-10-27T18:38:49;gemma4-26b;t07_cache_lru_ttl;dificil;implementacao;3;14;14;1;1;D100;11288;0;0.48;207.1;54.6;15897;
+2026-10-27T18:41:48;gemma4-26b;t08_retry_backoff;dificil;implementacao;1;15;15;1;1;F401;9789;0;1.55;178.95;55.2;15892;
+2026-10-27T18:44:13;gemma4-26b;t08_retry_backoff;dificil;implementacao;2;15;15;1;1;D100;8124;0;0.36;145.41;56.0;15866;
+2026-10-27T18:46:39;gemma4-26b;t08_retry_backoff;dificil;implementacao;3;15;15;1;2;B904;8027;0;0.39;145.36;55.4;15858;

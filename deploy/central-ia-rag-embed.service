@@ -1,0 +1,14 @@
+[Unit]
+Description=llama-server de embedding (bge-m3) para o RAG do Chargar
+After=network-online.target
+
+[Service]
+User=ubuntu
+# So em 127.0.0.1. Binario e modelo baixados na instalacao (docs/benchmarks/busca-rag.md): llama.cpp b11881,
+# bge-m3 Q8_0, pooling cls, sem prefixo de instrucao. CPU: 3 de 4 nucleos para nao sufocar o Chargar.
+ExecStart=/home/ubuntu/llama.cpp/llama-server -m /home/ubuntu/models/bge-m3-Q8_0.gguf --embedding --pooling cls --host 127.0.0.1 --port 8704 -c 2048 -t 3
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+# DESATUALIZADA (03/11/2026): essas 13 falhas foram resolvidas. Em 04/11/2026 falham test_bench x3 (só em worktree) e test_cli x1 (também na main). Ver INDICE.md.
+FAILED tests/test_e2_ops.py::E2OpsTests::test_allowed_operations_call_only_the_worker_unit
+FAILED tests/test_e2_ops.py::E2OpsTests::test_everything_else_is_refused_without_running_anything
+FAILED tests/test_gemini_transport.py::GeminiTransportTests::test_preflight_so_aceita_configuracao_pessoal_minima
+FAILED tests/test_mcp_code_mode.py::ExecuteCodeTests::test_call_limit_per_script
+FAILED tests/test_mcp_code_mode.py::ExecuteCodeTests::test_import_mcp_works_like_the_preloaded_name
+FAILED tests/test_mcp_code_mode.py::ExecuteCodeTests::test_print_goes_to_captured_output_not_to_the_channel
+FAILED tests/test_mcp_code_mode.py::ExecuteCodeTests::test_refused_call_fails_the_script
+FAILED tests/test_mcp_code_mode.py::ExecuteCodeTests::test_reports_error_type_only_for_failed_script
+FAILED tests/test_mcp_code_mode.py::ExecuteCodeTests::test_returns_only_final_result
+FAILED tests/test_mcp_code_mode.py::ExecuteCodeTests::test_script_calls_mcp_through_the_catalog
+FAILED tests/test_mcp_code_mode.py::ExecuteCodeTests::test_structured_result_is_serialized
+FAILED tests/test_mcp_code_mode.py::ExecuteCodeTests::test_timeout_kills_the_child
+FAILED tests/test_mcp_code_mode.py::ReferenceServerEndToEndTests::test_search_and_execute_over_real_http

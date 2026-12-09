@@ -1,0 +1,50 @@
+[
+ {
+  "modelo": "qwen3.5-9b-abliterated",
+  "print": "print-01.png",
+  "s": 15.42,
+  "resposta": "1) **Análise de projeto e inspiração em agentes IA**  \n2) **5 novas mensagens**  \n3) **central-ia**"
+ },
+ {
+  "modelo": "qwen3.5-9b-abliterated",
+  "print": "print-02.png",
+  "s": 6.45,
+  "resposta": "1) Análise de projeto e inspiração em agentes IA  \n2) 5 novas mensagens  \n3) central-ia"
+ },
+ {
+  "modelo": "qwen3.5-9b-abliterated",
+  "print": "print-03.png",
+  "s": 6.17,
+  "resposta": "1) Análise de projeto e inspiração em agentes IA  \n2) 6 novas mensagens  \n3) central-ia"
+ },
+ {
+  "modelo": "qwen3.5-9b-abliterated",
+  "print": "print-04.png",
+  "s": 6.1,
+  "resposta": "1) Análise de projeto e inspiração em agentes IA  \n2) 7 novas mensagens  \n3) central-ia"
+ },
+ {
+  "modelo": "gemma-64k",
+  "print": "print-01.png",
+  "s": 30.66,
+  "resposta": "1) Account Statement\n2) 5 novas mensagens\n3) Análise de projeto e inspiração em agentes IA"
+ },
+ {
+  "modelo": "gemma-64k",
+  "print": "print-02.png",
+  "s": 10.6,
+  "resposta": "1) Account Statement\n2) 5 novas mensagens\n3) Análise de projeto e inspiração em agentes IA"
+ },
+ {
+  "modelo": "gemma-64k",
+  "print": "print-03.png",
+  "s": 9.7,
+  "resposta": "1) investment...\n2) 6 novas mensagens\n3) Análise de projeto e inspiração em agentes IA"
+ },
+ {
+  "modelo": "gemma-64k",
+  "print": "print-04.png",
+  "s": 9.2,
+  "resposta": "1) Account Statement\n2) 7 novas mensagens\n3) Análise de projeto e inspiração em agentes IA"
+ }
+]

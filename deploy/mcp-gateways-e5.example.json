@@ -1,0 +1,15 @@
+[
+  {
+    "name": "headroom",
+    "url": "http://127.0.0.1:8710/mcp",
+    "description": "Compressão local sob demanda, recuperação e estatísticas.",
+    "token_file": "/home/ubuntu/central-ia/.env/mcp_headroom.key"
+  },
+  {
+    "name": "brave",
+    "url": "http://127.0.0.1:8711/mcp",
+    "description": "Busca pública Brave Search, com teto mensal; não enviar dados privados.",
+    "token_file": "/home/ubuntu/central-ia/.env/mcp_brave.key",
+    "cloud": true
+  }
+]

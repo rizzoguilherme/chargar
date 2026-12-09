@@ -1,0 +1,18 @@
+# Escopo F4: codigo do projeto e Markdown diretamente em docs/.
+# Lista positiva: diretorios novos exigem revisao explicita.
+*
+!central_ia/
+!central_ia/*.py
+!scripts/
+!scripts/*.py
+!tests/
+!tests/*.py
+!pilots/
+!pilots/*.py
+!examples/
+!examples/acceptance/
+!examples/acceptance/*.py
+!examples/tarefa_sintetica/
+!examples/tarefa_sintetica/*.py
+!docs/
+!docs/*.md

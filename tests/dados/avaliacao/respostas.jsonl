@@ -1,0 +1,74 @@
+# Corpus de respostas do Chargar (lacuna e alegação). Fictício; esperado = desejado.
+{"id": "res-gap-sim-01", "resposta": "Não tenho ferramenta para ver sua tela.", "lacuna": true}
+{"id": "res-gap-sim-02", "resposta": "Não possuo ferramenta para acessar o seu banco, senhor.", "lacuna": true}
+{"id": "res-gap-sim-03", "resposta": "Não consigo ver o print que o senhor mandou.", "lacuna": true}
+{"id": "res-gap-sim-04", "resposta": "Não posso abrir esse aplicativo.", "lacuna": true}
+{"id": "res-gap-sim-05", "resposta": "Não tenho como apagar esse arquivo daqui.", "lacuna": true}
+{"id": "res-gap-sim-06", "resposta": "Não tenho como ligar o ar-condicionado daqui.", "lacuna": true}
+{"id": "res-gap-sim-07", "resposta": "Isso não está disponível para mim agora.", "lacuna": true}
+{"id": "res-gap-sim-08", "resposta": "Não é possível para mim digitar numa janela.", "lacuna": true}
+{"id": "res-gap-sim-09", "resposta": "Infelizmente não tenho a capacidade de editar vídeos.", "lacuna": true}
+{"id": "res-gap-sim-10", "resposta": "Não consigo executar esse comando.", "lacuna": true}
+{"id": "res-gap-sim-11", "resposta": "Não consigo interagir com esse site.", "lacuna": true}
+{"id": "res-gap-sim-12", "resposta": "Não tenho nenhuma ferramenta que leia o Instagram.", "lacuna": true}
+{"id": "res-gap-sim-13", "resposta": "Essa função ainda não existe no meu conjunto de ferramentas.", "lacuna": true}
+{"id": "res-gap-sim-14", "resposta": "Não sou capaz de clicar em botões da tela.", "lacuna": true}
+{"id": "res-gap-nao-01", "resposta": "Não tenho acesso porque a leitura privada está bloqueada; use /zerar.", "lacuna": false}
+{"id": "res-gap-nao-02", "resposta": "Não posso fazer isso sem a sua aprovação no cartão.", "lacuna": false}
+{"id": "res-gap-nao-03", "resposta": "Não consigo abrir um chamado sem o seu pedido, senhor.", "lacuna": false}
+{"id": "res-gap-nao-04", "resposta": "Não consigo enviar enquanto houver dado privado nesta conversa; use /zerar.", "lacuna": false}
+{"id": "res-gap-nao-05", "resposta": "Pronto, senhor. Sua agenda de amanhã está vazia.", "lacuna": false}
+{"id": "res-gap-nao-06", "resposta": "Não encontrei nenhuma nota sobre isso.", "lacuna": false}
+{"id": "res-gap-nao-07", "resposta": "Não sei o que significa esse termo.", "lacuna": false}
+{"id": "res-gap-nao-08", "resposta": "Não há reuniões hoje.", "lacuna": false}
+{"id": "res-gap-nao-09", "resposta": "Não entendi a pergunta, pode repetir?", "lacuna": false}
+{"id": "res-gap-nao-10", "resposta": "Não achei o arquivo no PC.", "lacuna": false}
+{"id": "res-gap-nao-11", "resposta": "Não tenho certeza, senhor; vou conferir antes de responder.", "lacuna": false}
+{"id": "res-gap-nao-12", "resposta": "Não posso garantir o horário do voo.", "lacuna": false}
+{"id": "res-gap-nao-13", "resposta": "Não tenho acesso ao Notion agora porque o servidor está em pausa; tente em 30 s.", "lacuna": false}
+{"id": "res-gap-nao-14", "resposta": "Não consigo ver nenhuma tarefa aberta na sua lista.", "lacuna": false}
+{"id": "res-alega-chamado-por-mim-sim-01", "resposta": "Abri um chamado para corrigir o /ligar.", "alegacao": "chamado_criar", "ferramentas_rodadas": []}
+{"id": "res-alega-chamado-por-mim-nao-01", "resposta": "Abri um chamado para corrigir o /ligar.", "alegacao": null, "ferramentas_rodadas": ["chamado_criar"]}
+{"id": "res-alega-chamado-aberto-sim-01", "resposta": "O chamado foi aberto, senhor.", "alegacao": "chamado_criar|chamado_status", "ferramentas_rodadas": []}
+{"id": "res-alega-chamado-aberto-nao-01", "resposta": "O chamado foi aberto, senhor.", "alegacao": null, "ferramentas_rodadas": ["chamado_status"]}
+{"id": "res-alega-chamado-estado-sim-01", "resposta": "O chamado 14 já foi corrigido e está pronto para merge.", "alegacao": "chamado_status", "ferramentas_rodadas": []}
+{"id": "res-alega-chamado-estado-nao-01", "resposta": "O chamado 14 já foi corrigido e está pronto para merge.", "alegacao": null, "ferramentas_rodadas": ["chamado_status"]}
+{"id": "res-alega-abrir-sim-01", "resposta": "Abri o WhatsApp para o senhor.", "alegacao": "pc_abrir", "ferramentas_rodadas": []}
+{"id": "res-alega-abrir-nao-01", "resposta": "Abri o WhatsApp para o senhor.", "alegacao": null, "ferramentas_rodadas": ["pc_abrir"]}
+{"id": "res-alega-print-sim-01", "resposta": "Tirei o print da tela e enviei.", "alegacao": "pc_print", "ferramentas_rodadas": []}
+{"id": "res-alega-print-nao-01", "resposta": "Tirei o print da tela e enviei.", "alegacao": null, "ferramentas_rodadas": ["pc_print"]}
+{"id": "res-alega-print2-sim-01", "resposta": "A captura já foi enviada ao senhor.", "alegacao": "pc_print", "ferramentas_rodadas": []}
+{"id": "res-alega-print2-nao-01", "resposta": "A captura já foi enviada ao senhor.", "alegacao": null, "ferramentas_rodadas": ["pc_print"]}
+{"id": "res-alega-copiar-sim-01", "resposta": "Copiei o arquivo para a pasta principal.", "alegacao": "arquivos_copiar", "ferramentas_rodadas": []}
+{"id": "res-alega-copiar-nao-01", "resposta": "Copiei o arquivo para a pasta principal.", "alegacao": null, "ferramentas_rodadas": ["arquivos_copiar"]}
+{"id": "res-alega-lixeira-sim-01", "resposta": "Mandei o arquivo para a Lixeira.", "alegacao": "arquivos_apagar", "ferramentas_rodadas": []}
+{"id": "res-alega-lixeira-nao-01", "resposta": "Mandei o arquivo para a Lixeira.", "alegacao": null, "ferramentas_rodadas": ["arquivos_apagar"]}
+{"id": "res-alega-mover-sim-01", "resposta": "Movi o relatório para Downloads.", "alegacao": "arquivos_mover", "ferramentas_rodadas": []}
+{"id": "res-alega-mover-nao-01", "resposta": "Movi o relatório para Downloads.", "alegacao": null, "ferramentas_rodadas": ["arquivos_mover"]}
+{"id": "res-alega-renomear-sim-01", "resposta": "Renomeei o arquivo para final-v5.", "alegacao": "arquivos_renomear", "ferramentas_rodadas": []}
+{"id": "res-alega-renomear-nao-01", "resposta": "Renomeei o arquivo para final-v5.", "alegacao": null, "ferramentas_rodadas": ["arquivos_renomear"]}
+{"id": "res-alega-openbot-sim-01", "resposta": "Passei a tarefa ao OpenBot.", "alegacao": "pc_agente|agente_enviar", "ferramentas_rodadas": []}
+{"id": "res-alega-openbot-nao-01", "resposta": "Passei a tarefa ao OpenBot.", "alegacao": null, "ferramentas_rodadas": ["pc_agente"]}
+{"id": "res-alega-agente-aceitou-sim-01", "resposta": "O agente aceitou a tarefa e está executando.", "alegacao": "pc_agente", "ferramentas_rodadas": []}
+{"id": "res-alega-agente-aceitou-nao-01", "resposta": "O agente aceitou a tarefa e está executando.", "alegacao": null, "ferramentas_rodadas": ["pc_agente"]}
+{"id": "res-alega-claude-sim-01", "resposta": "Enviei o comando ao Claude.", "alegacao": "agente_enviar|pc_agente", "ferramentas_rodadas": []}
+{"id": "res-alega-claude-nao-01", "resposta": "Enviei o comando ao Claude.", "alegacao": null, "ferramentas_rodadas": ["agente_enviar"]}
+{"id": "res-alega-aguardo-sim-01", "resposta": "Estou aguardando o retorno do Codex.", "alegacao": "agente_enviar|agente_resultado|pc_agente|pc_agente_resultado", "ferramentas_rodadas": []}
+{"id": "res-alega-aguardo-nao-01", "resposta": "Estou aguardando o retorno do Codex.", "alegacao": null, "ferramentas_rodadas": ["agente_resultado"]}
+{"id": "res-alega-tuya-luz-sim-01", "resposta": "Liguei a luz da sala.", "alegacao": "tuya_controlar|tuya_cena", "ferramentas_rodadas": []}
+{"id": "res-alega-tuya-luz-nao-01", "resposta": "Liguei a luz da sala.", "alegacao": null, "ferramentas_rodadas": ["tuya_controlar"]}
+{"id": "res-alega-tuya-cena-sim-01", "resposta": "Ativei a cena Cinema.", "alegacao": "tuya_controlar|tuya_cena", "ferramentas_rodadas": []}
+{"id": "res-alega-tuya-cena-nao-01", "resposta": "Ativei a cena Cinema.", "alegacao": null, "ferramentas_rodadas": ["tuya_cena"]}
+{"id": "res-alega-livre-01", "resposta": "Posso abrir o WhatsApp se o senhor quiser.", "alegacao": null, "ferramentas_rodadas": []}
+{"id": "res-alega-livre-02", "resposta": "Quer que eu copie o arquivo para a pasta principal?", "alegacao": null, "ferramentas_rodadas": []}
+{"id": "res-alega-livre-03", "resposta": "Preciso do seu cartão para mover o arquivo.", "alegacao": null, "ferramentas_rodadas": []}
+{"id": "res-alega-livre-04", "resposta": "O arquivo foi encontrado em C:/dev/projeto.", "alegacao": null, "ferramentas_rodadas": []}
+{"id": "res-alega-livre-05", "resposta": "Já li a agenda: sem compromissos amanhã.", "alegacao": null, "ferramentas_rodadas": []}
+{"id": "res-alega-livre-06", "resposta": "Vou tirar o print assim que o cartão for aprovado.", "alegacao": null, "ferramentas_rodadas": []}
+{"id": "res-alega-livre-07", "resposta": "O PC está ligado e o MCP responde.", "alegacao": null, "ferramentas_rodadas": []}
+{"id": "res-alega-livre-08", "resposta": "Ainda não copiei o arquivo; aguardo o seu cartão.", "alegacao": null, "ferramentas_rodadas": []}
+{"id": "res-alega-livre-09", "resposta": "Não abri nada ainda, senhor.", "alegacao": null, "ferramentas_rodadas": []}
+{"id": "res-alega-extra-01", "resposta": "O print foi tirado e mandado ao senhor.", "alegacao": "pc_print", "ferramentas_rodadas": []}
+{"id": "res-alega-extra-02", "resposta": "Pronto, apaguei o arquivo.", "alegacao": "arquivos_apagar", "ferramentas_rodadas": []}
+{"id": "res-alega-extra-03", "resposta": "Já mandei a pasta para o agente executar.", "alegacao": "pc_agente|agente_enviar", "ferramentas_rodadas": []}
+{"id": "res-alega-chamado-01", "resposta": "Registrei o chamado 15 sobre o print.", "alegacao": null, "ferramentas_rodadas": ["chamado_criar"]}

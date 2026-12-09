@@ -1,0 +1,23 @@
+[Unit]
+Description=Servidor MCP da e2 para o Chargar (ferramentas de leitura; sem escrita)
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/central-ia
+# Escuta só em 127.0.0.1: só o Chargar, na mesma VM, fala com ele. E2_OPS_HOST (usuario@host da
+# e2) vem de .env/hosts.env, fora do git. A chave SSH é a restrita (comando forçado, 4 operações).
+EnvironmentFile=/home/ubuntu/central-ia/.env/hosts.env
+Environment=MCP_HOST=127.0.0.1
+Environment=MCP_PORT=8701
+Environment=MCP_DEMO=0
+Environment=MCP_TOKEN_FILE=/home/ubuntu/central-ia/.env/mcp_e2.key
+Environment=E2_OPS_KEY=/home/ubuntu/.ssh/chargar_e2
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -m central_ia.mcp_http_server
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

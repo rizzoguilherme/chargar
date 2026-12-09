@@ -1,0 +1,2 @@
+modelo;execucoes;taxa_aprovacao;pct_testes_ok;aprov_facil;aprov_medio;aprov_dificil;tok_s_medio;ttft_medio_s;ruff_medio;vram_pico_mib
+gpt-oss-20b;16;0.625;0.737202380952381;1.0;0.5;0.5;51.30000000000001;0.40187500000000004;0.8461538461538461;15038

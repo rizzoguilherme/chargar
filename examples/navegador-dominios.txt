@@ -1,0 +1,5 @@
+# Copie para .env/navegador-dominios.txt. Vazia por padrao: nenhum acesso autorizado.
+# Um dominio exato por linha, sem URL, porta ou wildcard; subdominios nao sao implicitos.
+# Exemplos de documentacao publica (descomente apenas os que deseja permitir):
+# docs.python.org
+# playwright.dev

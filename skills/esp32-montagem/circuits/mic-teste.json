@@ -1,0 +1,208 @@
+{
+  "titulo": "Teste do microfone redondo antes de soldar",
+  "sub": "ESP32-S3 DevKitC-1 do Palmas e o microfone I2S novo. Pinos iguais aos do firmware palmas_esp32: SCK no GPIO7, WS no GPIO16, SD no GPIO5.",
+  "alertas": [
+    "VDD só no 3V3. Em 5 V o microfone queima.",
+    "Gravar mic_teste apaga o firmware Palmas da placa: /ligar e as palmas ficam parados até regravar palmas_esp32. A senha guardada na NVS continua lá.",
+    "Sem solda o contato é por fricção. Zero ou ruído intermitente pode ser o contato, não o microfone: segure os conectores com o dedo durante o teste.",
+    "A ordem dos seis furos do microfone está desenhada como no JSON. Confira a serigrafia da sua peça antes de ligar."
+  ],
+  "partes": [
+    {
+      "id": "esp",
+      "tipo": "esp32s3-devkitc1",
+      "nome": "ESP32-S3 DevKitC-1",
+      "pinos": []
+    },
+    {
+      "id": "mic",
+      "tipo": "mic-redondo",
+      "nome": "Microfone redondo I2S",
+      "pinos": [
+        {
+          "id": "GND",
+          "rot": "GND"
+        },
+        {
+          "id": "LR",
+          "rot": "L/R"
+        },
+        {
+          "id": "WS",
+          "rot": "WS"
+        },
+        {
+          "id": "SCK",
+          "rot": "SCK"
+        },
+        {
+          "id": "SD",
+          "rot": "SD"
+        },
+        {
+          "id": "VDD",
+          "rot": "VDD"
+        }
+      ]
+    }
+  ],
+  "fios": [
+    {
+      "de": "esp.3V3",
+      "para": "mic.VDD",
+      "cor": "vermelho",
+      "rotulo": "3V3, nunca 5 V",
+      "lp": 0.3
+    },
+    {
+      "de": "esp.GND",
+      "para": "mic.GND",
+      "cor": "preto",
+      "rotulo": "terra",
+      "lp": 0.4,
+      "ldy": 18
+    },
+    {
+      "de": "esp.GND",
+      "para": "mic.LR",
+      "cor": "cinza",
+      "rotulo": "L/R no terra: canal esquerdo",
+      "ldy": 30,
+      "lp": 0.72,
+      "k": [
+        190,
+        null
+      ]
+    },
+    {
+      "de": "esp.G7",
+      "para": "mic.SCK",
+      "cor": "azul",
+      "rotulo": "clock de bits",
+      "lp": 0.55
+    },
+    {
+      "de": "esp.G16",
+      "para": "mic.WS",
+      "cor": "verde",
+      "rotulo": "clock de canal",
+      "lp": 0.68
+    },
+    {
+      "de": "mic.SD",
+      "para": "esp.G5",
+      "cor": "amarelo",
+      "rotulo": "áudio (dados)",
+      "vel": 1.2,
+      "lp": 0.45
+    }
+  ],
+  "passos": [
+    {
+      "titulo": "Separe as peças",
+      "texto": "Confira a tabela de peças. Desligue a placa do USB antes de mexer nos fios.",
+      "fios": []
+    },
+    {
+      "titulo": "Alimentação",
+      "texto": "VDD do microfone vai no <b>3V3</b> da placa (primeiro pino da fileira da esquerda). O terra vai no pino <b>G</b>, o último da mesma fileira. Trocar o 3V3 pelo 5V queima o módulo.",
+      "fios": [
+        0,
+        1
+      ]
+    },
+    {
+      "titulo": "Escolha do canal",
+      "texto": "Ligue L/R ao terra. Como o terra da placa é um só, use um jumper com duas saídas ou emende os dois fios. Solto ou no 3V3, o som sai no canal direito e o firmware lê o esquerdo.",
+      "fios": [
+        2
+      ]
+    },
+    {
+      "titulo": "Clocks",
+      "texto": "SCK vai no GPIO7 e WS no GPIO16. A placa gera esses dois sinais; o microfone só obedece.",
+      "fios": [
+        3,
+        4
+      ]
+    },
+    {
+      "titulo": "Dados",
+      "texto": "SD do microfone vai no GPIO5. É o único fio em que o sinal anda do microfone para a placa.",
+      "fios": [
+        5
+      ]
+    },
+    {
+      "titulo": "Segure sem soldar",
+      "texto": "Encaixe os pinos nos furos levemente inclinados, ou use jumpers com um pouco de fita. Mantenha firme durante o teste.",
+      "fios": []
+    },
+    {
+      "titulo": "Grave e bata palma",
+      "texto": "Abra <code>firmware/mic_teste</code>, grave e abra o Serial a 115200. Em 3 s ele diz vivo ou morto. Bata palma perto do furo do som: aparece <b>SOM OK</b> e o LED fica verde.",
+      "fios": [],
+      "ondas": true,
+      "led": "verde"
+    }
+  ],
+  "lista": [
+    {
+      "item": "ESP32-S3 DevKitC-1 com cabo USB-C",
+      "qtd": "1",
+      "nota": "A mesma placa do Palmas, ligada pela porta UART ou pela USB nativa"
+    },
+    {
+      "item": "Microfone redondo I2S novo",
+      "qtd": "1",
+      "nota": "Sem pinos soldados"
+    },
+    {
+      "item": "Jumpers dupont fêmea",
+      "qtd": "6",
+      "nota": "Um para cada furo do microfone"
+    },
+    {
+      "item": "Jumper com duas saídas ou emenda",
+      "qtd": "1",
+      "nota": "Para L/R e terra dividirem o mesmo pino"
+    },
+    {
+      "item": "Fita ou prendedor",
+      "qtd": "1",
+      "nota": "Mantém os pinos encaixados nos furos"
+    },
+    {
+      "item": "Arduino IDE",
+      "qtd": "1",
+      "nota": "Placa ESP32S3 Dev Module, mesmos menus do Palmas"
+    }
+  ],
+  "leituras": [
+    {
+      "saida": "SEM DADO (tudo zero)",
+      "significa": "A placa não recebe nada do microfone.",
+      "faca": "Confira SD no 5, SCK no 7, WS no 16 e VDD no 3V3."
+    },
+    {
+      "saida": "RUIDO ALEATORIO",
+      "significa": "SD solto, captando lixo.",
+      "faca": "Aperte o fio do SD."
+    },
+    {
+      "saida": "TRAVADO (sem ruido proprio)",
+      "significa": "Microfone morto ou SD preso em nível fixo.",
+      "faca": "Troque o módulo."
+    },
+    {
+      "saida": "vivo (canal D)",
+      "significa": "L/R está no 3V3.",
+      "faca": "Ligue L/R ao terra, que o firmware v6 lê o canal esquerdo."
+    },
+    {
+      "saida": "SOM OK",
+      "significa": "O microfone respondeu à palma e o LED ficou verde.",
+      "faca": "Pode soldar."
+    }
+  ]
+}

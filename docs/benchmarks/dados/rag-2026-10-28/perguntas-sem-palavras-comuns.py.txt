@@ -1,0 +1,28 @@
+G = [g for _, g in Q]
+P = [
+ "Qual modelo é o mais ligeiro na placa de vídeo?",
+ "Que falha de segurança deixava um invasor fingir ser o operador?",
+ "Quantas telas tem o sítio de vendas de comida feito pelo modelo local?",
+ "Em que lugar está a credencial de acesso à interface web do gateway local?",
+ "Como encerro o robô de mensagens que está rodando?",
+ "Quanto tempo de espera ao alternar entre redes neurais na placa?",
+ "Por que trabalhos demorados de placa gráfica devem ficar isolados do assistente?",
+ "Posso usar o modelo francês de 3B comercialmente?",
+ "Qual o valor cobrado pelo modelo mais barato do Google?",
+ "Qual variante ambígua não devo baixar do repositório do Ollama para vetores?",
+ "Qual biblioteca de aprendizado profundo da Baidu precisa estar atualizada para OCR?",
+ "Qual criador de figuras da Alibaba funciona em 16 GB?",
+ "Qual a duração máxima de áudio que o reconhecedor de voz da OpenAI processa de uma vez?",
+ "Em que tarefa o modelo do Google foi totalmente reprovado?",
+ "Por que as rotas novas retornavam indisponível?",
+ "Qual mensagem de erro surge ao enviar foto para modelo sem suporte?",
+ "Por que o filtro de texto não encontrava nada no registro da fila?",
+ "Quantas ramificações antigas posso apagar do git?",
+ "O operador permitiu ampliar as habilidades do editor de código?",
+ "Quantos testes passaram quando o modelo chinês pensava antes de responder?",
+ "Qual script inicia o servidor de inferência?",
+ "Qual arquivo de vetorização está pronto no disco?",
+ "Qual o limite de geração do modelo rápido do Google?",
+ "Posso reaproveitar minha conta paga de chat no roteador?",
+]
+Q = list(zip(P, G))

@@ -1,0 +1,2 @@
+modelo;execucoes;taxa_aprovacao;pct_testes_ok;aprov_facil;aprov_medio;aprov_dificil;tok_s_medio;ttft_medio_s;ruff_medio;vram_pico_mib
+qwen3.6-35b;24;0.75;0.9078804347826087;0.8333333333333334;0.6666666666666666;0.8333333333333334;58.645833333333336;1.1758333333333333;1.0833333333333333;15546

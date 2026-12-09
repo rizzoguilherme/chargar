@@ -1,0 +1,2 @@
+data_hora;modelo;tarefa;nivel;categoria;rodada;testes_total;testes_ok;aprovado;violacoes_ruff;regras_violadas;tokens_saida;tokens_estimados;ttft_s;tempo_total_s;tok_s;vram_pico_mib;erro
+2026-10-26T19:49:56;gemma4-26b;t01_moeda_brl;facil;implementacao;1;23;0;0;;;8192;0;1.8;187.99;44.0;15911;resposta vazia

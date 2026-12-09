@@ -1,0 +1,24 @@
+[Unit]
+Description=Servidor MCP da memoria para o Chargar (memoria_buscar, so leitura do indice das notas)
+After=network-online.target central-ia-rag-embed.service
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/central-ia
+# Escuta so em 127.0.0.1: so o Chargar, na mesma VM, fala com ele. O indice e o marcador de
+# sincronizacao do cofre ficam na e5; embedding e reranker sao os llama-server locais.
+Environment=MCP_HOST=127.0.0.1
+Environment=MCP_PORT=8703
+Environment=MCP_DEMO=0
+Environment=MCP_TOKEN_FILE=/home/ubuntu/central-ia/.env/mcp_memoria.key
+Environment=MEMORIA_DB=/home/ubuntu/central-ia/var/rag.sqlite3
+Environment=MEMORIA_SYNC_MARKER=/home/ubuntu/obsidian-central/.sync-ok
+Environment=RAG_EMBED_URL=http://127.0.0.1:8704/v1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -m central_ia.mcp_http_server
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

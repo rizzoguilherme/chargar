@@ -1,0 +1,24 @@
+[Unit]
+Description=ASR (Whisper large-v3-turbo, CPU) para os audios do Chargar
+After=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/central-ia
+# Padrao loopback: o Chargar fala com ele na mesma VM. Medido na e5 (4 vCPU, 10/11): 12,7 s de audio em 6,9 s,
+# pico de 1,66 GB de RAM. O modelo vem do cache do Hugging Face do usuario (local_files_only).
+# A Ponte do PC tambem usa (video); o IP da Tailscale da e5 fica em .env/asr-bind.env (fora do git),
+# que sobrescreve ASR_HOST.
+Environment=ASR_HOST=127.0.0.1
+EnvironmentFile=-/home/ubuntu/central-ia/.env/asr-bind.env
+Environment=ASR_PORT=8081
+Environment=ASR_THREADS=4
+Environment=ASR_TOKEN_FILE=/home/ubuntu/central-ia/.env/asr.key
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/ubuntu/central-ia/.venv-asr/bin/python -m central_ia.asr_server
+Restart=on-failure
+RestartSec=10
+MemoryMax=3G
+
+[Install]
+WantedBy=multi-user.target

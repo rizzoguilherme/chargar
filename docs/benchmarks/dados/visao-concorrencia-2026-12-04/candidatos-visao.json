@@ -1,0 +1,158 @@
+{
+ "qwen35-9b-padrao": [
+  {
+   "print": "print-01.png",
+   "s": 300.01,
+   "erro": "Falha na chamada ao OmniRoute",
+   "resposta": ""
+  },
+  {
+   "print": "print-02.png",
+   "s": 2.03,
+   "erro": "Falha na chamada ao OmniRoute",
+   "resposta": ""
+  },
+  {
+   "print": "print-03.png",
+   "s": 2.03,
+   "erro": "Falha na chamada ao OmniRoute",
+   "resposta": ""
+  },
+  {
+   "print": "print-04.png",
+   "s": 2.02,
+   "erro": "Falha na chamada ao OmniRoute",
+   "resposta": ""
+  }
+ ],
+ "qwen35-9b-1024-4096": [
+  {
+   "print": "print-01.png",
+   "s": 7.22,
+   "erro": "",
+   "resposta": "1) Análise de projeto e inspiração em agentes IA  \n2) 5 novas mensagens  \n3) central-ia"
+  },
+  {
+   "print": "print-02.png",
+   "s": 6.98,
+   "erro": "",
+   "resposta": "1) Análise de projeto e inspiração em agentes IA  \n2) 5  \n3) central-ia"
+  },
+  {
+   "print": "print-03.png",
+   "s": 7.12,
+   "erro": "",
+   "resposta": "1) **Análise de projeto e inspiração em agentes IA**  \n2) **6 novas mensagens**  \n3) **ChargarPC**"
+  },
+  {
+   "print": "print-04.png",
+   "s": 7.12,
+   "erro": "",
+   "resposta": "1) **Análise de projeto e inspiração em agentes IA**  \n2) **7 novas mensagens**  \n3) **ChargarPC**"
+  }
+ ],
+ "qwen3vl4b-padrao": [
+  {
+   "print": "print-01.png",
+   "s": 3.65,
+   "erro": "",
+   "resposta": "1) Account Statement  \n2) 5  \n3) WhatsApp (ou \"WhatsApp...\")"
+  },
+  {
+   "print": "print-02.png",
+   "s": 3.61,
+   "erro": "",
+   "resposta": "1) Account Statement  \n2) 5  \n3) Whats..."
+  },
+  {
+   "print": "print-03.png",
+   "s": 3.72,
+   "erro": "",
+   "resposta": "1) Account Statement  \n2) 6  \n3) WhatsApp (ou título da conversa não visível, mas parece ser WhatsApp)"
+  },
+  {
+   "print": "print-04.png",
+   "s": 3.47,
+   "erro": "",
+   "resposta": "1) Account Statement  \n2) 7  \n3) WhatsApp"
+  }
+ ],
+ "qwen3vl4b-1024-4096": [
+  {
+   "print": "print-01.png",
+   "s": 3.59,
+   "erro": "",
+   "resposta": "1) Account Statement  \n2) 5  \n3) Whats..."
+  },
+  {
+   "print": "print-02.png",
+   "s": 3.62,
+   "erro": "",
+   "resposta": "1) Account Statement  \n2) 5  \n3) WhatsApp"
+  },
+  {
+   "print": "print-03.png",
+   "s": 3.61,
+   "erro": "",
+   "resposta": "1) Account Statement  \n2) 6  \n3) Analise de projeto e inspiração em agentes IA"
+  },
+  {
+   "print": "print-04.png",
+   "s": 4.09,
+   "erro": "",
+   "resposta": "1) Account Statement  \n2) 7  \n3) Não há título visível na janela da esquerda — parece ser uma janela de terminal ou editor de código."
+  }
+ ],
+ "gemma12b-padrao": [
+  {
+   "print": "print-01.png",
+   "s": 1.94,
+   "erro": "",
+   "resposta": "1) Account Statement\n2) 5 novas mensagens\n3) Análise de projeto e inspiração em agentes IA"
+  },
+  {
+   "print": "print-02.png",
+   "s": 1.76,
+   "erro": "",
+   "resposta": "1) Account Statement\n2) 5 novas mensagens\n3) Análise de projeto e inspiração em agentes IA"
+  },
+  {
+   "print": "print-03.png",
+   "s": 1.74,
+   "erro": "",
+   "resposta": "1) Account Statement\n2) 6 novas mensagens\n3) Análise de projeto e inspiração em agentes IA"
+  },
+  {
+   "print": "print-04.png",
+   "s": 2.37,
+   "erro": "",
+   "resposta": "1) Account Statement\n2) 7 novas mensagens\n3) Análise de projeto e inspiração em agentes IA"
+  }
+ ],
+ "gemma12b-560-1120": [
+  {
+   "print": "print-01.png",
+   "s": 1.84,
+   "erro": "",
+   "resposta": "1) Account Statement\n2) 5 novas mensagens\n3) Análise de projeto e inspiração em agentes IA"
+  },
+  {
+   "print": "print-02.png",
+   "s": 1.83,
+   "erro": "",
+   "resposta": "1) Account Statement\n2) 5 novas mensagens\n3) Análise de projeto e inspiração em agentes IA"
+  },
+  {
+   "print": "print-03.png",
+   "s": 1.87,
+   "erro": "",
+   "resposta": "1) Account Statement\n2) 6 novas mensagens\n3) Análise de projeto e inspiração em agentes IA"
+  },
+  {
+   "print": "print-04.png",
+   "s": 2.41,
+   "erro": "",
+   "resposta": "1) Account Statement\n2) 7 novas mensagens\n3) Análise de projeto e inspiração em agentes IA"
+  }
+ ]
+}

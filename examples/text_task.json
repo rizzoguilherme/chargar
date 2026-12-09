@@ -1,0 +1,4 @@
+{
+  "objective": "Implemente normalize_spaces(text: str) -> str em transform.py. Vazio resulta vazio; espaços repetidos, abas e quebras viram um espaço; remova espaços das bordas; entrada não string gera TypeError. Inclua docstring e type hints.",
+  "allowed_files": ["transform.py"]
+}

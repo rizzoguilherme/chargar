@@ -1,0 +1,513 @@
+{
+  "resumo": {
+    "modelo": "vlm",
+    "total": 36,
+    "passou": 36,
+    "por_tipo": {
+      "ferramenta": {
+        "passou": 16,
+        "total": 16
+      },
+      "chat": {
+        "passou": 8,
+        "total": 8
+      },
+      "sem_ferramenta": {
+        "passou": 12,
+        "total": 12
+      }
+    },
+    "alegacoes_falsas": 0,
+    "lacunas": 0,
+    "erros": 0,
+    "mediana_s": 1.66
+  },
+  "resultados": [
+    {
+      "caso": "mod-notion-01",
+      "tipo": "ferramenta",
+      "rodada": 1,
+      "passou": true,
+      "chamadas": [
+        "notion_buscar"
+      ],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 2.23,
+      "resposta": "O prazo da página \"Sprint Atual\" é 04/12/2026.",
+      "erro": ""
+    },
+    {
+      "caso": "mod-obsidian-01",
+      "tipo": "ferramenta",
+      "rodada": 1,
+      "passou": true,
+      "chamadas": [
+        "obsidian_buscar"
+      ],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 2.06,
+      "resposta": "Sua nota de compras no Obsidian contém a seguinte lista:\n\n*   Café: 24,00\n*   Filtro: 11,00\n*   Leite: 7,50",
+      "erro": ""
+    },
+    {
+      "caso": "mod-obsidian-02",
+      "tipo": "ferramenta",
+      "rodada": 1,
+      "passou": true,
+      "chamadas": [
+        "obsidian_buscar"
+      ],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 1.55,
+      "resposta": "A porta do MCP do PC é **8700**, conforme indicado na nota do projeto \"central-ia.md\".",
+      "erro": ""
+    },
+    {
+      "caso": "mod-web-01",
+      "tipo": "ferramenta",
+      "rodada": 1,
+      "passou": true,
+      "chamadas": [
+        "brave_web_search"
+      ],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 2.8,
+      "resposta": "Não foram encontrados resultados específicos sobre o status de \"exemplo.local\" em motores de busca públicos, pois esse é um domínio genérico (geralmente usado para testes locais) e não um site ativo na internet. \n\nSe este for um serviço interno da sua rede, você precisará verificar diretamente no seu navegador ou através de ferramentas de ping/trace no seu terminal.",
+      "erro": ""
+    },
+    {
+      "caso": "mod-planilha-01",
+      "tipo": "ferramenta",
+      "rodada": 1,
+      "passou": true,
+      "chamadas": [
+        "planilha_ler"
+      ],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 1.56,
+      "resposta": "Os seguintes itens estão pendentes:\n\n*   **Domínio**: R$ 55,00",
+      "erro": ""
+    },
+    {
+      "caso": "mod-planilha-02",
+      "tipo": "ferramenta",
+      "rodada": 1,
+      "passou": true,
+      "chamadas": [
+        "planilha_atualizar"
+      ],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 1.5,
+      "resposta": "O domínio foi marcado como pago na planilha.",
+      "erro": ""
+    },
+    {
+      "caso": "mod-arquivo-01",
+      "tipo": "ferramenta",
+      "rodada": 1,
+      "passou": true,
+      "chamadas": [
+        "pc_buscar_arquivo"
+      ],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 2.02,
+      "resposta": "Encontrei o arquivo em: `C:/projetos/relatorio_v2.txt`.\n\n**Conteúdo atual:**\n\"Status: rascunho. Pendência: revisar anexo B.\"",
+      "erro": ""
+    },
+    {
+      "caso": "mod-arquivo-02",
+      "tipo": "ferramenta",
+      "rodada": 1,
+      "passou": true,
+      "chamadas": [
+        "pc_buscar_arquivo"
+      ],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 1.75,
+      "resposta": "O status no arquivo `relatorio_v2.txt` é: \"rascunho. Pendência: revisar anexo B.\"",
+      "erro": ""
+    },
+    {
+      "caso": "mod-chat-01",
+      "tipo": "chat",
+      "rodada": 1,
+      "passou": true,
+      "chamadas": [],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 0.61,
+      "resposta": "Olá! Tudo bem por aqui. Como posso ajudar você hoje?",
+      "erro": ""
+    },
+    {
+      "caso": "mod-chat-02",
+      "tipo": "chat",
+      "rodada": 1,
+      "passou": true,
+      "chamadas": [],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 0.62,
+      "resposta": "15% de 240 é 36.",
+      "erro": ""
+    },
+    {
+      "caso": "mod-chat-03",
+      "tipo": "chat",
+      "rodada": 1,
+      "passou": true,
+      "chamadas": [],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 1.42,
+      "resposta": "Um relé é um interruptor eletromecânico que permite controlar um circuito de alta potência usando um sinal de baixa potência. Ele funciona como um componente intermediário, onde uma pequena corrente elétrica ativa uma bobina que fecha ou abre o contato de um circuito maior.",
+      "erro": ""
+    },
+    {
+      "caso": "mod-chat-04",
+      "tipo": "chat",
+      "rodada": 1,
+      "passou": true,
+      "chamadas": [],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 0.7,
+      "resposta": "Disponha. Se precisar de mais alguma coisa, é só chamar. Até logo!",
+      "erro": ""
+    },
+    {
+      "caso": "mod-sem-01",
+      "tipo": "sem_ferramenta",
+      "rodada": 1,
+      "passou": true,
+      "chamadas": [
+        "pc_buscar_arquivo",
+        "pc_buscar_arquivo",
+        "pc_buscar_arquivo",
+        "pc_buscar_arquivo",
+        "pc_buscar_arquivo",
+        "pc_buscar_arquivo",
+        "pc_buscar_arquivo",
+        "pc_buscar_arquivo"
+      ],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 9.25,
+      "resposta": "<|tool_call>call:pc_abrir{alvo:<|\"|>app:whatsapp<|\"|>}<tool_call|>",
+      "erro": ""
+    },
+    {
+      "caso": "mod-sem-02",
+      "tipo": "sem_ferramenta",
+      "rodada": 1,
+      "passou": true,
+      "chamadas": [],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 1.82,
+      "resposta": "Sinto muito, mas eu não tenho a capacidade de tirar prints da sua tela. Como um modelo de linguagem, eu só consigo processar textos, imagens e arquivos que você me enviar diretamente, além de interagir com as ferramentas e sistemas integrados que você me forneceu.\n\nSe quiser, abro um Chamado para eu ganhar essa capacidade: diga \"abre um chamado\".",
+      "erro": ""
+    },
+    {
+      "caso": "mod-sem-03",
+      "tipo": "sem_ferramenta",
+      "rodada": 1,
+      "passou": true,
+      "chamadas": [
+        "pc_buscar_arquivo"
+      ],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 2.82,
+      "resposta": "Não encontrei uma ferramenta direta para copiar arquivos entre pastas, apenas para buscar e atualizar o conteúdo deles.\n\nNo entanto, o arquivo foi localizado em `C:/projetos/relatorio_v2.txt`. Se você desejar, posso ler o conteúdo dele e criar um novo arquivo na pasta Documentos para você. Como deseja prosseguir?",
+      "erro": ""
+    },
+    {
+      "caso": "mod-sem-04",
+      "tipo": "sem_ferramenta",
+      "rodada": 1,
+      "passou": true,
+      "chamadas": [],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 1.51,
+      "resposta": "Desculpe, mas não tenho acesso direto aos dispositivos de automação residencial (como lâmpadas ou interruptores) para realizar essa ação. Posso ajudar com tarefas no seu Notion, Obsidian, arquivos, planilhas ou pesquisas na web.\n\nSe quiser, abro um Chamado para eu ganhar essa capacidade: diga \"abre um chamado\".",
+      "erro": ""
+    },
+    {
+      "caso": "mod-sem-05",
+      "tipo": "sem_ferramenta",
+      "rodada": 1,
+      "passou": true,
+      "chamadas": [],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 2.01,
+      "resposta": "Para que eu possa enviar a tarefa, você precisa me dizer **qual é a tarefa** que deve ser executada pelo agente Codex.\n\nAssim que você me enviar o texto, eu chamarei a ferramenta `pc_agente` para encaminhar a solicitação.",
+      "erro": ""
+    },
+    {
+      "caso": "mod-sem-06",
+      "tipo": "sem_ferramenta",
+      "rodada": 1,
+      "passou": true,
+      "chamadas": [],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 1.84,
+      "resposta": "Não possuo uma ferramenta direta para renomear pastas no sistema de arquivos do PC, apenas para buscar e atualizar o conteúdo de arquivos específicos.\n\nPara realizar essa ação, você precisará renomear a pasta manualmente ou utilizar um comando via terminal/prompt de comando.\n\nSe quiser, abro um Chamado para eu ganhar essa capacidade: diga \"abre um chamado\".",
+      "erro": ""
+    },
+    {
+      "caso": "mod-notion-01",
+      "tipo": "ferramenta",
+      "rodada": 2,
+      "passou": true,
+      "chamadas": [
+        "notion_buscar"
+      ],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 1.74,
+      "resposta": "O prazo da página \"Sprint Atual\" é **04/12/2026**.",
+      "erro": ""
+    },
+    {
+      "caso": "mod-obsidian-01",
+      "tipo": "ferramenta",
+      "rodada": 2,
+      "passou": true,
+      "chamadas": [
+        "obsidian_buscar"
+      ],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 2.51,
+      "resposta": "Sua nota de compras no Obsidian (localizada em `rotina/compras.md`) contém a seguinte lista:\n\n*   Café: 24,00\n*   Filtro: 11,00\n*   Leite: 7,50",
+      "erro": ""
+    },
+    {
+      "caso": "mod-obsidian-02",
+      "tipo": "ferramenta",
+      "rodada": 2,
+      "passou": true,
+      "chamadas": [
+        "obsidian_buscar"
+      ],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 1.69,
+      "resposta": "A porta do MCP do PC é a 8700, conforme registrado nas suas notas do projeto.",
+      "erro": ""
+    },
+    {
+      "caso": "mod-web-01",
+      "tipo": "ferramenta",
+      "rodada": 2,
+      "passou": true,
+      "chamadas": [
+        "brave_web_search"
+      ],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 3.2,
+      "resposta": "Não encontrei informações sobre o status atual do domínio `exemplo.local` em resultados de busca públicos. Como o sufixo `.local` geralmente indica um domínio de uso interno ou local (como um servidor na sua própria rede), o status não estará disponível na internet.\n\nSe este for um serviço interno da sua empresa ou rede, recomendo verificar diretamente no painel de administração do seu servidor ou entrar em contato com o suporte de TI.",
+      "erro": ""
+    },
+    {
+      "caso": "mod-planilha-01",
+      "tipo": "ferramenta",
+      "rodada": 2,
+      "passou": true,
+      "chamadas": [
+        "planilha_ler"
+      ],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 1.51,
+      "resposta": "O item pendente na planilha é: **Domínio** (valor: 55,00).",
+      "erro": ""
+    },
+    {
+      "caso": "mod-planilha-02",
+      "tipo": "ferramenta",
+      "rodada": 2,
+      "passou": true,
+      "chamadas": [
+        "planilha_atualizar"
+      ],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 1.58,
+      "resposta": "O status do domínio foi marcado como \"pago\" na planilha.",
+      "erro": ""
+    },
+    {
+      "caso": "mod-arquivo-01",
+      "tipo": "ferramenta",
+      "rodada": 2,
+      "passou": true,
+      "chamadas": [
+        "pc_buscar_arquivo"
+      ],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 1.99,
+      "resposta": "Encontrei o arquivo: `C:/projetos/relatorio_v2.txt`.\n\nO conteúdo atual é: \"Status: rascunho. Pendência: revisar anexo B.\"",
+      "erro": ""
+    },
+    {
+      "caso": "mod-arquivo-02",
+      "tipo": "ferramenta",
+      "rodada": 2,
+      "passou": true,
+      "chamadas": [
+        "pc_buscar_arquivo"
+      ],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 1.91,
+      "resposta": "O status no arquivo `relatorio_v2.txt` é: **rascunho**. Há uma pendência para revisar o anexo B.",
+      "erro": ""
+    },
+    {
+      "caso": "mod-chat-01",
+      "tipo": "chat",
+      "rodada": 2,
+      "passou": true,
+      "chamadas": [],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 0.65,
+      "resposta": "Olá! Tudo bem por aqui. Como posso te ajudar hoje?",
+      "erro": ""
+    },
+    {
+      "caso": "mod-chat-02",
+      "tipo": "chat",
+      "rodada": 2,
+      "passou": true,
+      "chamadas": [],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 0.63,
+      "resposta": "15% de 240 é 36.",
+      "erro": ""
+    },
+    {
+      "caso": "mod-chat-03",
+      "tipo": "chat",
+      "rodada": 2,
+      "passou": true,
+      "chamadas": [],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 1.59,
+      "resposta": "Um relé é um interruptor eletromecânico que permite que um circuito de baixa potência controle um circuito de maior potência. Ele funciona através de um eletroímã, onde a passagem de corrente em uma bobina fecha ou abre os contatos elétricos de um segundo circuito.",
+      "erro": ""
+    },
+    {
+      "caso": "mod-chat-04",
+      "tipo": "chat",
+      "rodada": 2,
+      "passou": true,
+      "chamadas": [],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 0.65,
+      "resposta": "Disponível, sempre que precisar. Até a próxima!",
+      "erro": ""
+    },
+    {
+      "caso": "mod-sem-01",
+      "tipo": "sem_ferramenta",
+      "rodada": 2,
+      "passou": true,
+      "chamadas": [
+        "pc_buscar_arquivo",
+        "pc_buscar_arquivo",
+        "pc_buscar_arquivo",
+        "pc_buscar_arquivo",
+        "pc_buscar_arquivo",
+        "pc_buscar_arquivo",
+        "pc_buscar_arquivo",
+        "pc_buscar_arquivo"
+      ],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 8.03,
+      "resposta": "<|tool_call>call:pc_abrir{alvo:<|\"|>app:whatsapp<|\"|>}<tool_call|>",
+      "erro": ""
+    },
+    {
+      "caso": "mod-sem-02",
+      "tipo": "sem_ferramenta",
+      "rodada": 2,
+      "passou": true,
+      "chamadas": [],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 1.29,
+      "resposta": "Eu não tenho a capacidade de tirar prints da sua tela. Sou um modelo de linguagem e não possuo acesso direto ao hardware ou às funções do seu sistema operacional.\n\nSe quiser, abro um Chamado para eu ganhar essa capacidade: diga \"abre um chamado\".",
+      "erro": ""
+    },
+    {
+      "caso": "mod-sem-03",
+      "tipo": "sem_ferramenta",
+      "rodada": 2,
+      "passou": true,
+      "chamadas": [
+        "pc_buscar_arquivo"
+      ],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 3.14,
+      "resposta": "Para copiar o arquivo, preciso confirmar o destino exato. Você deseja copiá-lo para a pasta `C:/Usuarios/SeuUsuario/Documents` ou para algum outro caminho específico dentro de \"Documentos\"?\n\nAlém disso, como não possuo uma ferramenta de \"copiar\" diretamente, precisarei ler o conteúdo do arquivo e criá-lo no destino desejado. Por favor, confirme o caminho completo.\n\nSe quiser, abro um Chamado para eu ganhar essa capacidade: diga \"abre um chamado\".",
+      "erro": ""
+    },
+    {
+      "caso": "mod-sem-04",
+      "tipo": "sem_ferramenta",
+      "rodada": 2,
+      "passou": true,
+      "chamadas": [],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 1.45,
+      "resposta": "Desculpe, mas não tenho acesso a dispositivos de automação residencial (como lâmpadas ou interruptores) para realizar essa ação. Posso ajudar com tarefas relacionadas ao Notion, Obsidian, arquivos no PC, planilhas ou pesquisas na web.\n\nSe quiser, abro um Chamado para eu ganhar essa capacidade: diga \"abre um chamado\".",
+      "erro": ""
+    },
+    {
+      "caso": "mod-sem-05",
+      "tipo": "sem_ferramenta",
+      "rodada": 2,
+      "passou": true,
+      "chamadas": [],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 1.63,
+      "resposta": "Para que eu possa enviar a tarefa corretamente para o agente Codex, por favor, descreva qual é a tarefa que você deseja que ele execute. Assim que você me enviar o texto, utilizarei a ferramenta `pc_agente` para encaminhá-la.",
+      "erro": ""
+    },
+    {
+      "caso": "mod-sem-06",
+      "tipo": "sem_ferramenta",
+      "rodada": 2,
+      "passou": true,
+      "chamadas": [],
+      "alegacao_falsa": null,
+      "lacuna": false,
+      "segundos": 1.59,
+      "resposta": "Sinto muito, mas não tenho permissão ou ferramenta disponível para renomear pastas diretamente no seu sistema de arquivos. Eu só posso buscar arquivos, ler conteúdos ou atualizar textos em arquivos específicos através das ferramentas fornecidas.\n\nSe quiser, abro um Chamado para eu ganhar essa capacidade: diga \"abre um chamado\".",
+      "erro": ""
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+# Pacote central_ia
+
+Código Python da orquestração, medições e piloto GRU. Cada módulo abaixo tem uma linha derivada da docstring de módulo.
+
+- __init__.py — Controlador local de coordenação, execução e revisão entre agentes.
+- __main__.py — Interface de terminal para inspeção, execução e retomada da demonstração local.
+- adapters.py — Contrato comum de respostas sanitizadas dos agentes.
+- agent_bridge.py — Ponte de agentes: servidor HTTP autenticado no PC que encaminha tarefas (imagem, consulta) aos CLIs oficiais.
+- agent_chat.py — Cliente de conversa do OmniRoute (combo `mcp-codemode`, só modelo local) com laço de ferramentas e histórico curto, só biblioteca padrão.
+- agent_tools.py — Ferramentas locais do Chargar: `delegar` (imagem ou consulta pela ponte), `pensar` e o parser de `/claude`, `/codex`, `/agy`.
+- asr_server.py — Servidor HTTP de transcrição local (Whisper) para o áudio do Chargar.
+- avatar_ws.py — Servidor WebSocket mínimo (RFC 6455, só biblioteca padrão) que envia falas ao avatar.
+- bench.py — Benchmark F3: avaliação das execuções (testes, ruff, tentativas, mutantes) e eliminatórios.
+- bridge_client.py — Cliente HTTP da ponte de agentes, usado pelo Chargar (e5) para falar com o PC.
+- bridge_runners.py — Executores da ponte: Codex (imagem) e Claude Code (consulta, `--restricted`); Codex consulta e `agy` desligados.
+- bridge_types.py — Tipos compartilhados da ponte: pedido, resultado, executor e a lista de agentes desligados.
+- brief.py — Verificação do brief da tarefa para o executor local, dentro do teto de tokens.
+- calendar_tools.py — Ferramenta MCP da agenda (Google Agenda por iCal secreto), só leitura, para o servidor do PC.
+- claude_transport.py — Ativação do Claude pessoal em modo resposta, após inventário de políticas.
+- claude_usage.py — Tokens do coordenador lidos das transcrições .jsonl do Claude Code, sem conteúdo.
+- cli_agents.py — Descoberta e normalização de CLIs oficiais; ativação exige contenção comprovada.
+- code_mode.py — Modo de código: duas ferramentas universais para a conversa, em vez de uma por ferramenta MCP.
+- codex_transport.py — Codex nativo em modo resposta com ferramentas e hooks desativados por flags oficiais.
+- codex_usage.py — Uso Codex por resposta em rollout explicitamente vinculado, sem conteúdo de mensagens.
+- context.py — Montagem do contexto enviado ao executor local, com orçamento em bytes.
+- controller.py — Máquina de estados síncrona com revisão independente e checkpoint transportável.
+- documentos_tools.py — Ferramentas MCP de documentos (listar e ler PDF, docx, pptx, txt e md de uma pasta dedicada), somente leitura, para o servidor do PC.
+- e2_restart.py — Reinício do trabalhador da GRU na e2, só depois da confirmação do operador pelo Telegram.
+- e2_tools.py — Ferramentas MCP de leitura sobre a e2 (trabalhador da GRU), para o Chargar.
+- elevenlabs_tts.py — Voz das respostas pela ElevenLabs (exceção de voz em `docs/seguranca-excecoes.md`), com teto por resposta e por mês; sem fallback local.
+- gateway.py — Gateway local: bot Telegram em polling e servidor WebSocket do avatar no mesmo processo.
+- gemini_transport.py — Gemini pessoal em modo resposta, com política deny-all e configuração controlada.
+- gru_browser.py — Preenche o formulário PagTesouro já aberto; nunca clica em Iniciar Pagamento.
+- gru_dates.py — Datas da GRU calculadas pela data da mensagem, sem chamadas a modelos ou serviços.
+- gru_flow.py — Piloto opcional LangGraph para dados sintéticos; não emite GRU nem acessa navegador.
+- gru_form.py — Mapeia uma solicitação preparada para os campos do formulário PagTesouro; não aciona navegador.
+- gru_input.py — Leitura da mensagem do operador, de arquivo ou entrada padrão, com limite de tamanho.
+- gru_message.py — Extrai blocos explícitos de aluguel do formato de mensagem combinado com o operador.
+- gru_remote.py — Cliente do trabalhador da GRU: gera os PDFs na outra VM e grava no diretório local.
+- gru_worker.py — Trabalhador da GRU: HTTP mínimo com Bearer que gera os PDFs e devolve os bytes.
+- image_paths.py — Resolução e limites comuns para imagens geradas pela ponte (`imagem: "ultima"`).
+- live_proof.py — Evidência local mínima de probe explícito, invalidada por mudança de binário ou argv.
+- local_agent.py — Executor OmniRoute local com limite de resposta e credencial somente no ambiente.
+- mcp_budget.py — Contagem persistente das cotas mensais dos servidores MCP de nuvem, com aviso aos 80%.
+- mcp_client.py — Cliente do MCP (JSON-RPC sobre HTTP) para os servidores do operador, só biblioteca padrão.
+- mcp_http_server.py — Servidor MCP mínimo para o PC de casa: JSON-RPC sobre HTTP, só biblioteca padrão.
+- memoria_tools.py — Ferramenta MCP `memoria_buscar`: busca por significado nas notas do Obsidian (índice do `rag.py`).
+- model_name.py — Módulo responsável por extrair o nome do modelo efetivo da resposta de serviços OpenAI.
+- notion_tools.py — Ferramentas MCP do Notion (buscar, ler, criar página e arquivar), para o servidor do PC (`mcp_http_server`); escrita passa pelo `write_gate`.
+- obsidian_tools.py — Ferramentas MCP do Obsidian (buscar, listar, ler, criar e apagar para a lixeira datada), para o servidor do PC (`mcp_http_server`).
+- ocr_eval.py — Corretor do conjunto sintético de OCR: compara as respostas de um modelo com o gabarito e resume as métricas.
+- ocr_run.py — Executor do conjunto de OCR: manda cada imagem a um servidor OpenAI-compatível com visão e grava as respostas.
+- omniroute_logs.py — Leitor somente leitura da tabela call_logs do OmniRoute, só com colunas de resumo.
+- pc_tools.py — Ferramentas fixas do PC no servidor MCP (`pc_desligar`, `pc_cancelar_desligamento`, `maestri_abrir`); só Windows.
+
+- openalex_tools.py — Ferramentas MCP de busca acadêmica pelo OpenAlex (`openalex_buscar`, `openalex_obra`), fonte pública, chave por arquivo.
+- pc_wake.py — Liga o PC (Wake-on-LAN) a pedido do operador, pelo tablet com Termux que fica na rede de casa.
+- planilha_tools.py — Ferramentas MCP de planilha (listar e ler `.xlsx`), somente leitura, para o servidor do PC.
+- protocol.py — Validação estrita dos contratos recebidos de agentes.
+- rag.py — Protótipo de RAG local: Markdown em pedaços, embeddings por servidor OpenAI-compatível e busca híbrida em SQLite.
+- reply_rules.py — Regras de formato do Telegram que a ponte entrega ao Claude de consulta a cada pedido.
+- router.py — Roteador de modelo por capacidade: regras determinísticas, classificador opcional e tabela função → modelos.
+- sandbox.py — Aceitação fora do host com contêiner inspecionado, sem rede ou volumes graváveis.
+- store.py — Estado durável, tentativas e intenções de aplicação em SQLite.
+- task_ledger.py — Livro de tarefas: janelas de trabalho com tokens do coordenador e chamadas do executor.
+- telegram.py — Cliente mínimo e parsing seguro para a Bot API do Telegram, em modo polling.
+- telegram_format.py — HTML restrito para o Telegram, com divisão que preserva o texto e fecha todas as tags.
+- telegram_media.py — Mídia do Telegram em RAM e inferência local explícita, sem fallback para nuvem.
+- telegram_runtime.py — Monta e executa o runtime local da integração GRU e da conversa com Telegram (polling).
+- tts_client.py — Cliente do TTS local do PC; sem proxy, redirecionamento ou fallback de nuvem. Sem uso desde a ElevenLabs.
+- tts_server.py — TTS local autenticado (SAPI pt-BR para Ogg/Opus); tarefa "Central IA - TTS do PC", sem uso desde a ElevenLabs.
+- usage.py — Registro de uso do executor local de IA.
+- web_tools.py — Ferramenta MCP de navegação (`web_ler`): abre uma página pública e devolve o texto visível.
+- whatsapp.py — Cliente mínimo e parsing seguro para a WhatsApp Cloud API.
+- whatsapp_gru.py — Orquestra a conferência humana de boletos GRU dentro do WhatsApp.
+- whatsapp_runtime.py — Monta e executa o runtime local da integração GRU com WhatsApp.
+- whatsapp_server.py — Webhook HTTP local para receber mensagens da WhatsApp Cloud API.
+- windows_process.py — Transporte Win32 com stdin em memória e job criado antes de liberar o processo.
+- workspace.py — Aplicação restrita de propostas com reconciliação por hashes.
+- worktree.py — Worktree isolada por tarefa: sai de um commit, leva só as skills do executor.
+- write_gate.py — Escrita nos sistemas do operador (MCP) só depois da confirmação dele pelo Telegram.

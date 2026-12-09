@@ -1,0 +1,9 @@
+data_hora;modelo;tarefa;nivel;categoria;rodada;testes_total;testes_ok;aprovado;violacoes_ruff;regras_violadas;tokens_saida;tokens_estimados;ttft_s;tempo_total_s;tok_s;vram_pico_mib;erro
+2026-11-05T19:21:56;qwen35-9b-abl;t01_moeda_brl;facil;implementacao;1;23;0;0;3;invalid-syntax;4096;0;12.7;637.91;6.6;;importacao: SyntaxError: invalid syntax
+2026-11-05T19:25:47;qwen35-9b-abl;t02_validar_cnpj;facil;implementacao;1;18;7;0;0;;1511;0;7.77;231.89;6.7;;
+2026-11-05T19:36:23;qwen35-9b-abl;t03_dias_uteis;medio;implementacao;1;15;0;0;4;invalid-syntax;4096;0;6.95;635.61;6.5;;importacao: SyntaxError: invalid syntax
+2026-11-05T19:45:40;qwen35-9b-abl;t04_reconciliar;medio;implementacao;1;12;9;0;1;D100;3597;0;9.13;557.0;6.6;;
+2026-11-05T19:46:48;qwen35-9b-abl;t05_corrigir_bug;medio;correcao;1;13;13;1;14;ANN001 ANN201;405;0;8.62;67.55;6.9;;
+2026-11-05T19:50:19;qwen35-9b-abl;t06_refatorar;medio;refatoracao;1;8;8;1;1;F401;1345;0;11.06;210.98;6.7;;
+2026-11-05T19:57:44;qwen35-9b-abl;t07_cache_lru_ttl;dificil;implementacao;1;14;3;0;2;D100 F841;2868;0;11.16;444.75;6.6;;
+2026-11-05T20:03:24;qwen35-9b-abl;t08_retry_backoff;dificil;implementacao;1;15;6;0;5;D100 F401;2210;0;10.75;340.74;6.7;;

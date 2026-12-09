@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Avatar Central IA</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden;
+    font-family: system-ui, -apple-system, sans-serif; color: #cfeff5; }
+  canvas { display: block; width: 100vw; height: 100vh; touch-action: manipulation; }
+  #panel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; display: grid; gap: 10px;
+    padding: 16px 16px max(16px, env(safe-area-inset-bottom)); background: rgba(0, 18, 24, 0.94); }
+  #panel.hidden { display: none; }
+  #panel input[type=password] { font-size: 16px; padding: 10px; border-radius: 8px;
+    border: 1px solid #2a5560; background: #04141a; color: inherit; }
+  #panel button { font-size: 16px; padding: 10px; border-radius: 8px; border: 0;
+    background: #19b6cf; color: #00181d; font-weight: 600; }
+  #panel label { display: flex; gap: 8px; align-items: center; font-size: 15px; }
+  #status { font-size: 14px; opacity: 0.85; min-height: 1.2em; }
+  #subtitle { position: fixed; left: 0; right: 0; bottom: 12%; z-index: 1; text-align: center;
+    padding: 0 24px; font-size: 20px; text-shadow: 0 0 6px #000; pointer-events: none; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="subtitle"></div>
+<div id="panel">
+  <input id="token" type="password" autocomplete="off" placeholder="Token do avatar">
+  <label><input id="pepper" type="checkbox" checked> Pirâmide de Pepper (4 vistas)</label>
+  <label><input id="voice" type="checkbox"> Falar em voz alta</label>
+  <button id="connect" type="button">Conectar</button>
+  <div id="status">Desconectado</div>
+</div>
+<script type="module">
+import * as THREE from "three";
+
+const $ = (id) => document.getElementById(id);
+const EMOTIONS = {
+  neutral:   { color: 0x33ddee, brow: 0.0,  raise: 0.0,  smile: 0.0,  open: 0.0, eye: 1.0, up: 0.0 },
+  happy:     { color: 0x55ffaa, brow: 0.12, raise: 0.05, smile: 1.0,  open: 0.0, eye: 0.9, up: 0.0 },
+  sad:       { color: 0x6699ff, brow: -0.4, raise: 0.0,  smile: -1.0, open: 0.0, eye: 0.8, up: 0.0 },
+  angry:     { color: 0xff5544, brow: 0.5,  raise: -0.03, smile: -0.3, open: 0.0, eye: 0.7, up: 0.0 },
+  surprised: { color: 0xffee66, brow: 0.0,  raise: 0.14, smile: 0.0,  open: 0.7, eye: 1.3, up: 0.0 },
+  thinking:  { color: 0xcc99ff, brow: 0.2,  raise: 0.05, smile: 0.0,  open: 0.0, eye: 1.0, up: 1.0 },
+};
+const params = new URLSearchParams(location.search);
+const state = {
+  pepper: params.get("mode") === "pepper",
+  voice: false,
+  emotion: "neutral",
+  speakingUntil: 0,
+  resetAt: 0,
+  ready: false,
+  retry: 0,
+};
+$("pepper").checked = state.pepper;
+$("pepper").addEventListener("change", () => { state.pepper = $("pepper").checked; resize(); });
+$("voice").addEventListener("change", () => {
+  state.voice = $("voice").checked;
+  if (!state.voice && "speechSynthesis" in window) speechSynthesis.cancel();
+});
+
+// ---------- cena ----------
+const canvas = $("view");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setClearColor(0x000000, 1);
+renderer.autoClear = false; // as vistas se sobrepõem nos cantos; limpar por vista apagava a vizinha
+const scene = new THREE.Scene();
+scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+const key = new THREE.DirectionalLight(0xffffff, 1.4);
+key.position.set(2, 3, 4);
+scene.add(key);
+const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 30);
+
+const skin = new THREE.MeshStandardMaterial({ color: 0x33ddee, roughness: 0.5, metalness: 0.1 });
+const white = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const dark = new THREE.MeshBasicMaterial({ color: 0x03161b });
+const avatar = new THREE.Group();
+scene.add(avatar);
+const head = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), skin);
+head.scale.set(1, 1.1, 1);
+avatar.add(head);
+
+const eyes = [-0.38, 0.38].map((x) => {
+  const eye = new THREE.Group();
+  eye.position.set(x, 0.22, 0.86);
+  eye.add(new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), white));
+  const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), dark);
+  pupil.position.z = 0.15;
+  pupil.name = "pupil";
+  eye.add(pupil);
+  avatar.add(eye);
+  return eye;
+});
+const brows = [-1, 1].map((side) => {
+  const brow = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.07, 0.07), dark);
+  brow.userData.side = side;
+  avatar.add(brow);
+  return brow;
+});
+const smileMouth = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.035, 8, 28, Math.PI), dark);
+smileMouth.position.set(0, -0.42, 0.93);
+avatar.add(smileMouth);
+const openMouth = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), dark);
+openMouth.position.set(0, -0.5, 0.9);
+avatar.add(openMouth);
+
+const cur = { ...EMOTIONS.neutral, color: new THREE.Color(EMOTIONS.neutral.color) };
+let blinkAt = 2, blinkUntil = 0, mouthOpen = 0;
+
+function update(t) {
+  const speaking = t < state.speakingUntil;
+  if (state.resetAt && t > state.resetAt && !speaking) { state.emotion = "neutral"; state.resetAt = 0; }
+  const target = EMOTIONS[state.emotion] || EMOTIONS.neutral;
+  const k = 0.12;
+  for (const name of ["brow", "raise", "smile", "open", "eye", "up"]) cur[name] += (target[name] - cur[name]) * k;
+  cur.color.lerp(new THREE.Color(target.color), k);
+  skin.color.copy(cur.color);
+
+  if (t > blinkAt) { blinkUntil = t + 0.12; blinkAt = t + 2.5 + Math.random() * 3; }
+  const blink = t < blinkUntil ? 0.1 : 1;
+  eyes.forEach((eye) => {
+    eye.scale.set(cur.eye, cur.eye * blink, cur.eye);
+    eye.children[1].position.y = 0.06 * cur.up;
+  });
+  brows.forEach((brow) => {
+    const side = brow.userData.side;
+    brow.position.set(side * 0.38, 0.55 + cur.raise, 0.88);
+    brow.rotation.z = -side * cur.brow;
+  });
+  const talk = speaking ? 0.15 + 0.85 * Math.abs(Math.sin(t * 11) * Math.sin(t * 6.3)) : 0;
+  mouthOpen += (Math.max(talk, cur.open) - mouthOpen) * 0.35;
+  openMouth.visible = mouthOpen > 0.06;
+  openMouth.scale.set(1, 0.15 + mouthOpen * 1.1, 0.4);
+  smileMouth.visible = !openMouth.visible;
+  const curve = Math.abs(cur.smile) < 0.08 ? 0.08 : cur.smile;
+  smileMouth.scale.y = -curve;
+  smileMouth.position.y = -0.42 + (cur.smile > 0 ? 0.0 : -0.1 * Math.abs(cur.smile));
+  avatar.position.y = Math.sin(t * 1.6) * 0.03;
+  avatar.rotation.y = Math.sin(t * 0.7) * 0.12;
+}
+
+// ---------- vistas ----------
+// Cada vista é a mesma cena com a câmera girada; a cabeça aponta para o centro da pirâmide.
+// Câmera em +z olhando para -z: a direita da tela é (up.y, -up.x). Com up = (-sin r, cos r),
+// a cabeça (+y do mundo) aparece em (direita, cima) = (sin r, cos r): r=90° => cabeça à direita.
+const VIEWS = [
+  { name: "baixo", roll: 0 },
+  { name: "esquerda", roll: Math.PI / 2 },
+  { name: "cima", roll: Math.PI },
+  { name: "direita", roll: -Math.PI / 2 },
+];
+let W = 0, H = 0;
+function resize() {
+  W = window.innerWidth; H = window.innerHeight;
+  renderer.setSize(W, H, false);
+}
+window.addEventListener("resize", resize);
+resize();
+
+function drawView(x, yTop, size, roll) {
+  renderer.setViewport(x, H - yTop - size, size, size);
+  renderer.setScissor(x, H - yTop - size, size, size);
+  camera.up.set(-Math.sin(roll), Math.cos(roll), 0);
+  camera.position.set(0, 0.1, 5);
+  camera.lookAt(0, 0, 0);
+  camera.aspect = 1;
+  camera.updateProjectionMatrix();
+  renderer.render(scene, camera);
+}
+
+function render() {
+  renderer.setScissorTest(true);
+  renderer.setViewport(0, 0, W, H);
+  renderer.setScissor(0, 0, W, H);
+  renderer.clear();
+  if (!state.pepper) {
+    const size = Math.min(W, H);
+    drawView((W - size) / 2, (H - size) / 2, size, 0);
+    return;
+  }
+  const s = Math.min(W, H), v = s * 0.3, gap = s * 0.05, cx = W / 2, cy = H / 2;
+  drawView(cx - v / 2, cy + gap, v, VIEWS[0].roll);            // baixo
+  drawView(cx - gap - v, cy - v / 2, v, VIEWS[1].roll);        // esquerda
+  drawView(cx - v / 2, cy - gap - v, v, VIEWS[2].roll);        // cima
+  drawView(cx + gap, cy - v / 2, v, VIEWS[3].roll);            // direita
+}
+
+const clock = new THREE.Clock();
+function frame() {
+  update(clock.getElapsedTime());
+  render();
+  requestAnimationFrame(frame);
+}
+frame();
+window.__avatar = { state, VIEWS };   // usado só pelos testes automáticos
+
+// ---------- fala ----------
+function speak(text, emotion) {
+  if (typeof text !== "string" || !text.trim()) return;
+  text = text.slice(0, 1000);
+  state.emotion = EMOTIONS[emotion] ? emotion : "neutral";
+  const now = clock.getElapsedTime();
+  const seconds = Math.min(Math.max(text.length * 0.06, 1.2), 20);
+  state.speakingUntil = now + seconds;
+  state.resetAt = state.speakingUntil + 2;
+  $("subtitle").textContent = state.pepper ? "" : text;
+  if (state.voice && "speechSynthesis" in window) {
+    speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "pt-BR";
+    utterance.onstart = () => { state.speakingUntil = clock.getElapsedTime() + 60; };
+    const stop = () => { state.speakingUntil = clock.getElapsedTime(); state.resetAt = state.speakingUntil + 2; };
+    utterance.onend = stop;
+    utterance.onerror = stop;
+    speechSynthesis.speak(utterance);
+  }
+}
+
+// ---------- conexão ----------
+const status = (text) => { $("status").textContent = text; };
+let socket = null;
+let secret = "";
+
+function connect() {
+  const scheme = location.protocol === "https:" ? "wss" : "ws";
+  socket = new WebSocket(`${scheme}://${location.host}/ws/avatar`);
+  socket.onopen = () => socket.send(JSON.stringify({ type: "auth", token: secret }));
+  socket.onmessage = (event) => {
+    let message;
+    try { message = JSON.parse(event.data); } catch { return; }
+    if (!message || typeof message !== "object") return;
+    if (message.type === "ready") {
+      state.ready = true; state.retry = 0;
+      status("Conectado"); $("panel").classList.add("hidden");
+    } else if (message.type === "speak") {
+      speak(message.text, message.emotion);
+    }
+  };
+  socket.onclose = (event) => {
+    state.ready = false;
+    if (event.code === 1008) { secret = ""; status("Token recusado"); $("panel").classList.remove("hidden"); return; }
+    if (event.code === 1013) { status("Servidor lotado"); return; }
+    const wait = Math.min(30, 2 ** state.retry++);
+    status(`Reconectando em ${wait}s`);
+    setTimeout(connect, wait * 1000);
+  };
+}
+
+$("connect").addEventListener("click", async () => {
+  secret = $("token").value.trim();
+  if (!secret) { status("Informe o token"); return; }
+  $("token").value = "";
+  state.voice = $("voice").checked;
+  if ("speechSynthesis" in window && state.voice) speechSynthesis.speak(new SpeechSynthesisUtterance(""));
+  try { if ("wakeLock" in navigator) await navigator.wakeLock.request("screen"); } catch { /* opcional */ }
+  status("Conectando…");
+  if (socket) { socket.onclose = null; socket.close(); }
+  connect();
+});
+document.addEventListener("click", (event) => {
+  if (state.ready && !$("panel").contains(event.target)) $("panel").classList.toggle("hidden");
+});
+
+// Token opcional por fragmento (#token=...): não vai ao servidor nem aos logs; é apagado da barra.
+const fragment = new URLSearchParams(location.hash.slice(1)).get("token");
+if (fragment) {
+  history.replaceState(null, "", location.pathname + location.search);
+  $("token").value = fragment;
+}
+</script>
+</body>
+</html>

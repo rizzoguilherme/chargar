@@ -1,0 +1,32 @@
+[project]
+name = "central-ia"
+version = "0.1.0"
+requires-python = ">=3.11"
+# Windows não fornece a base IANA usada na busca por dias civis (inclusive horário de verão).
+dependencies = ["tzdata==2026.6; sys_platform == 'win32'"]
+
+[project.optional-dependencies]
+# Wire: extrai SPKI do certificado para fixar a chave antes de enviar o token.
+wire = ["cryptography==50.0.2"]
+# Documentos/anexos no Chargar e MCP do PC: PDF e xlsx (docx/pptx usam só a biblioteca padrão).
+documentos = ["pypdf==6.21.2", "openpyxl==3.1.5"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+# skill de terceiros (MIT), copiada sem alterações: não segue as regras do projeto
+extend-exclude = ["skills/token-guard", "map/_tools"]  # map/_tools: scripts de terceiros (icm-architect, MIT)
+force-exclude = true
+target-version = "py311"
+
+[tool.ruff.lint]
+# mesmas regras usadas no benchmark dos modelos locais
+select = ["E9", "F", "B", "S", "T20", "ANN001", "ANN201", "ANN202",
+          "D100", "D101", "D102", "D103"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "ANN", "D"]
+# legado proposital da tarefa t2 do benchmark F3: o modelo é quem o corrige
+"examples/bench_f3/t2_refatoracao/legacy_stats.py" = ["T20", "ANN", "D"]

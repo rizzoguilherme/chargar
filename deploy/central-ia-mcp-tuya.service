@@ -1,0 +1,22 @@
+[Unit]
+Description=Servidor MCP da Tuya/HomeGeonav para o Chargar (dispositivos, sensores, cenas e A2A)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/central-ia
+# Escuta só em 127.0.0.1:8715: só o Chargar, na mesma VM, fala com ele. Biblioteca padrão, sem venv.
+# Credenciais da Tuya ficam em .env/tuya.json (chmod 600, fora do git) e o token do MCP em .env/mcp_tuya.key.
+Environment=MCP_HOST=127.0.0.1
+Environment=MCP_PORT=8715
+Environment=MCP_DEMO=0
+Environment=MCP_TOKEN_FILE=/home/ubuntu/central-ia/.env/mcp_tuya.key
+Environment=TUYA_CREDENTIALS_FILE=/home/ubuntu/central-ia/.env/tuya.json
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -m central_ia.mcp_http_server
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

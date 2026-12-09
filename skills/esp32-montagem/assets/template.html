@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Guia de montagem animado para ESP32-S3 e módulos eletrônicos, com as peças desenhadas na escala real.">
+<title>Montagem ESP32</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700&family=Onest:wght@400;500&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Terrazzo (deal 1/3, seed guia-visual-animado-montagem-94b1·16997bef·2026-11-26·r0)
+ * nav: title bar, no navigation · signature: the ESP32-S3 DevKitC-1 and the round microphone drawn at one scale, wires plugging in · states: step done, current, upcoming · terrazzo: off-white
+ * axes: light/geometric-sans/warm · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V3 · weakest: V, one stage plus a step list is the tool's category shape; the objects are drawn to real proportions to carry the difference */
+/* Hallmark · answered F4 · the current step is a tinted row of the step list, not a second filled button; Próximo is the only filled primary */:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
+  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(96% 0.009 82); --color-paper-2: oklch(92% 0.012 82); --color-paper-3: oklch(87.5% 0.014 80);
+  --color-plate: oklch(99.5% 0.003 82);
+  --color-ink: oklch(16% 0.006 60); --color-ink-2: oklch(27% 0.006 60); --color-muted: oklch(46% 0.01 60);
+  --color-rule: oklch(81% 0.012 80);
+  --color-accent: oklch(53% 0.15 38); --color-accent-soft: oklch(91% 0.035 45); --color-accent-ink: oklch(99.5% 0.003 82); --color-focus: oklch(50% 0.16 38);
+  --font-display: "Syne", ui-sans-serif, sans-serif; --font-body: "Onest", ui-sans-serif, sans-serif;
+  --font-outlier: "JetBrains Mono", ui-monospace, monospace;
+  --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --rule-bar: 2px;
+  --shadow-card: 14px 14px 0 var(--color-paper-3); --shadow-card-hover: 14px 14px 0 var(--color-ink);
+  --tracking-display: -0.025em; --display-weight: 700;
+  /* os objetos da bancada: cores medidas nas placas reais (PCB preta, lata de metal, ouro, plástico preto) */
+  --obj-pcb: oklch(21% 0.012 255); --obj-pcb-borda: oklch(13% 0.01 255); --obj-pcb-claro: oklch(29% 0.014 255);
+  --obj-silk: oklch(90% 0.006 90);
+  --obj-metal: oklch(86% 0.008 250); --obj-metal-2: oklch(70% 0.01 250); --obj-metal-3: oklch(52% 0.012 250);
+  --obj-ouro: oklch(82% 0.12 88); --obj-ouro-2: oklch(64% 0.11 75);
+  --obj-plastico: oklch(12% 0.006 255); --obj-chip: oklch(17% 0.008 255);
+  --obj-mic-pcb: oklch(40% 0.09 238); --obj-mic-pcb-2: oklch(52% 0.1 232); --obj-mic-borda: oklch(27% 0.07 240);
+  --obj-led-verde: oklch(78% 0.21 150); --obj-led-vermelho: oklch(60% 0.23 27); --obj-led-branco: oklch(97% 0.01 90);
+  --fio-borda: oklch(18% 0.01 60);
+  --fio-vermelho: oklch(58% 0.21 27); --fio-preto: oklch(30% 0.01 60); --fio-cinza: oklch(68% 0.01 250);
+  --fio-azul: oklch(55% 0.18 255); --fio-verde: oklch(62% 0.17 150); --fio-amarelo: oklch(82% 0.16 92); --fio-laranja: oklch(68% 0.17 55);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: color-mix(in oklab, var(--color-accent) 25%, transparent); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 700); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { max-width: 24ch; font-size: var(--text-display); } h2 { max-width: 30ch; font-size: var(--text-section); } h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 62ch; color: var(--color-ink-2); }
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: 65ch; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
+@media (max-width: 60rem) { :root { --gutter: 24px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --gap-columns: 16px; } }
+
+/* barra do topo */
+.barra { border-bottom: var(--rule-bar) solid var(--color-ink); padding-block: var(--space-lg); }
+.barra .lead { margin-top: var(--space-xs); }
+
+/* avisos */
+.avisos { margin-top: var(--space-lg); background: var(--color-plate); border: var(--rule-bar) solid var(--color-ink); padding: var(--space-md) var(--space-lg); }
+.avisos h2 { margin-bottom: var(--space-xs); }
+.avisos ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--space-xs); max-width: 80ch; }
+
+/* grade principal */
+.grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); gap: var(--space-xl); margin-top: var(--space-xl); align-items: start; }
+@media (max-width: 60rem) { .grade { grid-template-columns: minmax(0, 1fr); } }
+.palco { background: var(--color-plate); border: var(--rule-bar) solid var(--color-ink); box-shadow: var(--shadow-card); margin: 0; }
+.rolagem { overflow-x: auto; }
+.rolagem svg { width: 100%; min-width: 760px; height: auto; }
+.escala { padding: var(--space-sm) var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); }
+
+/* passos */
+.painel h2 { margin-bottom: var(--space-md); }
+.passos { list-style: none; margin: 0; padding: 0; border-top: var(--rule-bar) solid var(--color-ink); }
+.passos li { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.passo-btn { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--space-sm); width: 100%; min-height: 44px; padding: var(--space-sm) var(--space-xs); background: transparent; border: 0; color: var(--color-ink); text-align: left; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
+.passo-btn:hover { background: var(--color-accent-soft); }
+.passo-btn:active { background: var(--color-paper-3); }
+.passo-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.passo-num { font-family: var(--font-display); font-weight: 700; font-size: var(--text-section); line-height: 1.1; color: var(--color-muted); }
+.passo-tit { font-weight: 500; }
+.passo-btn[aria-current="step"] { background: var(--color-accent-soft); }
+.passo-btn[aria-current="step"] .passo-num { color: var(--color-accent); }
+.passo-btn.feito .passo-num { color: var(--color-ink); }
+.passo-texto { padding: 0 var(--space-xs) var(--space-md) calc(2rem + var(--space-sm) + var(--space-xs)); background: var(--color-accent-soft); font-size: var(--text-sm); line-height: 1.55; }
+.passo-texto code { font-family: var(--font-outlier); font-weight: 500; }
+.ctl { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-md); align-items: center; }
+.btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-md); border: var(--rule-bar) solid var(--color-ink); border-radius: var(--radius-pill); background: transparent; color: var(--color-ink); font: 500 var(--text-md)/1 var(--font-body); white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-paper-2); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn--primary { background: var(--color-ink); color: var(--color-paper); }
+.btn--primary:hover { background: var(--color-ink-2); }
+.opcao { display: inline-flex; gap: var(--space-xs); align-items: center; font-size: var(--text-sm); cursor: pointer; min-height: 40px; }
+.opcao input { width: 1.1rem; height: 1.1rem; accent-color: var(--color-ink); }
+
+/* seções abaixo */
+.secao { margin-top: var(--space-2xl); }
+.secao h2 { margin-bottom: var(--space-md); }
+.legenda { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-xl); border-top: var(--rule-bar) solid var(--color-ink); margin: 0; }
+@media (max-width: 60rem) { .legenda { grid-template-columns: minmax(0, 1fr); } }
+.legenda div { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: var(--space-sm); padding: var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.legenda dt { font-family: var(--font-outlier); font-weight: 500; color: var(--color-accent); }
+.legenda dd { margin: 0; }
+.legenda b { font-weight: 500; }
+.tabela { width: 100%; border-collapse: collapse; border-top: var(--rule-bar) solid var(--color-ink); }
+.tabela th { text-align: left; font-weight: 500; color: var(--color-muted); font-size: var(--text-sm); padding: var(--space-sm) var(--space-md) var(--space-xs) 0; white-space: nowrap; }
+.tabela td { padding: var(--space-sm) var(--space-md) var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-rule); vertical-align: top; }
+.tabela tbody tr:hover { background: var(--color-accent-soft); }
+.tabela .cod { font-family: var(--font-outlier); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tabela td:first-child { font-weight: 500; }
+.rod { margin-block: var(--space-3xl) var(--space-xl); color: var(--color-muted); font-size: var(--text-sm); }
+
+/* objetos no palco */
+.pcb { fill: var(--obj-pcb); stroke: var(--obj-pcb-borda); stroke-width: 1.5; }
+.pcb-claro { fill: var(--obj-pcb-claro); }
+.silk { fill: var(--obj-silk); font: 500 11px var(--font-body); }
+.silk-linha { fill: none; stroke: var(--obj-silk); stroke-width: 1.1; }
+.metal { fill: url(#gMetal); stroke: var(--obj-metal-3); stroke-width: 1; }
+.metal-escuro { fill: var(--obj-metal-3); }
+.ouro { fill: url(#gOuro); stroke: var(--obj-ouro-2); stroke-width: 0.6; }
+.plastico { fill: var(--obj-plastico); }
+.chip { fill: var(--obj-chip); stroke: var(--obj-pcb-claro); stroke-width: 0.8; }
+.led-verm { fill: var(--obj-led-vermelho); }
+.led-rgb { fill: var(--obj-led-branco); stroke: var(--obj-metal-3); stroke-width: 0.8; }
+.antena { fill: none; stroke: var(--obj-metal); stroke-width: 2.4; stroke-linejoin: round; }
+.mic-pcb { fill: url(#gMic); stroke: var(--obj-mic-borda); stroke-width: 2; }
+.mic-anel { fill: none; stroke: var(--obj-mic-pcb-2); stroke-width: 1.4; }
+.furo { fill: var(--obj-plastico); }
+.nome-objeto { fill: var(--color-ink); font: 500 15px var(--font-body); }
+.rot-pino { fill: var(--color-ink-2); font: 500 12px var(--font-outlier); }
+.rot-chip { fill: var(--color-ink); font: 500 12px var(--font-outlier); paint-order: stroke; stroke: var(--color-plate); stroke-width: 5px; stroke-linejoin: round; }
+.etiqueta-fio { fill: var(--color-ink); font: 500 12px var(--font-body); paint-order: stroke; stroke: var(--color-plate); stroke-width: 5px; stroke-linejoin: round; opacity: 0; transition: opacity var(--dur-long) var(--ease-out) 700ms; }
+.etiqueta-fio.on { opacity: 1; }
+.tag circle { fill: var(--color-accent); }
+.tag text { fill: var(--color-accent-ink); font: 500 11px var(--font-outlier); text-anchor: middle; }
+.fio-borda { fill: none; stroke: var(--fio-borda); stroke-width: 7.5; stroke-linecap: round; opacity: 0; }
+.fio-cor { fill: none; stroke-width: 4.6; stroke-linecap: round; opacity: 0; }
+.fio-borda.on, .fio-cor.on { opacity: 1; }
+.fio-borda.novo { stroke-width: 9.5; }
+.fio-borda, .fio-cor { transition: stroke-width var(--dur-long) var(--ease-out); }
+.js .conector { opacity: 0; transform: translate(var(--tx), var(--ty)); transition: opacity var(--dur-short) var(--ease-out) 650ms, transform var(--dur-long) var(--ease-out) 650ms; }
+.js .conector.on { opacity: 1; transform: translate(0, 0); }
+.tab-rolagem { overflow-x: auto; }
+.conector rect { fill: var(--obj-plastico); stroke: var(--obj-pcb-claro); stroke-width: 1; }
+.conector .brilho { fill: var(--obj-pcb-claro); stroke: none; }
+.sinal { opacity: 0; fill: var(--color-plate); stroke-width: 1.6; }
+.sinal.on { opacity: 1; }
+.onda { fill: none; stroke: var(--obj-ouro); stroke-width: 3.5; opacity: 0; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; }
+.ondas.on .onda { animation: onda 2.4s var(--ease-out) infinite; }
+.ondas.on .onda:nth-child(2) { animation-delay: 0.8s; }
+.ondas.on .onda:nth-child(3) { animation-delay: 1.6s; }
+@keyframes onda { from { transform: scale(0.8); opacity: 0.95; } to { transform: scale(3); opacity: 0; } }
+.brilho-led { fill: var(--obj-led-verde); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.brilho-led.on { animation: brilho 1.4s var(--ease-in-out) infinite alternate; }
+@keyframes brilho { from { opacity: 0.45; transform: scale(0.8); } to { opacity: 1; transform: scale(1.4); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .ondas.on .onda { opacity: 0.7; transform: scale(1.8); }
+  .brilho-led.on { opacity: 0.9; }
+}
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="container">
+    <h1 id="titulo"></h1>
+    <p class="lead" id="sub"></p>
+  </div>
+</header>
+<main class="container">
+  <section class="avisos" id="avisos" aria-labelledby="avisos-t">
+    <h2 id="avisos-t">Antes de mexer</h2>
+    <ul id="avisos-lista"></ul>
+  </section>
+
+  <div class="grade">
+    <figure class="palco">
+      <div class="rolagem"><svg id="svg" viewBox="0 0 880 600" role="img" aria-label="Diagrama de ligação das peças, desenhadas na mesma escala"></svg></div>
+      <figcaption class="escala">As duas peças estão na mesma escala, 7 pixels por milímetro. O diâmetro e a ordem dos pinos do seu módulo podem diferir: confira a serigrafia dele.</figcaption>
+    </figure>
+    <aside class="painel" aria-label="Passos da montagem">
+      <h2>Passos</h2>
+      <ol class="passos" id="passos"></ol>
+      <div class="ctl">
+        <button type="button" class="btn" id="ant">Anterior</button>
+        <button type="button" class="btn btn--primary" id="prox">Próximo</button>
+        <button type="button" class="btn" id="auto">Reproduzir</button>
+      </div>
+      <div class="ctl"><label class="opcao"><input type="checkbox" id="sinal" checked> Mostrar o sinal correndo nos fios</label></div>
+    </aside>
+  </div>
+
+  <section class="secao" aria-labelledby="leg-t">
+    <h2 id="leg-t">As peças, numeradas no desenho</h2>
+    <dl class="legenda" id="legenda"></dl>
+  </section>
+  <section class="secao" aria-labelledby="lista-t">
+    <h2 id="lista-t">O que você precisa ter</h2>
+    <div class="tab-rolagem"><table class="tabela"><thead><tr><th>Item</th><th>Qtd</th><th>Para quê</th></tr></thead><tbody id="lista"></tbody></table></div>
+  </section>
+  <section class="secao" id="leituras-sec" aria-labelledby="ler-t">
+    <h2 id="ler-t">O que o Serial vai mostrar</h2>
+    <div class="tab-rolagem"><table class="tabela"><thead><tr><th>Aparece</th><th>Significa</th><th>Faça</th></tr></thead><tbody id="leituras"></tbody></table></div>
+  </section>
+  <p class="rod">Guia gerado por montar_visual.py a partir do circuito em JSON. Pinagem da placa conforme o guia do usuário da Espressif para a ESP32-S3-DevKitC-1.</p>
+</main>
+<script>
+const D = __DADOS__;
+document.documentElement.classList.add('js');   // sem script, os conectores ficam visíveis (gate 62)
+const NS = 'http://www.w3.org/2000/svg';
+const reduz = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const svg = document.getElementById('svg');
+const el = (tag, a, pai, txt) => { const e = document.createElementNS(NS, tag); for (const k in (a || {})) e.setAttribute(k, a[k]); (pai || svg).appendChild(e); if (txt !== undefined) e.textContent = txt; return e; };
+const grad = (id, tipo, attrs, stops) => { const g = el(tipo, Object.assign({ id }, attrs), defs); stops.forEach(([o, c]) => el('stop', { offset: o, style: 'stop-color:var(' + c + ')' }, g)); };
+const defs = el('defs');
+grad('gMetal', 'linearGradient', { x1: 0, y1: 0, x2: 1, y2: 1 }, [[0, '--obj-metal'], [0.45, '--obj-metal-2'], [0.7, '--obj-metal'], [1, '--obj-metal-2']]);
+grad('gOuro', 'linearGradient', { x1: 0, y1: 0, x2: 1, y2: 1 }, [[0, '--obj-ouro'], [1, '--obj-ouro-2']]);
+grad('gMic', 'radialGradient', { cx: 0.4, cy: 0.35, r: 0.8 }, [[0, '--obj-mic-pcb-2'], [1, '--obj-mic-pcb']]);
+
+const PIT = 17.78;   // 2,54 mm a 7 px por mm
+const usados = new Set(D.fios.flatMap(f => [f.de, f.para]));
+const ancora = {}, tags = [], legendas = [];
+const tag = (g, n, x, y) => { const t = el('g', { class: 'tag', 'aria-hidden': 'true' }, g); el('circle', { cx: x, cy: y, r: 9 }, t); el('text', { x, y: y + 4 }, t, String(n)); };
+
+/* ESP32-S3-DevKitC-1: 25,4 x 69 mm, duas fileiras de 22 pinos (J1 à esquerda, J3 à direita), PCB preta */
+const J1 = [['3V3', '3V3', 'Alimentação 3,3 V'], ['3V3b', '3V3', 'Alimentação 3,3 V'], ['RST', 'RST', 'EN, reinicia o chip'], ['G4', '4', 'ADC1_CH3, TOUCH4'], ['G5', '5', 'ADC1_CH4, TOUCH5'], ['G6', '6', 'ADC1_CH5, TOUCH6'], ['G7', '7', 'ADC1_CH6, TOUCH7'], ['G15', '15', 'U0RTS, ADC2_CH4'], ['G16', '16', 'U0CTS, ADC2_CH5'], ['G17', '17', 'U1TXD, ADC2_CH6'], ['G18', '18', 'U1RXD, ADC2_CH7'], ['G8', '8', 'ADC1_CH7, TOUCH8'], ['G3', '3', 'ADC1_CH2, strapping'], ['G46', '46', 'GPIO46, strapping'], ['G9', '9', 'ADC1_CH8, FSPIHD'], ['G10', '10', 'ADC1_CH9, FSPICS0'], ['G11', '11', 'ADC2_CH0, FSPID'], ['G12', '12', 'ADC2_CH1, FSPICLK'], ['G13', '13', 'ADC2_CH2, FSPIQ'], ['G14', '14', 'ADC2_CH3, FSPIWP'], ['5V', '5V', 'Alimentação 5 V'], ['GND', 'G', 'Terra']];
+const J3 = [['GNDa', 'G', 'Terra'], ['TX', 'TX', 'U0TXD, GPIO43'], ['RX', 'RX', 'U0RXD, GPIO44'], ['G1', '1', 'ADC1_CH0, TOUCH1'], ['G2', '2', 'ADC1_CH1, TOUCH2'], ['G42', '42', 'MTMS'], ['G41', '41', 'MTDI'], ['G40', '40', 'MTDO'], ['G39', '39', 'MTCK'], ['G38', '38', 'LED RGB nas placas v1.1'], ['G37', '37', 'GPIO37'], ['G36', '36', 'FSPICLK'], ['G35', '35', 'FSPID'], ['G0', '0', 'BOOT, strapping'], ['G45', '45', 'GPIO45, strapping'], ['G48', '48', 'LED RGB nas placas v1.0'], ['G47', '47', 'GPIO47'], ['G21', '21', 'GPIO21'], ['G20', '20', 'USB D+'], ['G19', '19', 'USB D-'], ['GNDb', 'G', 'Terra'], ['GNDc', 'G', 'Terra']];
+
+function desenharEsp32(p) {
+  const bx = 560, by = 56, W = 178, H = 483, y0 = by + 30;
+  const g = el('g', { 'data-parte': p.id });
+  el('text', { x: bx, y: by - 16, class: 'nome-objeto' }, g, p.nome);
+  el('rect', { x: bx, y: by, width: W, height: H, rx: 7, class: 'pcb' }, g);
+  /* módulo ESP32-S3-WROOM-1: 18 x 25,5 mm, antena em cima, lata de metal embaixo */
+  const mx = bx + 26, my = by + 6;
+  el('rect', { x: mx, y: my, width: 126, height: 178, class: 'pcb pcb-claro' }, g);
+  for (let i = 0; i < 13; i++) { el('rect', { x: mx - 2, y: my + 52 + i * 9, width: 5, height: 5, class: 'ouro' }, g); el('rect', { x: mx + 123, y: my + 52 + i * 9, width: 5, height: 5, class: 'ouro' }, g); }
+  el('path', { class: 'antena', d: `M${mx + 14} ${my + 38} V${my + 10} H${mx + 30} V${my + 34} H${mx + 46} V${my + 10} H${mx + 62} V${my + 34} H${mx + 78} V${my + 10} H${mx + 94} V${my + 34} H${mx + 112}` }, g);
+  el('rect', { x: mx + 3, y: my + 46, width: 120, height: 130, rx: 2, class: 'metal' }, g);
+  el('rect', { x: mx + 8, y: my + 51, width: 110, height: 120, rx: 1, fill: 'none', class: 'silk-linha', style: 'stroke:var(--obj-metal-3);opacity:.5' }, g);
+  el('text', { x: mx + 63, y: my + 100, 'text-anchor': 'middle', style: 'fill:var(--obj-pcb);font:700 13px var(--font-body)' }, g, 'ESPRESSIF');
+  el('text', { x: mx + 63, y: my + 120, 'text-anchor': 'middle', style: 'fill:var(--obj-pcb);font:500 11px var(--font-outlier)' }, g, 'ESP32-S3-WROOM-1');
+  /* eletrônica da parte de baixo */
+  const cy = by + 232;
+  el('rect', { x: bx + 36, y: cy, width: 34, height: 34, rx: 2, class: 'chip' }, g);
+  el('circle', { cx: bx + 42, cy: cy + 6, r: 2.2, style: 'fill:var(--obj-metal-3)' }, g);
+  el('rect', { x: bx + 108, y: cy + 4, width: 26, height: 16, rx: 1.5, class: 'chip' }, g);
+  el('rect', { x: bx + 114, y: cy + 22, width: 14, height: 8, class: 'metal-escuro' }, g);
+  [[84, 250], [96, 250], [84, 262], [140, 232], [78, 284], [118, 290], [100, 290], [52, 290], [64, 290]].forEach(([dx, dy]) => { el('rect', { x: bx + dx, y: by + dy - 8, width: 8, height: 4.5, class: 'metal-escuro', style: 'fill:var(--obj-metal-2)' }, g); });
+  el('text', { x: bx + 32, y: by + 216, class: 'silk', style: 'font-size:11px' }, g, 'ESP32-S3-DevKitC-1');
+  const led = el('rect', { x: bx + 83, y: by + 300, width: 12, height: 12, rx: 1.5, class: 'led-rgb' }, g);
+  el('circle', { cx: bx + 89, cy: by + 306, r: 3, style: 'fill:var(--obj-led-verde)', opacity: 0.55 }, g);
+  el('circle', { cx: bx + 144, cy: by + 304, r: 3.6, class: 'led-verm' }, g);
+  el('text', { x: bx + 76, y: by + 328, class: 'silk' }, g, 'RGB');
+  /* pontes de solda IN-OUT */
+  el('rect', { x: bx + 108, y: by + 318, width: 10, height: 6, class: 'ouro' }, g); el('rect', { x: bx + 122, y: by + 318, width: 10, height: 6, class: 'ouro' }, g);
+  el('text', { x: bx + 106, y: by + 340, class: 'silk' }, g, 'IN-OUT');
+  /* botões BOOT e RST */
+  [[bx + 30, 'BOOT'], [bx + 110, 'RST']].forEach(([x, nome]) => {
+    el('rect', { x, y: by + 352, width: 38, height: 38, rx: 3, class: 'metal' }, g);
+    el('circle', { cx: x + 19, cy: by + 371, r: 11, class: 'plastico' }, g);
+    el('circle', { cx: x + 19, cy: by + 371, r: 8, style: 'fill:var(--obj-pcb-claro)' }, g);
+    el('text', { x: x + 19, y: by + 404, 'text-anchor': 'middle', class: 'silk' }, g, nome);
+  });
+  /* duas portas USB-C na borda de baixo */
+  [[bx + 50, 'UART'], [bx + 128, 'USB']].forEach(([x, nome]) => {
+    el('rect', { x: x - 32, y: by + H - 44, width: 64, height: 51, rx: 5, class: 'metal' }, g);
+    el('rect', { x: x - 24, y: by + H - 22, width: 48, height: 11, rx: 5.5, class: 'plastico' }, g);
+    el('rect', { x: x - 17, y: by + H - 19, width: 34, height: 4, rx: 2, class: 'ouro' }, g);
+    el('text', { x, y: by + H - 52, 'text-anchor': 'middle', class: 'silk' }, g, nome);
+  });
+  /* fileiras de pinos: tira de plástico preto e pino dourado, rótulo fora da placa */
+  [[J1, bx + 9, 'e'], [J3, bx + 169, 'd']].forEach(([lista, x, lado]) => {
+    el('rect', { x: x - 8, y: y0 - 9, width: 16, height: 21 * PIT + 18, rx: 1.5, class: 'plastico' }, g);
+    lista.forEach(([id, rot, funcao], i) => {
+      const y = y0 + i * PIT, chave = p.id + '.' + id;
+      const pino = el('rect', { x: x - 3, y: y - 3, width: 6, height: 6, class: 'ouro' }, g);
+      el('title', {}, pino, rot + ': ' + funcao);
+      ancora[chave] = { x: lado === 'e' ? bx + 1 : bx + W - 1, y, px: x, py: y, dx: lado === 'e' ? -1 : 1, dy: 0, k: 100, rot: id.startsWith('G') && id.length > 1 && !id.startsWith('GND') ? 'GPIO' + rot : rot };
+      if (!usados.has(chave)) el('text', { x: lado === 'e' ? bx - 9 : bx + W + 9, y: y + 4, 'text-anchor': lado === 'e' ? 'end' : 'start', class: 'rot-pino' }, g, rot);
+    });
+  });
+  tag(g, 1, mx + 118, my + 14); tag(g, 2, mx + 100, my + 152);
+  tag(g, 3, bx + 89, by + 282); tag(g, 4, bx + 78, by + 371); tag(g, 5, bx + 100, by + 371);
+  tag(g, 6, bx + 18, by + H - 20); tag(g, 7, bx + 160, by + H - 20); tag(g, 8, bx + 152, by + 322);
+  legendas.push(
+    ['1', 'Antena', 'Parte do módulo, trilha em zigue-zague. Mantenha metal e fios longe dela para o Wi-Fi não perder alcance.'],
+    ['2', 'Módulo ESP32-S3-WROOM-1', 'Processador, memória e rádio, tudo dentro da lata de metal.'],
+    ['3', 'LED RGB', 'O firmware dos palmas usa o GPIO48 (placas v1.0). As v1.1 trazem o LED no GPIO38.'],
+    ['4', 'BOOT', 'Segure ao ligar para entrar no modo de gravação (GPIO0).'],
+    ['5', 'RST', 'Reinicia o chip pelo pino EN.'],
+    ['6', 'Porta UART', 'USB-C com conversor serial. Serve para gravar e para alimentar. Confira a serigrafia: em clones a ordem das duas portas pode trocar.'],
+    ['7', 'Porta USB', 'USB nativa do ESP32-S3. No Palmas vira o teclado que digita a senha e a Serial.'],
+    ['8', 'Ponte IN-OUT', 'Ponte de solda da alimentação. Soldada, o 5 V do USB e o do carregador dividem o mesmo trilho.']
+  );
+  return { led: { x: bx + 89, y: by + 306 } };
+}
+
+/* microfone redondo de breakout: disco com o furo do som no centro e seis furos de 2,54 mm na borda de baixo */
+function desenharMic(p) {
+  const cx = 170, cy = 320, r = 80, pads = p.pinos;
+  const g = el('g', { 'data-parte': p.id });
+  el('text', { x: cx, y: cy - r - 16, 'text-anchor': 'middle', class: 'nome-objeto' }, g, p.nome);
+  el('circle', { cx, cy, r, class: 'mic-pcb' }, g);
+  el('circle', { cx, cy, r: r - 9, class: 'mic-anel' }, g);
+  /* componente do microfone MEMS: lata pequena com o furo do som */
+  const px = cx, py = cy - 16;
+  el('rect', { x: px - 19, y: py - 14, width: 38, height: 28, rx: 3, class: 'metal' }, g);
+  el('circle', { cx: px, cy: py, r: 9, class: 'metal-escuro', style: 'fill:var(--obj-metal-3)' }, g);
+  el('circle', { cx: px, cy: py, r: 5, class: 'furo' }, g);
+  [[-36, -4], [24, -6], [-38, 10], [26, 8]].forEach(([dx, dy]) => el('rect', { x: px + dx, y: py + dy, width: 9, height: 5, rx: 0.8, style: 'fill:var(--obj-metal-2)' }, g));
+  const n = pads.length, ox = cx - (n - 1) * PIT / 2, oy = cy + 50;
+  pads.forEach((q, i) => {
+    const x = ox + i * PIT, chave = p.id + '.' + q.id;
+    el('circle', { cx: x, cy: oy, r: 6.8, class: 'ouro' }, g);
+    el('circle', { cx: x, cy: oy, r: 2.7, class: 'furo' }, g);
+    el('text', { x, y: oy - 11, transform: `rotate(-90 ${x} ${oy - 11})`, class: 'silk', style: 'font-size:11px' }, g, q.rot || q.id);
+    ancora[chave] = { x, y: oy + 8, px: x, py: oy, dx: 0, dy: 1, k: 52 + 11 * (n - 1 - i), rot: q.rot || q.id };
+  });
+  tag(g, 9, px + 30, py - 22);
+  tag(g, 10, cx + 62, cy + 14);
+  legendas.push(
+    ['9', 'Furo do som', 'Fica no meio do disco. Mantenha livre: tampar o furo abafa a captação.'],
+    ['10', 'Seis furos de ligação', 'Espaçados de 2,54 mm, como um conector de pinos. Aqui eles entram sem solda, por encaixe.']
+  );
+  return { onda: { x: px, y: py } };
+}
+
+/* peça genérica: caixa com pinos nos lados, para circuitos ainda sem desenho próprio */
+function desenharGenerica(p, i) {
+  const x = 40 + i * 300, y = 60, w = 200, h = 60 + p.pinos.length * 26;
+  const g = el('g', { 'data-parte': p.id });
+  el('rect', { x, y, width: w, height: h, class: 'pcb' }, g);
+  el('text', { x: x + 10, y: y + 22, class: 'silk' }, g, p.nome);
+  p.pinos.forEach((q, j) => {
+    const lado = q.lado === 'd' ? 1 : -1, py = y + 50 + j * 26, px = lado > 0 ? x + w : x;
+    el('circle', { cx: px, cy: py, r: 5, class: 'ouro' }, g);
+    el('text', { x: px - lado * 12, y: py + 4, 'text-anchor': lado > 0 ? 'end' : 'start', class: 'silk' }, g, q.rot || q.id);
+    ancora[p.id + '.' + q.id] = { x: px, y: py, px, py, dx: lado, dy: 0, k: 90, rot: q.rot || q.id };
+  });
+  return {};
+}
+
+const extras = {};
+D.partes.forEach((p, i) => { extras[p.id] = p.tipo === 'esp32s3-devkitc1' ? desenharEsp32(p) : p.tipo === 'mic-redondo' ? desenharMic(p) : desenharGenerica(p, i); });
+
+/* fios: contorno escuro, cor por cima, conectores dupont nas pontas */
+const gFios = el('g'), gConn = el('g'), gSinal = el('g'), gTxt = el('g');
+const contaConn = {}, chipado = new Set();
+const fios = D.fios.map((f, i) => {
+  const a = ancora[f.de], b = ancora[f.para];
+  if (!a || !b) throw new Error('fio ' + i + ': pino inexistente ' + f.de + ' / ' + f.para);
+  const ka = f.k && f.k[0] != null ? f.k[0] : a.k, kb = f.k && f.k[1] != null ? f.k[1] : b.k;
+  const d = `M${a.x} ${a.y} C${a.x + a.dx * ka} ${a.y + a.dy * ka} ${b.x + b.dx * kb} ${b.y + b.dy * kb} ${b.x} ${b.y}`;
+  const cor = 'var(--fio-' + (f.cor || 'azul') + ')';
+  const borda = el('path', { d, class: 'fio-borda' }, gFios), linha = el('path', { d, class: 'fio-cor', style: 'stroke:' + cor }, gFios);
+  const len = linha.getTotalLength();
+  [borda, linha].forEach(p => { p.style.strokeDasharray = len; p.style.strokeDashoffset = len; });
+  const meio = linha.getPointAtLength(len * (f.lp || 0.5));   // "lp" (0 a 1) e "ldy" afastam rótulos que se sobrepõem
+  const leg = el('text', { x: meio.x, y: meio.y - 12 + (f.ldy || 0), 'text-anchor': 'middle', class: 'etiqueta-fio' }, gTxt, f.rotulo || '');
+  const conns = [f.de, f.para].map((chave, j) => {
+    const an = j === 0 ? a : b, n = contaConn[chave] = (contaConn[chave] || 0) + 1, desl = (n - 1) * 5;
+    const c = el('g', { class: 'conector', style: `--tx:${an.dx * 16}px;--ty:${an.dy * 16}px`, 'aria-hidden': 'true' }, gConn);
+    el('rect', { x: an.px - 8 - desl, y: an.py - 8 + desl, width: 16, height: 16, rx: 2 }, c);
+    el('rect', { x: an.px - 5 - desl, y: an.py - 5 + desl, width: 5, height: 5, class: 'brilho' }, c);
+    return c;
+  });
+  /* rótulo do pino da placa perto do conector; pino repetido (dois fios no GND) ganha um só, e vizinhos alternam a distância */
+  const chips = [[f.de, a], [f.para, b]].filter(([chave, an]) => chave.startsWith('esp.') && an.rot && !chipado.has(chave)).map(([chave, an]) => {
+    chipado.add(chave);
+    const off = 62 + 46 * (i % 2), pt = linha.getPointAtLength(chave === f.de ? off : len - off);
+    return el('text', { x: pt.x, y: pt.y - 11, 'text-anchor': 'middle', class: 'rot-chip etiqueta-fio' }, gTxt, an.rot);
+  });
+  const bolha = el('circle', { r: 4.6, class: 'sinal', style: 'stroke:' + cor }, gSinal);
+  if (!reduz) el('animateMotion', { dur: (f.vel || 1.8) + 's', repeatCount: 'indefinite', path: d }, bolha);
+  else { bolha.setAttribute('cx', a.x); bolha.setAttribute('cy', a.y); }
+  return { borda, linha, leg, conns, chips, bolha, f };
+});
+
+/* ondas de som e brilho do LED, ligados aos passos finais */
+const mic = Object.values(extras).find(e => e.onda), esp = Object.values(extras).find(e => e.led);
+const ondas = el('g', { class: 'ondas', 'aria-hidden': 'true' });
+if (mic) for (let i = 0; i < 3; i++) el('circle', { cx: mic.onda.x, cy: mic.onda.y, r: 28, class: 'onda' }, ondas);
+const brilho = el('circle', { cx: esp ? esp.led.x : -50, cy: esp ? esp.led.y : -50, r: 20, class: 'brilho-led', 'aria-hidden': 'true' });
+
+/* passos, legenda, tabelas */
+const passos = D.passos, listaPassos = document.getElementById('passos');
+const btns = passos.map((s, i) => {
+  const li = document.createElement('li');
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'passo-btn';
+  b.innerHTML = `<span class="passo-num">${i + 1}</span><span class="passo-tit">${s.titulo}</span>`;
+  b.onclick = () => { parar(); mostrar(i); };
+  const t = document.createElement('div'); t.className = 'passo-texto'; t.hidden = true; t.innerHTML = s.texto;
+  li.append(b, t); listaPassos.appendChild(li);
+  return { b, t };
+});
+let atual = 0, timer = null;
+const sinalBox = document.getElementById('sinal');
+function mostrar(n) {
+  atual = Math.max(0, Math.min(passos.length - 1, n));
+  const vistos = new Set(), novos = new Set();
+  passos.forEach((s, i) => { if (i <= atual) (s.fios || []).forEach(j => { vistos.add(j); if (i === atual) novos.add(j); }); });
+  fios.forEach((w, j) => {
+    const on = vistos.has(j);
+    [w.borda, w.linha].forEach(p => { p.style.transition = reduz ? 'none' : 'stroke-dashoffset 900ms var(--ease-out), stroke-width 420ms var(--ease-out), opacity 120ms'; p.style.strokeDashoffset = on ? 0 : p.getTotalLength(); p.classList.toggle('on', on); });
+    w.borda.classList.toggle('novo', novos.has(j));
+    w.leg.classList.toggle('on', on); w.chips.forEach(c => c.classList.toggle('on', on));
+    w.conns.forEach(c => c.classList.toggle('on', on));
+    w.bolha.classList.toggle('on', on && sinalBox.checked);
+  });
+  const s = passos[atual];
+  ondas.classList.toggle('on', !!s.ondas); brilho.classList.toggle('on', s.led === 'verde');
+  btns.forEach((o, i) => { o.b.classList.toggle('feito', i < atual); if (i === atual) o.b.setAttribute('aria-current', 'step'); else o.b.removeAttribute('aria-current'); o.t.hidden = i !== atual; });
+  document.getElementById('ant').disabled = atual === 0;
+  document.getElementById('prox').disabled = atual === passos.length - 1;
+}
+function parar() { clearInterval(timer); timer = null; document.getElementById('auto').textContent = 'Reproduzir'; }
+document.getElementById('ant').onclick = () => { parar(); mostrar(atual - 1); };
+document.getElementById('prox').onclick = () => { parar(); mostrar(atual + 1); };
+sinalBox.onchange = () => mostrar(atual);
+document.getElementById('auto').onclick = () => {
+  if (timer) return parar();
+  if (atual === passos.length - 1) mostrar(0);
+  document.getElementById('auto').textContent = 'Pausar';
+  timer = setInterval(() => { if (atual >= passos.length - 1) parar(); else mostrar(atual + 1); }, 3600);
+};
+document.addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; if (e.key === 'ArrowRight') document.getElementById('prox').click(); if (e.key === 'ArrowLeft') document.getElementById('ant').click(); });
+
+document.getElementById('titulo').textContent = D.titulo;
+document.title = D.titulo;
+document.getElementById('sub').textContent = D.sub || '';
+const av = document.getElementById('avisos-lista');
+if (D.alertas && D.alertas.length) D.alertas.forEach(t => { const li = document.createElement('li'); li.textContent = t; av.appendChild(li); }); else document.getElementById('avisos').remove();
+const leg = document.getElementById('legenda');
+legendas.forEach(([n, nome, txt]) => { const d = document.createElement('div'); d.innerHTML = `<dt>${n}</dt><dd><b>${nome}</b><br>${txt}</dd>`; leg.appendChild(d); });
+if (!legendas.length) leg.closest('section').remove();
+const lista = document.getElementById('lista');
+D.lista.forEach(it => { const o = typeof it === 'string' ? { item: it } : it; const tr = document.createElement('tr'); tr.innerHTML = `<td>${o.item}</td><td class="cod">${o.qtd || ''}</td><td>${o.nota || ''}</td>`; lista.appendChild(tr); });
+const le = document.getElementById('leituras');
+if (D.leituras && D.leituras.length) D.leituras.forEach(o => { const tr = document.createElement('tr'); tr.innerHTML = `<td class="cod">${o.saida}</td><td>${o.significa}</td><td>${o.faca}</td>`; le.appendChild(tr); }); else document.getElementById('leituras-sec').remove();
+mostrar(0);
+document.querySelector('.rolagem').scrollLeft = 0;
+</script>
+</body>
+</html>

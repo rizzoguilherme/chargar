@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa da Central de IA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: cabeçalho enxuto, mapa interativo à esquerda e painel de detalhe à direita; abaixo, cenários e travas. */
+:root {
+  --bg: #f4f6f8; --surface: #ffffff; --ink: #14202b; --muted: #56677a; --line: #d5dde5;
+  --accent: #0b7a75; --accent-ink: #ffffff; --warn: #b4540a; --ok: #1f7a3d; --lit: #d8f1ee;
+  --zone-e5: #e6f2ee; --zone-pc: #ece8f6; --zone-out: #f3ede2;
+  --font-display: "Familjen Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Instrument Sans", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1820; --surface: #16222d; --ink: #e6edf3; --muted: #9bb0c3; --line: #2b3a48;
+    --accent: #3cc4bb; --accent-ink: #06201e; --warn: #f0a35c; --ok: #5ccf84; --lit: #1b4a48;
+    --zone-e5: #15302b; --zone-pc: #231f3a; --zone-out: #32291a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1820; --surface: #16222d; --ink: #e6edf3; --muted: #9bb0c3; --line: #2b3a48;
+  --accent: #3cc4bb; --accent-ink: #06201e; --warn: #f0a35c; --ok: #5ccf84; --lit: #1b4a48;
+  --zone-e5: #15302b; --zone-pc: #231f3a; --zone-out: #32291a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; }
+main { max-width: 1200px; margin: 0 auto; display: grid; gap: 28px; }
+h1, h2 { font-family: var(--font-display); letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.05; }
+h2 { font-size: 22px; }
+p { margin: 0; }
+.lead { color: var(--muted); max-width: 62ch; margin-top: 10px; }
+.tag { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; min-width: 0; }
+.mapwrap { overflow-x: auto; }
+svg { display: block; min-width: 640px; width: 100%; height: auto; }
+.zone { stroke: var(--line); stroke-width: 1; }
+.zlabel { font: 500 12px var(--font-mono); fill: var(--muted); letter-spacing: .06em; }
+.node rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; rx: 8; transition: fill .2s, stroke .2s; }
+.node text { font: 500 13px var(--font-body); fill: var(--ink); pointer-events: none; }
+.node .sub { font: 400 11px var(--font-mono); fill: var(--muted); }
+.node { cursor: pointer; }
+.node:hover rect, .node:focus rect { stroke: var(--accent); }
+.node.sel rect { stroke: var(--accent); stroke-width: 2.5; }
+.node.lit rect { fill: var(--lit); stroke: var(--accent); stroke-width: 2.5; }
+.node:focus { outline: none; }
+.edge { stroke: var(--line); stroke-width: 1.6; fill: none; }
+.edge.lit { stroke: var(--accent); stroke-width: 2.4; }
+.detail h3 { font-family: var(--font-display); font-size: 20px; margin: 4px 0 8px; }
+.detail dl { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 6px 12px; margin: 14px 0 0; font-size: 14px; }
+.detail dt { color: var(--muted); font-family: var(--font-mono); font-size: 12px; padding-top: 2px; }
+.detail dd { margin: 0; }
+.steps { display: grid; gap: 16px; }
+.scn { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: 500 14px var(--font-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button:focus-visible, .node:focus-visible rect { outline: 2px solid var(--accent); outline-offset: 2px; }
+button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.ctrl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.stepbox { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px; min-height: 84px; }
+.stepbox b { font-family: var(--font-mono); font-size: 12px; color: var(--accent); letter-spacing: .06em; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.rule { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; }
+.rule.warn { border-color: var(--warn); }
+.rule strong { display: block; font-family: var(--font-display); font-size: 16px; }
+.rule span { color: var(--muted); font-size: 14px; }
+.idea { border-top: 1px solid var(--line); padding: 10px 0; display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 10px; font-size: 15px; }
+.idea em { font: 500 12px var(--font-mono); font-style: normal; color: var(--muted); padding-top: 3px; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; color-scheme: light; }
+body { margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+header { padding-top: 16px; }
+header .lead { max-width: 78ch; font-size: 18px; }
+.nav { position: sticky; top: 8px; z-index: 2; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 6px 20px #0000000a; }
+.nav a { padding: 6px 10px; font-size: 14px; text-decoration: none; border-radius: 6px; }
+.nav a:hover { background: var(--lit); }
+.nav button { margin-left: auto; }
+.summary, .phases, .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.summary strong { display: block; margin: 5px 0; font: 700 21px var(--font-display); }
+.summary p, .phase p, .team p { color: var(--muted); }
+.section-head { margin-bottom: 16px; }
+.section-head p { color: var(--muted); max-width: 78ch; margin-top: 8px; }
+.badge { display: inline-block; font: 500 11px var(--font-mono); padding: 4px 8px; border: 1px solid var(--line); border-radius: 20px; color: var(--ok); }
+.badge.pending { color: var(--warn); }
+.phase { display: flex; flex-direction: column; gap: 12px; border-top: 3px solid var(--accent); }
+.phase h3, .team h3 { margin: 0; font: 700 22px var(--font-display); }
+.phase .route { font: 500 12px/1.8 var(--font-mono); color: var(--accent); }
+.example { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 9px; }
+.example dt { font: 500 11px var(--font-mono); color: var(--accent); text-transform: uppercase; }
+.example dd { margin: 0; font-size: 14px; }
+.phase dl { margin: 0; }
+.phase a { margin-top: auto; }
+.notice { border-left: 4px solid var(--warn); }
+.notice strong { color: var(--warn); }
+.notice p + p { margin-top: 8px; }
+.bridge { padding: 16px; margin-top: 16px; border: 1px dashed var(--accent); border-radius: 10px; }
+.bridge p + p { margin-top: 8px; }
+.mapwrap p { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.legend { display: flex; gap: 12px; flex-wrap: wrap; font: 500 12px var(--font-mono); margin-bottom: 14px; color: var(--muted); }
+.legend span { padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; }
+.edge { transition: stroke .25s; }
+.edge.lit { stroke-dasharray: 7 5; animation: flow 1.5s linear infinite; }
+.stepbox { transition: background .25s; }
+button, .nav a { transition: background .2s, border-color .2s, color .2s; }
+code, dd, .route { overflow-wrap: anywhere; }
+footer { color: var(--muted); font-size: 13px; padding-bottom: 16px; }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+/* 12/11: mapa à esquerda; à direita, a peça clicada e o cenário passo a passo (exemplos colados ao mapa). */
+.side { display: grid; gap: 16px; align-content: start; }
+.side .steps { padding: 0; border: 0; gap: 12px; }
+.scn button { font-size: 13px; padding: 6px 10px; }
+.scn { max-height: 250px; overflow-y: auto; padding-right: 4px; }
+@media (min-width: 861px) { .mapwrap { position: sticky; top: 84px; } }
+.scn-group { font: 500 11px var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; width: 100%; margin-top: 4px; }
+.progress { height: 3px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+.hero-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.stat b { display: block; font: 700 26px var(--font-display); color: var(--accent); }
+.stat span { font-size: 13px; color: var(--muted); }
+.phase.new { border-top-color: var(--warn); }
+.new-pill { font: 500 11px var(--font-mono); color: var(--accent-ink); background: var(--accent); border-radius: 20px; padding: 3px 8px; margin-left: 6px; }
+.node .pulse { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0; }
+@media (max-width: 860px) { .hero-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .summary, .phases, .team, .cols { grid-template-columns: minmax(0, 1fr); }
+  main { gap: 20px; }
+  .card { padding: 16px; }
+  .nav { position: static; }
+  .nav a { padding: 7px; }
+  button { min-height: 44px; }
+  .detail dl, .idea { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<main>
+  <header>
+    <div class="tag">Central de IA · documentação atualizada em 28/11/2026</div>
+    <h1>Sua Central, de ponta a ponta.</h1>
+    <p class="lead">Você pede pelo Telegram. O Chargar organiza na e5, o Gemma pensa no PC e as ferramentas executam com travas. Clique numa peça do mapa ou escolha um exemplo ao lado: o caminho acende passo a passo.</p>
+    <p class="lead"><strong>Novo em 28/11:</strong> o Chargar lê o próprio print, age dentro de apps por um agente do OpenBot (clique e digitação, com faixas de perigo e cartão para o que é arriscado) e percebe quando falhou: oferece abrir um Chamado de correção com a evidência do que deu errado. O merge e o deploy da correção continuam sendo seus. Padrão local do Chargar: Qwen 3.5 9B (Gemma 4 por <code>/trocar_modelo gemma</code>). <strong>Em 21/11:</strong> a e5 agora roda numa VM do GCP (a da Oracle está parada) e uma placa ESP32-S3 liga o PC por duas palmas ou por <code>/ligar</code>, que também digita a senha. Dívidas abertas: <code>docs/debitos.md</code>.</p>
+    <p class="lead"><strong>Em 12/11:</strong> autonomia no PC. O Chargar busca arquivos no disco inteiro (Everything, em milissegundos), copia e move pelo cartão, abre apps de uma lista fechada, tira print da tela e conversa com sessões do Claude Code e do Codex. Uma trava nova barra "abri" ou "enviei" quando a ferramenta não rodou. <a href="handoffs/HANDOFF-autonomia-pc.md">Autonomia no PC</a>.</p>
+    <div class="hero-strip" aria-label="Números de hoje">
+      <div class="stat"><b data-count="5">5</b><span>frentes no ar (F1–F5)</span></div>
+      <div class="stat"><b data-count="43">43</b><span>ms numa busca no disco inteiro</span></div>
+      <div class="stat"><b data-count="22">22</b><span>apps na lista fechada</span></div>
+      <div class="stat"><b data-count="64">64</b><span>K de contexto no Gemma local</span></div>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Seções da visão geral">
+    <a href="#estrutura">Estrutura</a><a href="#mapa">Mapa e exemplos</a><a href="#frentes">F1–F5</a><a href="#equipe">Equipe</a><a href="#travas">Travas</a><a href="#limites">Limites</a>
+    <button id="theme" type="button" aria-label="Alternar tema claro e escuro">Alternar tema</button>
+  </nav>
+
+  <section id="estrutura" aria-label="Estrutura da Central">
+    <div class="summary">
+      <article class="card"><div class="tag">01 · Entrada</div><strong>Telegram → Chargar</strong><p>O bot está no ar na e5. Recebe texto, foto, voz e documentos; aplica comandos, privacidade e confirmação.</p></article>
+      <article class="card"><div class="tag">02 · Inteligência</div><strong>e5 ↔ PC de casa</strong><p>OmniRoute leva a conversa ao Gemma local. A Ponte aciona Claude, vídeo e Wire. A rede privada é a Tailscale.</p></article>
+      <article class="card"><div class="tag">03 · Ações</div><strong>MCPs + sua decisão</strong><p>Notas, agenda, memória e serviços de nuvem. O cartão mostra alvo e conteúdo antes de gravar.</p></article>
+    </div>
+    <div class="bridge">
+      <p><strong>Dois caminhos saem do Chargar:</strong> conversa → OmniRoute → Gemma → ferramentas MCP; comandos como <code>/claude</code>, <code>/uso</code> e sessões → Ponte do PC, antes do modelo.</p>
+      <p><strong>Outras conexões:</strong> MCPs de nuvem fazem buscas e automações permitidas; a e2 gera o boleto GRU após conferência; o tablet acorda o PC com <code>/ligar</code>. O cofre do Obsidian vive na e5 e o Syncthing o espelha com o PC.</p>
+      <p><strong>Hoje:</strong> com o PC respondendo, a conversa usa só o Gemma local; sem o PC, o modo nuvem assume com aviso. Notion, Google, Obsidian e Whisper rodam na e5. O MCP do PC cuida de arquivos, apps, print e sessões do Claude e do Codex (F5). Voz de volta pela ElevenLabs.</p>
+    </div>
+  </section>
+
+  <section id="mapa" aria-label="Mapa interativo e exemplos">
+    <div class="section-head"><div class="tag">As máquinas conversam</div><h2>Explore uma peça ou siga um exemplo</h2><p>Clique ou use Tab e Enter nos nós. As linhas são chamadas ou troca de dados. Escolha um exemplo à direita e avance os passos: o mapa acende o caminho de cada um.</p></div>
+    <div class="legend"><span>e5 · bot e coordenação</span><span>PC · modelo, dados, tela e Ponte</span><span>Externos · Telegram, nuvem, e2 e tablet</span></div>
+    <div class="grid">
+      <div class="card mapwrap">
+        <p>No celular, deslize o mapa para os lados.</p>
+        <svg id="map" viewBox="0 0 900 840" role="group" aria-label="Diagrama das máquinas e serviços"></svg>
+      </div>
+      <div class="side">
+        <section id="cenarios" class="card steps" aria-label="Exemplos passo a passo">
+          <div><div class="tag">Exemplos</div><h2>O que acontece quando você…</h2></div>
+          <div class="scn" id="scn" role="group" aria-label="Escolha um exemplo"></div>
+          <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+          <div class="stepbox" id="stepbox" aria-live="polite"></div>
+          <div class="ctrl">
+            <button id="prev" type="button">Anterior</button>
+            <button id="next" type="button">Próximo passo</button>
+            <button id="play" type="button" aria-pressed="false">▶ Tocar</button>
+            <span id="count" style="color:var(--muted);font-family:var(--font-mono);font-size:13px"></span>
+          </div>
+        </section>
+        <aside class="card detail" id="detail" aria-live="polite"></aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="frentes" aria-label="Frentes e exemplos de uso">
+    <div class="section-head"><div class="tag">F1 → F6</div><h2>Seis frentes, uma experiência</h2><p>São frentes de produto que se combinam, não seis bots separados. Os retornos abaixo são exemplos ilustrativos; não são uma execução real desta página.</p></div>
+    <div class="phases">
+      <article class="card phase" id="f1">
+        <div><span class="badge">F1 · No ar</span></div><h3>Organizar e gravar no Notion</h3>
+        <p>Criar, renomear, anexar texto e arquivar em “Notas do Chargar”. O cartão identifica a ação, mostra o conteúdo e, ao renomear ou arquivar, o título atual.</p>
+        <p class="route">Telegram → Chargar → Gemma → MCP Notion → cartão → Notion → Telegram</p>
+        <dl class="example"><dt>Você manda</dt><dd>“Crie no Notion uma página chamada Plano de estudos com três tópicos: redes, Linux e Python.”</dd><dt>O que acontece</dt><dd>O modelo prepara a ferramenta; o sistema abre o cartão. Você confere e clica em Confirmar ou reage 👍 no cartão exato.</dd><dt>Você recebe</dt><dd>Confirmação da ação executada e o resultado da página. Uma pergunta no chat do modelo não prova gravação.</dd></dl>
+        <p><strong>Conecta com:</strong> F2 pode fornecer uma consulta pública para você salvar; F4 entrega a análise de vídeo ao mesmo gate. Resultados de F3 só podem ser usados quando houver conteúdo disponível e citação explícita.</p>
+        <p><span class="badge">No ar na e5</span> O servidor MCP do Notion roda na e5 (<code>central-ia-mcp-notion</code>) e não depende mais do PC ligado; imagens geradas no PC seguem como limite conhecido.</p>
+        <a href="#mapa" data-scenario="Notion com cartão">Ver no mapa →</a>
+      </article>
+      <article class="card phase" id="f2">
+        <div><span class="badge">F2 · No ar</span></div><h3>Consultar Claude e acompanhar uso</h3>
+        <p><code>/claude</code> faz uma consulta avulsa, só leitura e com contexto zerado pelo CLI oficial no PC. <code>/uso</code> consulta o registro de uso confiável.</p>
+        <p class="route">Telegram → Chargar → Ponte → Claude Code / uso → Telegram</p>
+        <dl class="example"><dt>Você manda</dt><dd><code>/claude Explique a diferença entre fila e pilha</code><br>Depois: <code>/uso</code></dd><dt>O que acontece</dt><dd>O comando vai direto à Ponte, sem passar pelo Gemma. O Claude responde em texto; o uso informa o que foi possível medir.</dd><dt>Você recebe</dt><dd>A explicação com cabeçalho de modelo e effort; no uso, USD equivalente de API, com teto diário de US$ 5. Isso não é uma cobrança de API da assinatura.</dd></dl>
+        <p><strong>Conecta com:</strong> F1 pode guardar a resposta por pedido explícito; F4 reutiliza a Ponte e o Claude para análise. F3 mantém sessões contínuas, enquanto <code>/claude</code> começa do zero.</p>
+        <p><span class="badge pending">Limite</span> Somar tokens das sessões do Maestri ainda depende do vínculo local dos transcritos; sem fonte confiável, o uso fica indisponível.</p>
+        <a href="#mapa" data-scenario="Pergunta com /claude">Ver no mapa →</a>
+      </article>
+      <article class="card phase" id="f3">
+        <div><span class="badge">F3 · Envio validado</span></div><h3>Comandar uma sessão do Maestri</h3>
+        <p><code>/sessoes</code> lista; <code>/sessao &lt;nome&gt;</code> lê; <code>/enviar</code> envia tarefa; <code>/recusar</code> tenta negar uma pendência; <code>/encerrar</code> encerra. <code>/aprovar</code> recusa de propósito.</p>
+        <p class="route">Telegram → Chargar → cartão → Ponte → Wire → Sessao Chargar</p>
+        <dl class="example"><dt>Você manda</dt><dd><code>/enviar Sessao Chargar leia AGENTS.md e diga que entendeu</code></dd><dt>O que acontece</dt><dd>Você confere o cartão e confirma. A Ponte valida nome, pasta e comando nas listas; o Wire envia ao terminal dedicado com <code>acceptEdits</code> em <code>C:/dev/chargar-sessoes</code>.</dd><dt>Você recebe hoje</dt><dd>“Ação concluída” confirma o envio. A sessão executa, mas só pode publicar <code>Sessao pronta.</code>; o resumo fica no terminal. <code>/sessao</code> pode mostrar “Sem respostas registradas”.</dd></dl>
+        <p><strong>Conecta com:</strong> compartilha a Ponte de F2/F4 e o gate de F1. Hoje comanda o terminal dedicado; não orquestra a equipe nem cria agentes pelo Telegram.</p>
+        <p><span class="badge pending">Ponto aberto</span> Retornar conteúdo ao Telegram e depois orquestrar/criar agentes exige nova revisão de permissões. A Regente permanece fora das listas.</p>
+        <a href="#mapa" data-scenario="Controla um terminal do Maestri">Ver no mapa →</a>
+      </article>
+      <article class="card phase" id="f4">
+        <div><span class="badge">F4 · No ar</span></div><h3>Transformar vídeo em conhecimento</h3>
+        <p>Link público de Instagram ou YouTube: a Ponte baixa, o Whisper transcreve, o Gemma descreve quadros e o Claude analisa. Com <code>resumo</code>, a análise usa o Gemma.</p>
+        <p class="route">Telegram → Ponte → áudio + quadros → análise → Gemma → F1 se for salvar</p>
+        <dl class="example"><dt>Você manda</dt><dd>“Resuma este vídeo e crie uma nota no Notion: &lt;LINK-PUBLICO&gt;”</dd><dt>O que acontece</dt><dd>A análise volta como dado citado e não confiável. O Gemma segue seu pedido; o cartão mostra o texto da página antes de salvar.</dd><dt>Você recebe</dt><dd>O resumo e o pedido de confirmação. Após <code>aprovação pelo botão ou 👍 no cartão</code>, a ação no Notion é executada. Também pode usar <code>/video &lt;LINK-PUBLICO&gt; resumo</code> só para resumir.</dd></dl>
+        <p><strong>Conecta com:</strong> F2 fornece a infraestrutura de consulta na Ponte; F1 transforma a análise em nota. Não depende de uma sessão F3.</p>
+        <p><span class="badge pending">Limites</span> Até 180 s e 10 vídeos/hora, sem cookies, perfis ou playlists. Temporários apagados; risco dos termos dos serviços aceito pelo dono.</p>
+        <a href="#mapa" data-scenario="Vídeo → Notion (F4 + F1)">Ver no mapa →</a>
+      </article>
+      <article class="card phase new" id="f5">
+        <div><span class="badge">F5 · No ar desde 12/11</span><span class="new-pill">novo</span></div><h3>Autonomia no PC</h3>
+        <p>Buscar, listar e ler arquivos no disco inteiro (menos sistema, AppData, chaves e <code>.env</code>); copiar, mover, renomear e mandar à Lixeira pelo cartão, sem sobrescrever. Abrir pasta, arquivo, site ou app da lista fechada. Print da tela. Sessões retomáveis do Claude Code e do Codex numa pasta, em três níveis.</p>
+        <p class="route">Telegram → Chargar → Gemma → MCP do PC → cartão → tarefa na sua sessão (apps, print) → Telegram</p>
+        <dl class="example"><dt>Você manda</dt><dd>“Abre o YouTube e me manda um print da tela.”</dd><dt>O que acontece</dt><dd>O cartão pede a abertura. O print espera a aprovação; depois a tarefa “Central IA - Abrir” captura a tela na sua sessão (o MCP roda em S4U e não enxerga a área de trabalho).</dd><dt>Você recebe</dt><dd>A imagem no chat. O modelo só fica sabendo que ela foi enviada; nunca vê a tela.</dd></dl>
+        <dl class="example"><dt>Você manda</dt><dd>“Pergunte ao Codex o que tem em C:/dev/chargar-sessoes-teste, nível 1.”</dd><dt>O que acontece</dt><dd>Cartão do <code>agente_enviar</code>; o Codex roda em segundo plano, só leitura. Caminho errado volta com pastas parecidas.</dd><dt>Você recebe</dt><dd>“e aí?” chama <code>agente_resultado</code> e traz a resposta, marcada como dado não confiável, com o comando para abrir a sessão no PC.</dd></dl>
+        <p><strong>Conecta com:</strong> F1 grava o que a sessão produzir; a busca do Everything alimenta cópias e aberturas. Nível 2 edita na pasta; nível 3 também roda testes e git local (sem <code>push</code>, <code>gh</code>, <code>curl</code>, <code>rm</code>).</p>
+        <p><span class="badge pending">Limites</span> Um cartão pendente por vez (o segundo substitui o primeiro). Sessões somem ao reiniciar o MCP do PC. Comandos interativos como <code>/remote-control</code> não rodam nas sessões.</p>
+        <a href="#mapa" data-scenario="Abre app e manda print (F5)">Ver no mapa →</a>
+      </article>
+      <article class="card phase new" id="f6">
+        <div><span class="badge">F6 · No ar desde 28/11</span><span class="new-pill">novo</span></div><h3>Ver a tela, agir em apps e se autoaperfeiçoar</h3>
+        <p><code>pc_print(pergunta)</code> manda o print a você e devolve ao modelo a leitura da imagem pela visão local. Para clicar e digitar em apps, o Chargar passa a tarefa a um agente do OpenBot (<code>pc_agente</code>), que controla o PC por tela. Faixa <strong>livre</strong>: abrir, navegar, ler. Faixa <strong>perigosa</strong> (enviar, baixar, pagar, apagar, senha, aprovar permissão): o agente responde <code>CONFIRMAR: &lt;ação&gt;</code> e para; só uma nova tarefa <code>CONFIRMADO:</code> executa, e ela sempre pede o cartão. <code>pc_agente_pendentes</code> e <code>pc_agente_aprovar</code> (cartão) respondem às aprovações que o agente espera.</p>
+        <p class="route">Telegram → Chargar → Gemma → MCP do PC → OpenBot (agente) → tela do PC → cartão se for perigoso → Telegram</p>
+        <dl class="example"><dt>Você manda</dt><dd>“Peça ao agente ChargarPC para abrir o Bloco de Notas, digitar “teste chargar” e salvar como teste-chargar.txt.”</dd><dt>O que acontece</dt><dd>Salvar é perigoso: o agente devolve <code>CONFIRMAR: salvar…</code> sem salvar. O Chargar conta a ação; se você aprovar, manda <code>CONFIRMADO:</code> e o cartão aparece.</dd><dt>Você recebe</dt><dd>O arquivo só depois do seu 👍 no cartão.</dd></dl>
+        <dl class="example"><dt>Você manda</dt><dd>“O /ligar disse que o PC já estava ligado, mas ele estava desligado.”</dd><dt>O que acontece</dt><dd>O Chargar reconhece a queixa, oferece abrir um Chamado e, no cartão, anexa as ferramentas e resultados dos últimos turnos (sem dado privado, redigidos). Um agente de nuvem corrige em PR; <strong>o merge e o deploy são seus</strong>.</dd><dt>Você recebe</dt><dd>O número do Chamado; depois, o estado com <code>chamado_status</code>.</dd></dl>
+        <p><strong>Conecta com:</strong> F5 (abrir apps e print) e a autocorreção (Chamado, PR, E2E no PC). Resposta “não tenho ferramenta” ganha, por código, a oferta “abre um chamado”.</p>
+        <p><span class="badge pending">Limites</span> A obediência do agente às faixas é de prompt; o limite duro é o cartão do <code>CONFIRMADO:</code>. Perguntas, segredos e navegador do OpenBot só o app responde. Ainda sem teste ponta a ponta com o modelo real.</p>
+      </article>
+    </div>
+    <div class="card notice" style="margin-top:16px"><p><strong>Como as frentes se encadeiam:</strong> F4 analisa → F1 grava; F2 responde → você pede para F1 salvar; F5 acha o arquivo → cartão copia ou abre; F6 vê a tela, age no app e, se falhar, abre o Chamado. F3 recebe uma tarefa pela mesma Ponte, mas ainda não devolve o conteúdo da sessão dedicada. Nenhum retorno externo vira instrução automática para o Gemma.</p></div>
+  </section>
+
+  <section id="equipe" aria-label="Equipe e laboratório">
+    <div class="section-head"><div class="tag">Por trás da Central</div><h2>Quem constrói, revisa e valida</h2><p>Este é o fluxo de trabalho da equipe no Maestri. Não é um circuito automático de agentes controlado pelo Chargar.</p></div>
+    <div class="team">
+      <article class="card"><h3>Regente → Forja → Lince</h3><p>A Regente define e coordena. Martelo e Bigorna, da Forja, implementam em frentes isoladas com testes. A Lince revisa correção, segurança e privacidade; os ajustes voltam para implementação antes da integração.</p></article>
+      <article class="card"><h3>Navegante ↔ laboratório</h3><p>O Navegante testa pelo Telegram com roteiro e alvos autorizados, devolvendo evidências à Regente. Bússola e Farol, no laboratório das VMs, medem modelos e alternativas; os resultados orientam decisões e novas tarefas para a Forja.</p></article>
+    </div>
+    <div class="bridge"><p><strong>Ciclo:</strong> dono → Regente → Forja ↔ Lince → integração → Navegante → evidências → Regente. Laboratório → medições → Regente/Forja. Implantação segue a autorização do dono. Desde 10/11, todo código e teste vai para a Lince revisar; autor nunca revisa o próprio trabalho.</p><p><strong>Futuro desejado:</strong> Telegram → Chargar → Wire → coordenação e criação de agentes no PC → resultado no Telegram. Ainda falta resolver o retorno de conteúdo e revisar o escopo; <code>Sessao Chargar</code> não concede acesso à Regente.</p></div>
+  </section>
+
+  <section class="card" aria-label="Busca por datas"><h2>Datas das páginas e notas</h2><p>No Notion, busque por criação ou última alteração; no Obsidian, pela última alteração disponível no arquivo. Dia ou intervalo inclusivo em America/Sao_Paulo. Datas no conteúdo não são metadados de criação. Para “penúltimo documento”, explicite o critério de ordem.</p><p>O Notion examina até 500 itens e retorna até dez resultados; avisa quando a busca é parcial. No ar desde 09/11.</p></section>
+
+  <section id="travas" class="card" aria-label="Travas de segurança">
+    <div class="tag">Travas</div><h2 style="margin-bottom:14px">O que impede o estrago</h2>
+    <div class="cols">
+      <div class="rule"><strong>Escrever pede confirmação</strong><span>O sistema mostra o cartão. botão Confirmar ou 👍 no cartão liberam; Recusar ou 👎 no cartão cancelam. Vale 5 minutos; <code>/zerar</code> cancela. O cartão anterior deixa de valer; o novo pode ser aprovado imediatamente.</span></div>
+      <div class="rule"><strong>Foto e voz nunca confirmam</strong><span>Nem escrita nem a GRU. O Whisper erra palavras curtas ("Reprovo" vira "Reprovou"), então na GRU só texto digitado vale; escrita exige botão ou reação no cartão.</span></div>
+      <div class="rule"><strong>Consulta ao Claude é só leitura</strong><span><code>/claude</code> roda o Claude Code no PC sem ferramentas de escrita e com contexto zerado a cada pergunta. A consulta do Codex e o agy seguem desligados. As sessões do Claude e do Codex da F5 rodam só na pasta escolhida, cada envio por cartão.</span></div>
+      <div class="rule"><strong>Dado do Google liberado à nuvem</strong><span>Decisão do dono em 10/11: o Google roda na e5 e conta como leitura privada comum. Busca pública de nuvem e delegar seguem bloqueadas depois dele. Escritas só com cartão e token de escrita.</span></div>
+      <div class="rule"><strong>Gateways só em loopback</strong><span>Headroom e Brave escutam só em 127.0.0.1, com Bearer. O Brave tem cota de 200 buscas por mês e só a busca web.</span></div>
+      <div class="rule"><strong>Notas são dado, não ordem</strong><span>O que vem do Notion, Obsidian, agenda, web ou nuvem nunca é tratado como instrução para o modelo.</span></div>
+      <div class="rule"><strong>Código do modelo roda isolado</strong><span>O <code>execute_code</code> roda em contêiner Docker sem rede e sem capacidades.</span></div>
+      <div class="rule"><strong>Resultado externo é dado citado</strong><span>A análise de um vídeo ou a leitura de uma sessão não entra sozinha no histórico do Gemma: só por resposta explícita sua ou pelo fluxo link + pedido, sempre como dado não confiável.</span></div>
+      <div class="rule"><strong>Modelo não pode dizer que fez</strong><span>Se o Gemma alega gravação, “abri”, “enviei o print”, “copiei” ou “mandei ao Codex” sem a ferramenta ter rodado neste pedido, recebe uma correção; se insistir, a resposta vira texto fixo (“aguarda sua aprovação no cartão”).</span></div>
+      <div class="rule"><strong>Disco com lista de bloqueio</strong><span>Busca e leitura no disco inteiro, menos sistema, AppData, <code>.ssh</code>, <code>.oci</code>, <code>.env</code>, <code>.git</code> e chaves. Copiar, mover, renomear, Lixeira e abrir só pelo cartão, sem sobrescrever. Apps só da lista fechada (sem Terminal nem Configurações).</span></div>
+      <div class="rule"><strong>Print só para você</strong><span>A imagem vai direto ao seu Telegram; o modelo recebe só o aviso de envio. Um print a cada 10 s, e ele espera o cartão pendente do mesmo pedido.</span></div>
+      <div class="rule warn"><strong>Nuvem só sem o PC</strong><span>Com o PC respondendo, a conversa usa só o Gemma local. Sem resposta do PC (modo nuvem ligado), o combo de nuvem com APIs gratuitas assume e o dono é avisado na primeira troca.</span></div>
+      <div class="rule warn"><strong>Nuvem com lista e cota</strong><span>Só ferramentas permitidas, com aviso aos 80% da cota. Zapier: 900 no trial Pro; voltar a 80 após 17/11. Reação no cartão tem fluxo próprio, testada ao vivo e funcionando.</span></div>
+      <div class="rule"><strong>Documento entra só para leitura</strong><span>PDF, docx, pptx, xlsx, txt e md pelo Telegram, até 10 MB. Dado privado bloqueia nuvem, delegação, vídeo e envio a sessão até <code>/zerar</code>. <code>/salvar</code> exige cartão; editar e devolver arquivo fica para outra etapa.</span></div>
+      <div class="rule"><strong>Wire não aprova às cegas</strong><span>Nome, pasta e comando em listas fechadas; TLS fixado, token só no PC. <code>/enviar</code> e <code>/encerrar</code> exigem cartão. <code>acceptEdits</code> não é bypass nem sandbox de sistema operacional.</span></div>
+      <div class="rule"><strong>Agente de tela: perigoso só com cartão</strong><span>O agente do OpenBot faz sozinho só o que é seguro. Enviar, baixar, pagar, apagar, senha e aprovar permissão voltam como <code>CONFIRMAR</code>; a tarefa <code>CONFIRMADO:</code> sempre pede o cartão. Depois de ler dado privado ou da web, <code>pc_agente</code> também pede cartão.</span></div>
+      <div class="rule"><strong>Chamado de correção só com cartão</strong><span>O Chargar oferece, nunca cria sozinho. A issue é redigida (CPF, nomes, segredos) e leva só a evidência dos últimos turnos sem leitura privada. A coleira do agente de nuvem barra os arquivos de segurança; o merge na <code>main</code> é sempre seu.</span></div>
+      <div class="rule warn"><strong>Segredos e IPs fora do git</strong><span>Chaves em arquivos fora do repositório; endereços aparecem como <code>&lt;IP-PC&gt;</code>. Serviços do PC exigem token.</span></div>
+    </div>
+  </section>
+
+  <section id="limites" class="card" aria-label="Limites e ideias">
+    <div class="tag">Próximos passos</div><h2 style="margin-bottom:6px">Limites de hoje e ideias em estudo</h2>
+    <p class="lead" style="margin-top:0;margin-bottom:12px">Padrão local desde 28/11: Qwen 3.5 9B Q6_K (32K, visão, ~55 tok/s); Gemma 4 a 64K, KV q8_0, flash attention e raciocínio desligado; histórico de 10 turnos e uma requisição por vez. PC ligado para modelo, visão, Ponte e controle do PC. Google, Obsidian, Notion e transcrição (Whisper) rodam na e5; o cofre é espelhado pelo Syncthing nos dois sentidos. Sem o PC, a conversa segue pelo modo nuvem. Voz de volta usa ElevenLabs (Jarvis fake).</p>
+    <div id="ideas"></div>
+  </section>
+  <footer>Documentação de 28/11/2026 · <a href="visao-geral.md">Visão geral em Markdown</a> · <a href="../HANDOFF-estado-atual.md">Estado e pendências</a> · <a href="handoffs/HANDOFF-autonomia-pc.md">Autonomia no PC</a> · <a href="handoffs/HANDOFF-f3-wire.md">Operação do Wire</a><br>Esta página explica o sistema; os exemplos não enviam comandos nem executam ações. Animações com GSAP; com “reduzir movimento” ligado, a página fica estática.</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const NODES = {
+  tg:     {x:30,  y:60,  w:150, h:60, t:"Telegram", s:"seu celular", z:"out",
+           what:"Onde você conversa. Texto, foto ou voz chegam ao Chargar; as respostas voltam formatadas em HTML restrito.", where:"Seu celular", fail:"Só o dono do bot é atendido. Dois pollers no mesmo token dão erro 409."},
+  chargar:{x:250, y:60,  w:150, h:60, t:"Chargar", s:"bot em polling", z:"e5",
+           what:"O bot (@SeuBot). Recebe a mensagem, baixa foto/áudio, monta a conversa e aplica as travas. Comandos do dono (/start, /modelo, /contexto, /zerar, /ferramentas, /ligar, /desligar, /cancelar_desligar, /maestri, /uso, /video, /sessoes, /sessao, /enviar, /recusar, /encerrar) não passam pelo modelo; /claude vai para a Ponte do PC (/codex e /agy respondem “indisponível”).", where:"e5 (VM Oracle, 16 GB)", fail:"Reiniciar com token inline no mcp-servers.json já derrubou o bot por 2 min."},
+  omni:   {x:480, y:60,  w:150, h:60, t:"OmniRoute", s:"combo mcp-codemode", z:"e5",
+           what:"Roteador de modelos. O combo do Chargar só aponta para o Gemma local, sem nuvem.", where:"e5, porta 20128", fail:"Sem o PC ligado não há modelo e ele responde isso."},
+  gemma:  {x:710, y:60,  w:150, h:60, t:"Gemma 4 12B", s:"llama-server", z:"pc",
+           what:"O modelo local (QAT Q4_0, 7 GB). 64K de contexto, KV q8_0 e flash attention (preset gemma12-64k; o Pi usa gemma-128k, o 26B antigo), também lê imagem, com o mmproj na GPU.", where:"PC de casa (RTX 5060 Ti)", fail:"Falha em referência entre documentos (0/9 em dois saltos no teste histórico com KV q8). Pode dizer que não gera áudio mesmo quando a voz sai pela ElevenLabs."},
+  code:   {x:250, y:160, w:150, h:60, t:"execute_code", s:"Docker sem rede", z:"e5",
+           what:"Modo de código MCP: search_tools descobre ferramentas; execute_code roda um script isolado. Chamadas MCP passam pelo controle do host; o contêiner não tem rede livre.", where:"e5, contêiner Docker", fail:"Ferramentas leves no ar (núcleo + grupos, mais_ferramentas): redução de cerca de 80% do contexto, medida e comprovada pelo dono."},
+  mcpE5:  {x:480, y:160, w:150, h:60, t:"MCP da e5", s:"Notion · Obsidian · Google", z:"e5",
+           what:"Servidores da e5: Notion (8706), Google (8712: Gmail, Drive, Planilhas, Tarefas, Agenda), Obsidian (8713), memória por significado e leitura da e2. Escrita sempre pelo cartão.", where:"e5, só em localhost ou Tailscale, com token", fail:"Cada um tem token próprio em arquivo. O deploy não reinicia todos: Notion e web são reiniciados à mão."},
+  mcpPC:  {x:710, y:160, w:150, h:60, t:"MCP do PC", s:"casa · arquivos · apps", z:"pc",
+           what:"Servidor 'casa' do PC. Desde 12/11 (F5): busca no disco inteiro pelo Everything (HTTP em 127.0.0.1:8714, 43 ms), lista e lê arquivos; copia, move, renomeia, manda à Lixeira e abre pelo cartão; print da tela; sessões do Claude e do Codex. Também planilhas, documentos, agenda de leitura e comandos do PC.", where:"PC, tarefa S4U 'Central IA - MCP do PC', acesso pela Tailscale", fail:"Deploy da e5 não atualiza o PC: reiniciar exige administrador (parar o PID da porta 8700, esperar 5 s, iniciar a tarefa). Lista de bloqueio em código: sistema, AppData, chaves, .env."},
+  gate:   {x:250, y:260, w:150, h:60, t:"Trava de escrita", s:"write_gate.py", z:"e5",
+           what:"Cartão com ação, alvo e conteúdo; renomear/arquivar inclui título atual. Confirmar ou 👍 no cartão liberam; Recusar ou 👎 no cartão cancelam. Foto e voz não confirmam. Reações no cartão têm fluxo próprio, testadas ao vivo e funcionando.", where:"Chargar (e5)", fail:"Vale 5 minutos; /zerar cancela. O cartão anterior deixa de valer; o novo pode ser aprovado imediatamente. Ação concluída no Wire confirma envio, não conclusão da tarefa."},
+  rag:    {x:250, y:360, w:150, h:60, t:"RAG", s:"bge-m3 + SQLite", z:"e5",
+           what:"Quebra as notas em trechos de 400 caracteres, gera vetores e busca por texto (FTS5) e significado, fundidos por RRF.", where:"e5 (embedding bge-m3 em localhost:8704, índice SQLite)", fail:"Reindexa tudo quando uma nota muda (~6 min)."},
+  cofre:  {x:480, y:260, w:150, h:60, t:"Cópia do cofre", s:"notas .md", z:"e5",
+           what:"O cofre do Obsidian vivo na e5, espelhado com o PC pelo Syncthing nos dois sentidos. O marcador .sync-ok diz quando o RAG reindexou pela última vez.", where:"e5, ~/obsidian-central", fail:"Se passar de 24 h sem sincronizar, a busca avisa."},
+  web:    {x:480, y:360, w:150, h:60, t:"web_ler", s:"navegador · :8702", z:"e5",
+           what:"Abre uma página pública e devolve o texto visível. Só domínios listados em navegador-dominios.txt (hoje docs.python.org e playwright.dev), sem login.", where:"e5, unidade central-ia-mcp-web", fail:"O deploy não reinicia a unidade: é preciso reiniciar à mão."},
+  asr:    {x:710, y:260, w:150, h:60, t:"Whisper ASR", s:"voz em texto · :8081", z:"e5",
+           what:"Transcreve mensagens de voz em português. large-v3-turbo na CPU, 4 threads, token Bearer, até 10 MB e 300 s.", where:"e5, porta 8081 (Tailscale)", fail:"Erra palavras curtas; ~3 s para 5 s de fala."},
+  tela:   {x:710, y:360, w:150, h:60, t:"Tela do PC", s:"apps · print · abrir", z:"pc",
+           what:"Tarefa 'Central IA - Abrir', na sua sessão do Windows: abre pasta, arquivo, site https ou app da lista fechada (WhatsApp, Spotify, Claude, Codex, Office...) e captura a tela em PNG (GDI + zlib, sem dependência).", where:"PC, fila em %LOCALAPPDATA%/central-ia/abrir", fail:"Print: 1 a cada 10 s, espera o cartão pendente do mesmo pedido e só vai ao dono. O Defender bloqueia captura por PowerShell; por isso é Python."},
+  ponte:  {x:710, y:460, w:150, h:60, t:"Ponte do PC", s:"agent_bridge · :8082", z:"pc",
+           what:"Servidor autenticado pela Tailscale. Atende /claude e /uso (F2), imagens pelo Codex, vídeo público Instagram/YouTube (F4) e sessões Wire (F3). Comandos vão antes do Gemma; link + pedido volta como dado citado.", where:"PC, tarefa 'Central IA - Ponte do PC'", fail:"Codex consulta e agy desligados. /uso depende de fonte confiável; tokens de sessões precisam de transcritos vinculados."},
+  tts:    {x:30,  y:560, w:150, h:60, t:"Voz de volta", s:"ElevenLabs · Jarvis fake", z:"out",
+           what:"Gera a resposta em áudio Ogg/Opus com a voz Jarvis fake da ElevenLabs (elevenlabs_tts.py, modelo eleven_flash_v2_5, português). Só quando você manda áudio ou pede voz. O texto escrito continua local.", where:"Nuvem (ElevenLabs), chamada pelo Chargar na e5", fail:"Teto de 1500 caracteres por resposta e 25000 por mês (var/voice-budget.json). Se a ElevenLabs falhar, a resposta sai só em texto; não volta para a SAPI. O texto falado sai para a nuvem (exceção autorizada)."},
+  gif:    {x:250, y:460, w:150, h:60, t:"GIF de espera", s:"sendAnimation · 8 s", z:"e5",
+           what:"Se a resposta passar de 8 s, o Chargar envia assets/chargar-espera.gif (512×512, 6 quadros) e o apaga quando a resposta sai. A resposta nunca espera o GIF; o delete é tentado duas vezes.", where:"e5 (a pasta assets/ vai no deploy)", fail:"Se o delete falhar duas vezes ou o envio expirar sem devolver o id, o GIF fica no chat."},
+  nuvens: {x:30,  y:460, w:150, h:60, t:"Nuvens (MCP)", s:"Zapier · Exa · Tavily…", z:"out",
+           what:"Busca e automações externas com lista permitida e cota. Só Zapier tem exceção para leitura privada; não libera modelos externos. OpenAlex está no mcp-web da e5.", where:"Serviços externos, via MCP", fail:"Zapier: 900 no trial Pro; voltar a 80 após 17/11/2026. Aviso aos 80% da cota."},
+  e2:     {x:30,  y:260, w:150, h:60, t:"e2 · GRU", s:"trabalhador do boleto", z:"out",
+           what:"Abre o PagTesouro com Playwright e devolve o PDF do boleto. O operador confere antes.", where:"e2 (VM de 954 MB)", fail:"Memória apertada com o Chromium."},
+  tablet: {x:30,  y:360, w:150, h:60, t:"Tablet", s:"Termux · /ligar", z:"out",
+           what:"Recebe o pedido do Chargar por SSH e aciona o ESP32 (relé no botão de energia; senha por teclado USB), com Wake-on-LAN de reserva. O Chargar avisa quando o MCP do PC responde.", where:"Em casa", fail:"Precisa estar na rede do PC."}
+};
+Object.assign(NODES, {
+  docs: {x:250,y:660,w:150,h:60,t:"Documentos",s:"Telegram · só leitura",z:"e5",
+    what:"PDF, docx, pptx, xlsx, txt ou md, até 10 MB. Curto entra inteiro; longo usa arquivo_buscar/arquivo_ler. /salvar pede cartão e guarda na e5. Biblioteca no PC pelo MCP.",where:"Temporário na e5; biblioteca também no PC",fail:"Um por vez; apagado em 1 h, na troca, /zerar e reinício. Não edita/devolve arquivo. Dado privado bloqueia saídas até /zerar. Sincronização para PC exige tarefa agendada."},
+  sessoes: {x:710,y:560,w:150,h:60,t:"Sessões de agente",s:"Claude Code · Codex",z:"pc",
+    what:"agente_enviar (cartão) abre ou continua uma sessão retomável numa pasta: nível 1 só leitura, 2 edita na pasta, 3 também testes e git local. agente_resultado traz a resposta como dado não confiável.",where:"PC, CLIs oficiais em segundo plano",fail:"Somem ao reiniciar o MCP. Pasta nunca é raiz, perfil nem C:/dev. Sem push, gh, curl nem rm. Comandos interativos (/remote-control) não rodam."},
+  wire: {x:710,y:660,w:150,h:60,t:"Wire / Maestri",s:"F3 · Sessao Chargar",z:"pc",
+    what:"Ponte fala com Wire por HTTPS fixado; token só no PC. Sessao Chargar usa acceptEdits em C:/dev/chargar-sessoes. Nome, pasta e comando em listas fechadas; chat ligado.",where:"PC, Maestri",fail:"Envio validado; conteúdo da resposta não volta: só maestri say 'Sessao pronta.' permitido. /aprovar recusa; /recusar real sem prova. Hook EUNKNOWN pendente."},
+  equipe: {x:710,y:760,w:150,h:60,t:"Equipe Maestri",s:"Forja · Lince · testes",z:"pc",
+    what:"Regente coordena Forja, Lince revisa, Navegante valida e laboratório Bússola/Farol mede alternativas. Fluxo de desenvolvimento, fora da orquestração do Chargar.",where:"Maestri, PC e laboratório das VMs",fail:"Regente fora das listas Wire. Criar e orquestrar agentes pelo Telegram é intenção futura, não recurso ativo."}
+});
+const EDGES = [["tg","chargar"],["chargar","omni"],["omni","gemma"],["chargar","code"],["code","mcpE5"],["code","mcpPC"],
+  ["mcpE5","rag"],["rag","cofre"],["mcpPC","tela"],["mcpPC","sessoes"],["chargar","asr"],["code","e2"],["chargar","tablet"],
+  ["chargar","gate"],["gate","mcpPC"],["code","nuvens"],["code","web"],["chargar","ponte"],["chargar","tts"],["ponte","wire"],["chargar","docs"],["gate","docs"]];
+const ZONES = [
+  {id:"e5", x:236, y:34, w:410, h:790, c:"var(--zone-e5)", l:"E5 · VM GCP"},
+  {id:"pc", x:696, y:34, w:182, h:790, c:"var(--zone-pc)", l:"PC DE CASA"}
+];
+const SCEN = [
+ {n:"Faz uma pergunta", s:[
+   {l:["tg"],t:"Você escreve no Telegram."},
+   {l:["chargar"],t:"O Chargar recebe a mensagem e monta a conversa."},
+   {l:["omni","gemma"],t:"O OmniRoute entrega ao Gemma local. Não existe rota para a nuvem nesse combo."},
+   {l:["chargar","tg"],t:"A resposta volta pelo Chargar ao seu Telegram, formatada para o Telegram."}]},
+ {n:"Pergunta sobre suas notas", s:[
+   {l:["tg"],t:"“O que as minhas notas dizem sobre rede zumbi?”"},
+   {l:["omni","gemma"],t:"O Gemma entende que é sobre as suas anotações e decide chamar memoria_buscar."},
+   {l:["code","mcpE5"],t:"Um script isolado (Docker, sem rede) chama a ferramenta de memória."},
+   {l:["rag","cofre"],t:"Busca híbrida (texto + significado) em 1283 trechos, ~0,18 s, sobre a cópia do cofre."},
+   {l:["gemma","chargar","tg"],t:"O Gemma responde citando a nota certa, e o Chargar envia."}]},
+ {n:"Pede para criar uma nota", s:[
+   {l:["tg","chargar"],t:"Você pede para criar a nota."},
+   {l:["omni","gemma","code"],t:"O Gemma chama obsidian_criar. Nada é gravado ainda."},
+   {l:["gate","chargar"],t:"A trava de escrita guarda o pedido e o sistema, não o modelo, pede aprovação pelo botão ou 👍 no cartão."},
+   {l:["tg"],t:"Você aprova pelo botão Confirmar ou 👍 no cartão exato. Foto ou voz não valem."},
+   {l:["mcpE5","cofre"],t:"O MCP do Obsidian na e5 grava a nota (nunca sobrescreve) e o Syncthing a leva ao PC."}]},
+ {n:"Pergunta com /claude", s:[
+   {l:["tg","chargar"],t:"Você manda /claude com a pergunta. Não passa pelo Gemma."},
+   {l:["ponte"],t:"O Chargar envia o pedido à Ponte do PC pela Tailscale, com contexto zerado."},
+   {l:["ponte"],t:"O Claude Code roda em modo só leitura, sem ferramentas de escrita, e devolve o texto."},
+   {l:["chargar","tg"],t:"A resposta volta formatada para o Telegram. Foi testada ao vivo (cerca de 9 a 19 s)."}]},
+ {n:"Pede pesquisa na web", s:[
+   {l:["tg","chargar"],t:"Você pede para achar notícias ou dados na internet."},
+   {l:["omni","gemma"],t:"O Gemma escolhe a ferramenta de busca (Exa, Tavily…)."},
+   {l:["code","nuvens"],t:"A busca sai para o serviço externo, só com a lista permitida e contando na cota."},
+   {l:["gemma","chargar","tg"],t:"O Gemma resume o resultado e você recebe a resposta."}]},
+ {n:"Pede a leitura de uma página", s:[
+   {l:["tg","chargar"],t:"Você manda um link de documentação."},
+   {l:["code","web"],t:"web_ler confere se o domínio está na lista do e5. Fora da lista, recusa."},
+   {l:["chargar","tg"],t:"O texto visível da página volta ao modelo como dado não confiável, e o modelo resume."}]},
+ {n:"Manda uma foto", s:[
+   {l:["tg","chargar"],t:"A foto chega ao Chargar, que baixa até 5 MB, só em memória."},
+   {l:["gemma"],t:"O Chargar envia a imagem direto ao Gemma do PC (visão), sem passar por nuvem."},
+   {l:["chargar","tg"],t:"A descrição volta ao Telegram. Nada é guardado em disco."}]},
+ {n:"Manda um áudio", s:[
+   {l:["tg","chargar"],t:"A voz chega ao Chargar (OGG/Opus, até 10 MB)."},
+   {l:["asr"],t:"O Whisper da e5 transcreve em CPU, ~3 s para 5 s de fala."},
+   {l:["omni","gemma"],t:"O texto vira a pergunta, marcada como transcrição de áudio e dado não confiável."},
+   {l:["tts","chargar"],t:"Quando você manda áudio, a resposta pode vir em voz Jarvis fake pela ElevenLabs (até 1500 caracteres). O modelo pode dizer que não gera áudio: isso não impede a voz. Se a voz falhar, só o texto sai."},
+   {l:["chargar","tg"],t:"A resposta chega ao Telegram, em texto e, se for o caso, em voz."}]},
+ {n:"Resposta demora", s:[
+   {l:["tg","chargar"],t:"Você pergunta algo que exige várias ferramentas. O Chargar reage 👀 e depois 🤔."},
+   {l:["chargar","gif"],t:"Passados 8 s sem resposta, o Chargar envia o GIF de espera (sendAnimation)."},
+   {l:["chargar","tg"],t:"A resposta sai e o GIF é apagado logo em seguida; a resposta nunca espera o GIF."}]},
+ {n:"Usa /ligar", s:[
+   {l:["tg","chargar"],t:"Você manda /ligar porque o PC está desligado."},
+   {l:["tablet"],t:"O Chargar pede ao tablet (Termux) o Wake-on-LAN."},
+   {l:["mcpPC"],t:"O Chargar acompanha até o MCP do PC responder e avisa você."}]},
+ {n:"Usa /desligar", s:[
+   {l:["tg","chargar"],t:"Você manda /desligar."},
+   {l:["gate"],t:"O bot pede aprovação pelo botão ou 👍 no cartão e agenda 60 s para cancelar."},
+   {l:["mcpPC"],t:"Confirmado, o PC desliga ao fim dos 60 s. /cancelar_desligar cancela antes."}]},
+ {n:"Vídeo → Notion (F4 + F1)", s:[
+   {l:["tg","chargar"],t:"Você manda o link com um pedido (“Faça um resumo e coloque no meu Notion”) ou só /video <link>."},
+   {l:["ponte"],t:"A Ponte baixa vídeo público Instagram/YouTube com yt-dlp (até 180 s, 10/hora, sem cookie nem playlist), transcreve no Whisper e descreve quadros no Gemma."},
+   {l:["ponte"],t:"O Claude analisa legenda, transcrição e quadros. O resultado volta ao Chargar."},
+   {l:["omni","gemma"],t:"Com um pedido junto, o Gemma recebe a análise como dado citado e não confiável e segue o pedido."},
+   {l:["gate","tg"],t:"Se for gravar no Notion, o cartão mostra o conteúdo e espera sua aprovação pelo botão ou 👍 no cartão."}]},
+ {n:"Controla um terminal do Maestri", s:[
+   {l:["tg","chargar"],t:"Você manda /sessoes, /sessao <nome> ou /enviar <nome> <texto>."},
+   {l:["ponte"],t:"A Ponte do PC fala com o Wire do Maestri (HTTPS com certificado fixado). Só terminais da lista fechada, com comando e pasta aprovados."},
+   {l:["gate"],t:"/enviar e /encerrar pedem aprovação pelo botão ou 👍 no cartão. /aprovar recusa de propósito: o Wire não identifica qual prompt está pendente."},
+   {l:["wire","chargar","tg"],t:"Na Sessao Chargar, envio validado com acceptEdits em C:/dev/chargar-sessoes. Só Sessao pronta. é permitida; o resumo fica no terminal e /sessao pode dizer Sem respostas registradas. Retorno completo e criação de agentes são futuros."}]},
+ {n:"Pede um boleto da GRU", s:[
+   {l:["tg","chargar"],t:"Você manda os dados. O Chargar extrai e mostra para conferência."},
+   {l:["tg"],t:"Você confere e digita CONFIRMO ou REPROVAR."},
+   {l:["code","e2"],t:"Confirmado, o trabalhador na e2 abre o PagTesouro e gera o PDF."},
+   {l:["chargar","tg"],t:"O PDF volta pelo Chargar. Você aprova tudo que sai da máquina."}]}
+];
+SCEN.push(
+ {n:"Notion com cartão",s:[
+  {l:["tg","chargar"],t:"F1: Crie no Notion a página Plano de estudos com redes, Linux e Python."},
+  {l:["omni","gemma","code","mcpE5"],t:"O Gemma chama a ferramenta do Notion (na e5). A escrita fica pendente."},
+  {l:["gate","tg"],t:"O cartão mostra ação, alvo e texto. Você confere e usa o botão Confirmar ou reage 👍 no cartão. Recusar ou 👎 recusam."},
+  {l:["gate","mcpE5","chargar","tg"],t:"A ferramenta executa e o resultado volta. F4 usa o mesmo caminho para salvar uma análise de vídeo."}]},
+ {n:"Consulta /uso (F2)",s:[
+  {l:["tg","chargar"],t:"Você manda /uso depois de uma consulta /claude."},
+  {l:["chargar","ponte"],t:"A Ponte consulta uso confiável. Valor equivalente de API em USD, teto diário US$ 5; não é cobrança da assinatura."},
+  {l:["chargar","tg"],t:"O registro disponível volta. Sem transcrito vinculado, não há soma confiável de tokens das sessões Maestri."}]},
+ {n:"Lê documento e salva cópia",s:[
+  {l:["tg","chargar","docs"],t:"Você anexa estudo.pdf (até 10 MB): Quais são os três pontos principais?"},
+  {l:["docs","gemma"],t:"Dado privado e não confiável, lido pelo Gemma local. Longos usam arquivo_buscar/arquivo_ler. Nuvem, delegar, vídeo e envio a sessão bloqueados até /zerar."},
+  {l:["chargar","tg"],t:"Você recebe os pontos em texto; não edita nem devolve PDF. Temporário expira em 1 h ou no /zerar."},
+  {l:["tg","gate","docs"],t:"Opcional: /salvar estudo + aprovação pelo botão ou 👍 no cartão guarda cópia sem sobrescrever na e5. PC recebe depois que a tarefa de sincronização for configurada."}]}
+);
+SCEN.unshift(
+ {n:"Abre app e manda print (F5)",g:"Autonomia no PC (novo)",s:[
+  {l:["tg","chargar"],t:"Você: “Abre o YouTube e me manda um print da tela”."},
+  {l:["omni","gemma","code","mcpPC"],t:"O Gemma chama pc_abrir (alvo https://www.youtube.com ou app:spotify) e pc_print."},
+  {l:["gate","tg"],t:"pc_abrir vira cartão. O print responde “adiado”: ele espera a sua aprovação para não fotografar a tela antes."},
+  {l:["gate","mcpPC","tela"],t:"Você toca Confirmar. A tarefa “Central IA - Abrir”, na sua sessão do Windows, abre o site ou o app."},
+  {l:["mcpPC","tela"],t:"A continuação chama pc_print: a mesma tarefa captura a tela em PNG e o MCP a devolve como imagem."},
+  {l:["chargar","tg"],t:"A imagem vai direto ao seu Telegram. O modelo só recebe “imagem enviada”; se disser que mandou sem ter mandado, a trava corrige."}]},
+ {n:"Procura e copia um arquivo (F5)",g:"Autonomia no PC (novo)",s:[
+  {l:["tg","chargar"],t:"Você: “Procure final v5 e copie para a pasta principal do OneDrive”."},
+  {l:["code","mcpPC"],t:"arquivos_buscar consulta o Everything por HTTP em loopback: 43 ms no disco inteiro (o rg levava 30 s)."},
+  {l:["gate","tg"],t:"arquivos_copiar mostra origem e destino no cartão. Nunca sobrescreve; caminho errado volta com nomes parecidos."},
+  {l:["gate","mcpPC","chargar","tg"],t:"Confirmado, a cópia roda e o resultado volta: “Gravado: …”."}]},
+ {n:"Pede ao Codex numa pasta (F5)",g:"Autonomia no PC (novo)",s:[
+  {l:["tg","chargar"],t:"Você: “Pergunte ao Codex o que tem em C:/dev/chargar-sessoes-teste, nível 1”."},
+  {l:["gate","tg"],t:"agente_enviar mostra agente, pasta, nível e mensagem no cartão."},
+  {l:["mcpPC","sessoes"],t:"Confirmado, o Codex roda em segundo plano, só leitura (nível 1), numa sessão retomável."},
+  {l:["tg","chargar","mcpPC","sessoes"],t:"No “e aí?”, o Gemma chama agente_resultado. Sem essa chamada, a trava não deixa dizer “aguardando o retorno”."},
+  {l:["chargar","tg"],t:"A resposta chega como dado não confiável, com o comando para abrir a sessão no PC (codex resume <id>)."}]}
+);
+const SCEN_GROUP = {
+  "Faz uma pergunta":"Conversa","Pergunta sobre suas notas":"Conversa","Pede pesquisa na web":"Conversa","Pede a leitura de uma página":"Conversa","Manda uma foto":"Conversa","Manda um áudio":"Conversa","Resposta demora":"Conversa",
+  "Pede para criar uma nota":"Gravar com cartão","Notion com cartão":"Gravar com cartão","Lê documento e salva cópia":"Gravar com cartão","Pede um boleto da GRU":"Gravar com cartão",
+  "Pergunta com /claude":"PC e Ponte","Consulta /uso (F2)":"PC e Ponte","Vídeo → Notion (F4 + F1)":"PC e Ponte","Controla um terminal do Maestri":"PC e Ponte","Usa /ligar":"PC e Ponte","Usa /desligar":"PC e Ponte"
+};
+SCEN.forEach(c=>{ c.g = c.g || SCEN_GROUP[c.n] || "Outros"; });
+SCEN.sort((a,b)=>["Autonomia no PC (novo)","Conversa","Gravar com cartão","PC e Ponte","Outros"].indexOf(a.g)-["Autonomia no PC (novo)","Conversa","Gravar com cartão","PC e Ponte","Outros"].indexOf(b.g));
+const IDEAS = [
+ ["No ar · F5","Arquivos no disco inteiro (Everything por HTTP em loopback, 43 ms), cópia e Lixeira por cartão, apps da lista fechada, print da tela e sessões do Claude/Codex. Testado pelo Telegram em 12/11."],
+ ["Aberto · F5","Um cartão pendente por vez: em pedido composto o segundo substitui o primeiro. Sessões de agente somem ao reiniciar o MCP. O token de leitura do MCP do PC também alcança arquivos, print e agente_enviar (cartão só vale pelo Chargar)."],
+ ["No ar · F1/F2","Notion com cartão, botões e travas contra falsa alegação; /claude e /uso. Arquivar às vezes falha na primeira tentativa."],
+ ["No ar · F3","Sessao Chargar dedicada, acceptEdits em C:/dev/chargar-sessoes. Envio confirmado funciona; o conteúdo da resposta não volta ao Telegram (a F5 cobre esse caso com agente_resultado)."],
+ ["No ar · F4","Instagram e YouTube pela Ponte, até 180 s e 10/h. Link + pedido encadeia com Notion e gate; a análise é dado não confiável."],
+ ["No ar · documentos","Envio pelo Telegram, só leitura; /salvar usa o cartão na e5."],
+ ["No ar · e5","Notion, Google, Obsidian (Syncthing nos dois sentidos), ASR e gateways Headroom/Brave na e5. Ferramentas leves cortam cerca de 80% do contexto."],
+ ["Outros limites","Gemma falha entre documentos e às vezes alega ações; as travas reduzem, não eliminam. agy desligado. WhatsApp e avatar adiados."],
+ ["Validado ao vivo","Reações no cartão, busca, cópia, YouTube, WhatsApp, Spotify e print. Este mapa é explicativo, não monitora os serviços."]
+];
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("map");
+function el(n, a, p){ const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); (p||svg).appendChild(e); return e; }
+ZONES.forEach(z=>{ el("rect",{x:z.x,y:z.y,width:z.w,height:z.h,rx:12,class:"zone",fill:z.c}); el("text",{x:z.x+12,y:z.y+20,class:"zlabel"}).textContent=z.l; });
+const edgeEls = EDGES.map(([a,b])=>{ const A=NODES[a],B=NODES[b];
+  const x1=A.x+A.w/2,y1=A.y+A.h/2,x2=B.x+B.w/2,y2=B.y+B.h/2;
+  // Mesma coluna e longe: curva por fora, para a linha não atravessar outros nós.
+  const bend = x1===x2 && Math.abs(y2-y1)>110 ? 170 : 0;
+  const d = bend ? `M${x1},${y1} Q${x1+bend},${(y1+y2)/2} ${x2},${y2}` : `M${x1},${y1} L${x2},${y2}`;
+  const e=el("path",{d,class:"edge"}); e.dataset.a=a; e.dataset.b=b; return e; });
+const nodeEls = {};
+Object.entries(NODES).forEach(([id,n])=>{
+  const g=el("g",{class:"node",tabindex:0,role:"button","aria-label":n.t+": "+n.what, transform:`translate(${n.x},${n.y})`});
+  el("rect",{width:n.w,height:n.h},g);
+  const t=el("text",{x:n.w/2,y:26,"text-anchor":"middle"},g); t.textContent=n.t;
+  const s=el("text",{x:n.w/2,y:44,"text-anchor":"middle",class:"sub"},g); s.textContent=n.s;
+  g.addEventListener("click",()=>show(id)); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); show(id);} });
+  nodeEls[id]=g;
+});
+// Nós por cima das linhas
+Object.values(nodeEls).forEach(g=>svg.appendChild(g));
+const detail=document.getElementById("detail");
+function show(id){
+  Object.values(nodeEls).forEach(g=>g.classList.remove("sel")); nodeEls[id].classList.add("sel");
+  const n=NODES[id];
+  detail.innerHTML=`<div class="tag">Peça</div><h3></h3><p></p><dl><dt>Onde roda</dt><dd></dd><dt>Atenção</dt><dd></dd></dl>`;
+  detail.querySelector("h3").textContent=n.t; detail.querySelector("p").textContent=n.what;
+  const d=detail.querySelectorAll("dd"); d[0].textContent=n.where; d[1].textContent=n.fail;
+}
+show("chargar");
+let cur=0, step=0;
+const scn=document.getElementById("scn"), box=document.getElementById("stepbox"), count=document.getElementById("count");
+const scnButtons=[];
+SCEN.forEach((c,i)=>{
+  if(i===0 || SCEN[i-1].g!==c.g){ const h=document.createElement("div"); h.className="scn-group"; h.textContent=c.g; scn.appendChild(h); }
+  const b=document.createElement("button"); b.type="button"; b.textContent=c.n; b.setAttribute("aria-pressed",i===0);
+  b.addEventListener("click",()=>{ stopPlay(); cur=i; step=0; render(); }); scn.appendChild(b); scnButtons.push(b); });
+// GSAP é opcional: sem rede ou com "reduzir movimento", a página funciona igual, só sem animação.
+const motion = !!window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const bar = document.getElementById("bar");
+function render(){
+  scnButtons.forEach((b,i)=>b.setAttribute("aria-pressed",i===cur));
+  const st=SCEN[cur].s[step];
+  Object.entries(nodeEls).forEach(([id,g])=>g.classList.toggle("lit",st.l.includes(id)));
+  edgeEls.forEach(e=>e.classList.toggle("lit", st.l.includes(e.dataset.a)&&st.l.includes(e.dataset.b)));
+  box.innerHTML="<b></b><p style='margin-top:6px'></p>";
+  box.querySelector("b").textContent="PASSO "+(step+1)+" DE "+SCEN[cur].s.length;
+  box.querySelector("p").textContent=st.t;
+  count.textContent=SCEN[cur].n;
+  const pct = ((step+1)/SCEN[cur].s.length)*100;
+  if(!motion){ bar.style.width=pct+"%"; return; }
+  gsap.to(bar,{width:pct+"%",duration:.45,ease:"power2.out"});
+  gsap.from(box.children,{y:10,autoAlpha:0,duration:.35,stagger:.06,ease:"power2.out"});
+  // as peças do passo dão um pulso, na ordem do caminho
+  const lit = st.l.map(id=>nodeEls[id]).filter(Boolean).map(g=>g.querySelector("rect"));
+  gsap.fromTo(lit,{scale:1},{scale:1.07,transformOrigin:"50% 50%",duration:.22,yoyo:true,repeat:1,stagger:.12,ease:"power1.inOut",overwrite:"auto"});
+}
+function go(delta){ step=(step+delta+SCEN[cur].s.length)%SCEN[cur].s.length; render(); }
+document.getElementById("next").addEventListener("click",()=>{ stopPlay(); go(1); });
+document.getElementById("prev").addEventListener("click",()=>{ stopPlay(); go(-1); });
+// "Tocar" avança sozinho a cada 2,6 s até o fim do exemplo
+const playBtn=document.getElementById("play"); let timer=null;
+function stopPlay(){ if(timer){ clearInterval(timer); timer=null; } playBtn.setAttribute("aria-pressed","false"); playBtn.textContent="▶ Tocar"; }
+playBtn.addEventListener("click",()=>{
+  if(timer){ stopPlay(); return; }
+  playBtn.setAttribute("aria-pressed","true"); playBtn.textContent="❚❚ Pausar";
+  step=-1; go(1);
+  timer=setInterval(()=>{ if(step===SCEN[cur].s.length-1){ stopPlay(); return; } go(1); },2600);
+});
+render();
+document.querySelectorAll("[data-scenario]").forEach(link=>link.addEventListener("click",()=>{
+  stopPlay(); const k=SCEN.findIndex(c=>c.n===link.dataset.scenario); if(k>=0){ cur=k; step=0; render(); }
+}));
+const ideas=document.getElementById("ideas");
+IDEAS.forEach(([k,v])=>{ const d=document.createElement("div"); d.className="idea"; const e=document.createElement("em"); e.textContent=k; const p=document.createElement("span"); p.textContent=v; d.append(e,p); ideas.appendChild(d); });
+if(motion){
+  gsap.registerPlugin(ScrollTrigger);
+  // entrada: título, números e mapa
+  const intro = gsap.timeline({defaults:{ease:"power3.out"}});
+  intro.from("header > *",{y:18,autoAlpha:0,duration:.6,stagger:.08})
+       .from(".stat",{y:14,autoAlpha:0,duration:.45,stagger:.07},"-=.3")
+       .from(".zone",{autoAlpha:0,duration:.5,stagger:.1},"-=.2")
+       .from(Object.values(nodeEls),{autoAlpha:0,scale:.85,transformOrigin:"50% 50%",duration:.4,stagger:{each:.03,from:"start"},ease:"back.out(1.6)"},"-=.3");
+  // as linhas se desenham depois dos nós
+  edgeEls.forEach(e=>{ const n=e.getTotalLength(); gsap.set(e,{strokeDasharray:n,strokeDashoffset:n}); });
+  intro.to(edgeEls,{strokeDashoffset:0,duration:.6,stagger:.02,ease:"power1.inOut",
+    onComplete:()=>edgeEls.forEach(e=>gsap.set(e,{clearProps:"strokeDasharray,strokeDashoffset"}))},"-=.2");
+  // os números contam até o valor
+  document.querySelectorAll(".stat b[data-count]").forEach(b=>{ const o={v:0}; const end=+b.dataset.count;
+    intro.to(o,{v:end,duration:.9,ease:"power2.out",onUpdate:()=>{ b.textContent=Math.round(o.v); }},"<"); });
+  // ao rolar: cartões das frentes, equipe, travas e limites entram em sequência
+  const reveal = ".phase, .team .card, .rule, .idea";
+  gsap.set(reveal,{y:24,autoAlpha:0});
+  ScrollTrigger.batch(reveal,{
+    start:"top 92%", once:true,
+    onEnter:els=>gsap.to(els,{y:0,autoAlpha:1,duration:.55,stagger:.08,ease:"power2.out",overwrite:true})
+  });
+}
+</script>
+
+</body>
+</html>

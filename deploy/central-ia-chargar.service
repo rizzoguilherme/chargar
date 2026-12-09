@@ -1,0 +1,37 @@
+[Unit]
+Description=Chargar (Central IA): Telegram, conversa com modelo local, MCP em contêiner e GRU remota
+After=network-online.target tailscaled.service docker.service omniroute.service central-ia-mcp-e2.service
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/central-ia
+# Segredos ficam em .env/ (600, fora do git). O token do Telegram vem de .env/telegram.txt.
+# GRU_WORKER_URL e E2_OPS_HOST (endereços da e2 na Tailscale) vêm de .env/hosts.env.
+EnvironmentFile=/home/ubuntu/central-ia/.env/hosts.env
+Environment=OMNIROUTE_URL=http://127.0.0.1:20128
+Environment=OMNIROUTE_KEY_FILE=/home/ubuntu/central-ia/.env/omniroute_chargar.key
+Environment=OMNIROUTE_MODEL=mcp-codemode
+Environment=MCP_SERVERS_FILE=/home/ubuntu/central-ia/.env/mcp-servers.json
+Environment=MCP_MODE=hibrido
+Environment=MCP_SANDBOX=docker
+Environment=E2_OPS_KEY=/home/ubuntu/.ssh/chargar_e2
+# WAKE_HOST (usuario@IP do tablet na Tailscale), WAKE_PORT e PC_CHECK_ADDR (<IP-PC>:8700) vêm de hosts.env.
+Environment=WAKE_KEY=/home/ubuntu/.ssh/chargar_tablet
+# Chamados: GITHUB_CHAMADOS_REPO, GITHUB_CHAMADOS_WRITE_TOKEN_FILE e GITHUB_CHAMADOS_READ_TOKEN_FILE vêm de hosts.env.
+Environment=GRU_WORKER_TOKEN_FILE=/home/ubuntu/central-ia/.env/gru_worker.key
+# Voz ElevenLabs: chave em .env/ (600). Sem o arquivo, a voz fica desligada e a resposta sai em texto.
+Environment=CHARGAR_ELEVENLABS_KEY_FILE=/home/ubuntu/central-ia/.env/elevenlabs.key
+# Voz "Maw" da ElevenLabs (trocada em 03/11/2026); tem prioridade sobre var/elevenlabs-voice-id.txt (que guarda o id da voz Jarvis achada antes).
+Environment=ELEVENLABS_VOICE_ID=bHzXITVpCfDoFC4mXWny
+# /salvar grava aqui (pasta da e5, criada pelo reimplantar-e5.sh); o PC a traz por scripts/sincronizar-documentos.ps1.
+Environment=DOCUMENTOS_DIR=/home/ubuntu/central-ia/var/documentos
+# Janela: chave e AVATAR_HOST/AVATAR_DECISION_PEER precisam ser configurados antes do deploy.
+Environment=AVATAR_TOKEN_FILE=/home/ubuntu/central-ia/.env/janela.key
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -m central_ia.telegram_runtime
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

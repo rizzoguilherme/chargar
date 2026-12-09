@@ -1,0 +1,9 @@
+data_hora;modelo;tarefa;nivel;categoria;rodada;testes_total;testes_ok;aprovado;violacoes_ruff;regras_violadas;tokens_saida;tokens_estimados;ttft_s;tempo_total_s;tok_s;vram_pico_mib;erro
+2026-11-05T13:32:45;ministral-8b;t01_moeda_brl;facil;implementacao;1;23;16;0;2;D100 F401;1017;0;12.44;162.02;6.8;;
+2026-11-05T13:35:10;ministral-8b;t02_validar_cnpj;facil;implementacao;1;18;18;1;0;;934;0;8.47;145.02;6.8;;
+2026-11-05T13:36:33;ministral-8b;t03_dias_uteis;medio;implementacao;1;15;15;1;1;D100;521;0;7.9;82.94;6.9;;
+2026-11-05T13:39:54;ministral-8b;t04_reconciliar;medio;implementacao;1;12;5;0;1;D100;1269;0;9.95;201.33;6.6;;
+2026-11-05T13:41:21;ministral-8b;t05_corrigir_bug;medio;correcao;1;13;13;1;1;F401;531;0;9.51;86.29;6.9;;
+2026-11-05T13:44:00;ministral-8b;t06_refatorar;medio;refatoracao;1;8;3;0;1;D100;994;0;11.62;159.29;6.7;;
+2026-11-05T13:49:00;ministral-8b;t07_cache_lru_ttl;dificil;implementacao;1;14;3;0;1;D100;1873;0;12.29;299.56;6.5;;
+2026-11-05T13:53:26;ministral-8b;t08_retry_backoff;dificil;implementacao;1;15;0;0;7;D100 D101 F401 F821;1667;0;11.82;265.22;6.6;;importacao: SyntaxError: 'await' outside async function

@@ -1,0 +1,23 @@
+# Ponte local WhatsApp (WAHA) para o chip dedicado (final 2145).
+# 1 container só (sem Postgres), escuta apenas em 127.0.0.1:8089.
+#   $env:WAHA_API_KEY = (Get-Content .env\waha-api-key.txt -Raw).Trim()
+#   docker compose -f deploy/waha/docker-compose.yml up -d
+services:
+  waha:
+    image: devlikeapro/waha:latest
+    container_name: central-ia-waha
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8089:3000"
+    environment:
+      - WHATSAPP_DEFAULT_ENGINE=NOWEB
+      - WAHA_API_KEY=${WAHA_API_KEY:?defina WAHA_API_KEY}
+      - WAHA_DASHBOARD_ENABLED=true
+      - WAHA_DASHBOARD_USERNAME=admin
+      - WAHA_DASHBOARD_PASSWORD=${WAHA_API_KEY:?defina WAHA_API_KEY}
+      - WAHA_LOG_LEVEL=warn
+    volumes:
+      - waha_sessions:/app/.sessions
+
+volumes:
+  waha_sessions:

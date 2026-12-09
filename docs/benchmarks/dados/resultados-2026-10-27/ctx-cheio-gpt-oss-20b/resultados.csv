@@ -1,0 +1,17 @@
+data_hora;modelo;tarefa;nivel;categoria;rodada;testes_total;testes_ok;aprovado;violacoes_ruff;regras_violadas;tokens_saida;tokens_estimados;ttft_s;tempo_total_s;tok_s;vram_pico_mib;erro
+2026-10-27T16:39:53;gpt-oss-20b;t01_moeda_brl;facil;implementacao;1;23;23;1;1;F401;5194;0;0.74;102.12;51.2;15021;
+2026-10-27T16:41:22;gpt-oss-20b;t01_moeda_brl;facil;implementacao;2;23;23;1;0;;4572;0;0.19;89.24;51.3;15021;
+2026-10-27T16:41:52;gpt-oss-20b;t02_validar_cnpj;facil;implementacao;1;18;18;1;0;;1513;0;0.42;29.52;52.0;15014;
+2026-10-27T16:42:30;gpt-oss-20b;t02_validar_cnpj;facil;implementacao;2;18;18;1;0;;1997;0;0.21;38.7;51.9;15014;
+2026-10-27T16:44:02;gpt-oss-20b;t03_dias_uteis;medio;implementacao;1;15;15;1;0;;4676;0;0.55;91.79;51.2;15020;
+2026-10-27T16:45:01;gpt-oss-20b;t03_dias_uteis;medio;implementacao;2;15;13;0;0;;3017;0;0.21;58.67;51.6;15024;
+2026-10-27T16:45:38;gpt-oss-20b;t04_reconciliar;medio;implementacao;1;12;12;1;0;;1867;0;0.49;36.51;51.8;15019;
+2026-10-27T16:48:20;gpt-oss-20b;t04_reconciliar;medio;implementacao;2;12;0;0;4;invalid-syntax;8192;0;0.18;162.05;50.6;15028;importacao: SyntaxError: invalid syntax
+2026-10-27T16:48:48;gpt-oss-20b;t05_corrigir_bug;medio;correcao;1;13;13;1;0;;1440;0;0.45;28.25;51.8;15022;
+2026-10-27T16:49:41;gpt-oss-20b;t05_corrigir_bug;medio;correcao;2;13;13;1;1;F401;2742;0;0.21;53.29;51.7;15017;
+2026-10-27T16:52:24;gpt-oss-20b;t06_refatorar;medio;refatoracao;1;8;0;0;;;8192;0;0.72;162.53;50.6;15024;resposta vazia
+2026-10-27T16:55:06;gpt-oss-20b;t06_refatorar;medio;refatoracao;2;8;0;0;;;8192;0;0.18;162.0;50.6;15028;resposta vazia
+2026-10-27T16:56:06;gpt-oss-20b;t07_cache_lru_ttl;dificil;implementacao;1;14;13;0;0;;3040;0;0.74;59.79;51.5;15026;
+2026-10-27T16:57:31;gpt-oss-20b;t07_cache_lru_ttl;dificil;implementacao;2;14;14;1;0;;4336;0;0.2;84.91;51.2;15029;
+2026-10-27T17:00:14;gpt-oss-20b;t08_retry_backoff;dificil;implementacao;1;15;0;0;;;8192;0;0.74;162.91;50.5;15027;resposta vazia
+2026-10-27T17:01:16;gpt-oss-20b;t08_retry_backoff;dificil;implementacao;2;15;15;1;5;F401 S101;3193;0;0.2;62.38;51.3;15038;

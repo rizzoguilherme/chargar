@@ -1,0 +1,17 @@
+data_hora;modelo;tarefa;nivel;categoria;rodada;testes_total;testes_ok;aprovado;violacoes_ruff;regras_violadas;tokens_saida;tokens_estimados;ttft_s;tempo_total_s;tok_s;vram_pico_mib;erro
+2026-10-27T16:20:41;qwen3.6-35b;t01_moeda_brl;facil;implementacao;1;23;14;0;2;B904;1607;0;4.65;43.01;41.9;14782;
+2026-10-27T16:21:31;qwen3.6-35b;t01_moeda_brl;facil;implementacao;2;23;16;0;4;B904 F401 F821;2079;0;0.12;49.87;41.8;14802;
+2026-10-27T16:22:05;qwen3.6-35b;t02_validar_cnpj;facil;implementacao;1;18;18;1;0;;1357;0;1.64;33.97;42.0;14807;
+2026-10-27T16:22:37;qwen3.6-35b;t02_validar_cnpj;facil;implementacao;2;18;18;1;0;;1326;0;0.13;32.07;41.5;14794;
+2026-10-27T16:23:47;qwen3.6-35b;t03_dias_uteis;medio;implementacao;1;15;15;1;3;B904 F841;2838;0;1.51;69.31;41.9;14787;
+2026-10-27T16:24:57;qwen3.6-35b;t03_dias_uteis;medio;implementacao;2;15;12;0;5;B007 B904 F841;2950;0;0.13;70.57;41.9;14787;
+2026-10-27T16:25:44;qwen3.6-35b;t04_reconciliar;medio;implementacao;1;12;12;1;2;B007 B904;1902;0;1.5;46.85;41.9;14787;
+2026-10-27T16:26:17;qwen3.6-35b;t04_reconciliar;medio;implementacao;2;12;12;1;1;B904;1347;0;0.13;32.25;41.9;14806;
+2026-10-27T16:26:40;qwen3.6-35b;t05_corrigir_bug;medio;correcao;1;13;13;1;0;;915;0;1.58;23.35;42.0;14796;
+2026-10-27T16:26:58;qwen3.6-35b;t05_corrigir_bug;medio;correcao;2;13;13;1;0;;745;0;0.13;17.91;41.9;14822;
+2026-10-27T16:27:34;qwen3.6-35b;t06_refatorar;medio;refatoracao;1;8;8;1;0;;1377;0;2.41;35.42;41.7;14821;
+2026-10-27T16:28:05;qwen3.6-35b;t06_refatorar;medio;refatoracao;2;8;8;1;0;;1304;0;0.13;31.26;41.9;14811;
+2026-10-27T16:29:07;qwen3.6-35b;t07_cache_lru_ttl;dificil;implementacao;1;14;14;1;0;;2484;0;2.35;61.58;41.9;14812;
+2026-10-27T16:30:26;qwen3.6-35b;t07_cache_lru_ttl;dificil;implementacao;2;14;14;1;0;;3329;0;0.13;79.72;41.8;14812;
+2026-10-27T16:31:23;qwen3.6-35b;t08_retry_backoff;dificil;implementacao;1;15;4;0;5;F401 F821;2255;0;2.21;56.03;41.9;14805;
+2026-10-27T16:32:08;qwen3.6-35b;t08_retry_backoff;dificil;implementacao;2;15;15;1;1;F401;1853;0;0.13;45.02;41.3;14794;
