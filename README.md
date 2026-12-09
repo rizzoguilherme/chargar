@@ -22,7 +22,7 @@
 
 Chargar is a Telegram bot backed by a local model (Gemma 4 on an RTX 5060 Ti 16 GB through `llama-server`). It reads and writes notes in Obsidian and Notion, checks my calendar, Gmail, Drive and spreadsheets, searches the web, takes screenshots of my PC and can turn the PC on from anywhere.
 
-The rule behind it: **use the expensive cloud model only where it's needed, run everything else locally, and keep real data out of cloud models** ([docs/missao.md](docs/missao.md)).
+The project follows one rule: the paid cloud model is used only when the local one can't do the job, and real personal data never goes to a cloud model ([docs/missao.md](docs/missao.md)).
 
 ## How a message flows
 
@@ -38,9 +38,9 @@ flowchart LR
     C --> U
 ```
 
-- **Write gate.** Anything that writes (a Notion page, a file copy, opening an app) becomes a card showing the target and the content. Nothing runs until I tap Confirm. The model saying "done" in the chat doesn't count; there's a check that flags claims of actions no tool performed.
-- **Code mode for MCP.** The model writes a short script against the tool servers instead of calling tools one by one, which keeps the context small ([docs/mcp-code-mode.md](docs/mcp-code-mode.md)).
-- **Self-correction loop.** When I complain or the bot says it lacks a tool, it offers to open a bug ticket with the last turns (redacted). Merge and deploy stay with me.
+- Write gate: anything that writes (a Notion page, a file copy, opening an app) becomes a card with the target and the content, and runs only after I tap Confirm. A separate check flags replies where the model says it did something that no tool call shows.
+- Code mode for MCP: the model writes a short script against the tool servers instead of calling tools one by one, which keeps the context small ([docs/mcp-code-mode.md](docs/mcp-code-mode.md)).
+- Self-correction loop: when I complain or the bot says it lacks a tool, it offers to open a bug ticket with the last turns (redacted). Merge and deploy stay with me.
 
 ## Pieces
 
@@ -57,8 +57,8 @@ flowchart LR
 
 I test models before changing the default. A few results:
 
-- **Tool choice, Dec 2026** ([report](docs/benchmarks/avaliacao-chargar-modelo-2026-12-04.md)): on 18 made-up requests, Gemma picked the right tool 16/16 and never claimed an action it didn't take. An uncensored Qwen 3.5 9B also got 16/16 on tools but made 3 false claims, so it isn't the default.
-- **Local models, Oct 2026** ([report](docs/benchmarks/modelos-locais.md)): gpt-oss 20B, Qwen 3.5 and Gemma 4 on a small coding task, with notes on context size, KV-cache quantization and speed (Gemma 4 26B at 128K: 35.3 tok/s with a q4 cache).
+- Tool choice, Dec 2026 ([report](docs/benchmarks/avaliacao-chargar-modelo-2026-12-04.md)): on 18 made-up requests, Gemma picked the right tool 16/16 and never claimed an action it didn't take. An uncensored Qwen 3.5 9B also got 16/16 on tools but made 3 false claims, so it isn't the default.
+- Local models, Oct 2026 ([report](docs/benchmarks/modelos-locais.md)): gpt-oss 20B, Qwen 3.5 and Gemma 4 on a small coding task, with notes on context size, KV-cache quantization and speed (Gemma 4 26B at 128K: 35.3 tok/s with a q4 cache).
 - The samples are small. Each report says so and lists its limits.
 
 ## Run it
@@ -81,6 +81,6 @@ Running the bot itself needs your own Telegram bot token, a local `llama-server`
 <details>
 <summary><b>Resumo em português</b></summary>
 
-Central pessoal de IA. O Chargar é um bot do Telegram que usa um modelo local (Gemma 4 na minha GPU), lê e escreve no Obsidian e no Notion, consulta agenda, Gmail, Drive e planilhas, tira print do PC e liga o PC à distância. Toda escrita vira um cartão de confirmação: nada acontece sem eu aprovar. Tem também o piloto de GRU, uma ponte para Claude Code e Codex, um laboratório de orquestração entre agentes e o firmware de uma placa ESP32-S3 que liga o PC com duas palmas.
+Central pessoal de IA. O Chargar é um bot do Telegram que usa um modelo local (Gemma 4 na minha GPU), lê e escreve no Obsidian e no Notion, consulta agenda, Gmail, Drive e planilhas, tira print do PC e liga o PC à distância. Toda escrita vira um cartão de confirmação e só roda depois que eu aprovo. Tem também o piloto de GRU, uma ponte para Claude Code e Codex, um laboratório de orquestração entre agentes e o firmware de uma placa ESP32-S3 que liga o PC com duas palmas.
 
 </details>
